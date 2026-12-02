@@ -4,7 +4,7 @@
 {% set print_title = "CV" %}
 {% set pdf_name = "Rong_Wang_CV.pdf" %}
 {% set body_class = "academic" %}
-{% set nav = [("about","About"),("experience","Experience"),("publications","Publications"),("grants","Grants"),("resources","Models & Data"),("education","Education"),("skills","Skills")] %}
+{% set nav = [("about","About"),("experience","Experience"),("publications","Publications"),("teaching","Teaching"),("resources","Models & Data"),("education","Education"),("skills","Skills"),("grants","Grants")] %}
 {% block print_links %}
       {% if c.orcid %}<span>ORCID {{ c.orcid }}</span>{% endif %}
       <span>{{ c.github }}.github.io</span>
@@ -47,15 +47,18 @@
   {% endif %}
 </section>
 
-<section id="grants">
-  <h2>Grants</h2>
-  {% for g in cv.grants %}
+{% if not print and cv.teaching %}
+<section id="teaching">
+  <h2>Teaching</h2>
+  {% for t in cv.teaching %}
   <div class="row">
-    <div class="when">{{ g.years }}</div>
-    <div class="what"><strong>{{ g.funder }}</strong> <span class="org">{{ g.role }} · No. {{ g.number }}</span><br>{{ g.title }}</div>
+    <div class="when">{{ t.years }}</div>
+    <div class="what"><strong>{{ t.course }}</strong> <span class="org">{{ t.where }}</span></div>
+    {% if t.bullets %}<ul>{% for b in t.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
   </div>
   {% endfor %}
 </section>
+{% endif %}
 
 <section id="resources">
   <h2>Models, Tools &amp; Datasets</h2>
@@ -81,5 +84,15 @@
   <dl class="kv">
     {% for s in cv.skills %}<dt>{{ s.name }}</dt><dd>{{ s.text }}</dd>{% endfor %}
   </dl>
+</section>
+
+<section id="grants">
+  <h2>Grants</h2>
+  {% for g in cv.grants %}
+  <div class="row">
+    <div class="when">{{ g.years }}</div>
+    <div class="what"><strong>{{ g.funder }}</strong> <span class="org">{{ g.role }} · No. {{ g.number }}</span><br>{{ g.title }}</div>
+  </div>
+  {% endfor %}
 </section>
 {% endblock %}

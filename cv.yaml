@@ -7,7 +7,7 @@
 # ============================================================
 
 name: Rong Wang
-title: Postdoctoral Researcher · Computational Linguistics & NLP
+title: Postdoctoral Researcher in Computational Linguistics
 affiliation: Department of Linguistics, University of Tübingen
 photo: assets/photo.jpg
 
@@ -104,10 +104,6 @@ experience:
     industry_bullets:
       - Led three externally funded research projects (one national, two provincial; PI on two) from proposal to delivery, applying computational and statistical text analysis.
       - Taught and supervised undergraduate and postgraduate students.
-  - role: Visiting Scholar
-    org: University of Tübingen, Germany — host Prof. Dr. Ingrid Hotz-Davies
-    years: 10.2018 – 10.2019
-    industry: false
   - role: Lecturer
     org: Taizhou University — Zhejiang, China
     years: 08.2007 – 08.2012
@@ -251,10 +247,13 @@ publications:
     industry: true
     venue: Proceedings of Interspeech 2026
   - section: conference
-    authors: "Wang, R."
+    authors: "Sun, K.; Wang, R."
+    corresponding: true
     year: 2026
     title: "Non-linear effects of semantic relevance on word duration in spontaneous speech"
     venue: Proceedings of Interspeech 2026
+    pages: "2984–2988"
+    doi: 10.21437/interspeech.2026-1062
   - section: conference
     authors: "Wang, R."
     year: 2026
@@ -275,18 +274,18 @@ publications:
     authors: "Wang, R.; Sun, K."
     year: 2026
     title: "Post-training changes replies to emotional messages while measured affect representations remain stable"
-    note: under review at ICLR 2027
+    note: under review at ICLR 2027 · overall score 2.67/4
   - section: preprint
     authors: "Wang, R.; Sun, K."
     year: 2026
     title: "Beyond lexical alignment: Testing cross-lingual colour representations against human naming"
-    note: under review at ICLR 2027
+    note: under review at ICLR 2027 · overall score 3.0/4
   - section: preprint
     authors: "Wang, R.; Sun, K."
     year: 2026
     title: "Prior over evidence: Stereotype-driven diagnosis in LLM-based L2 pronunciation feedback"
     industry: true
-    note: under review at NAACL 2027
+    note: under review at NAACL 2027 · overall score 3.33/5
   - section: preprint
     authors: "Sun, K.; Wang, R."
     corresponding: true
@@ -303,16 +302,15 @@ publications:
     industry: true
     venue: arXiv:2512.09552
     url: https://arxiv.org/abs/2512.09552
-  - section: preprint
-    authors: "Sun, K.; Wang, R."
-    year: 2025
-    title: "Mind the gap: Rethinking AI's path from computation to human-like intelligence"
-    note: under review
-  - section: preprint
-    authors: "Sun, K.; Wang, R."
-    year: 2025
-    title: "Tracking neural dynamics of language comprehension: Semantic integration and lexical expectation during naturalistic discourse reading across extensive EEG channels"
-    note: under review
+#  - section: preprint
+#    authors: "Sun, K.; Wang, R."
+#    year: 2025
+#    title: "Mind the gap: Rethinking AI's path from computation to human-like intelligence"
+#  - section: preprint
+#    authors: "Sun, K.; Wang, R."
+#    year: 2025
+#    title: "Tracking neural dynamics of language comprehension: Semantic integration and lexical expectation during naturalistic discourse reading across extensive EEG channels"
+#    note: under review
   - section: preprint
     authors: "Sun, K.; Wang, R."
     year: 2024
@@ -420,6 +418,15 @@ publications:
 #    lang: in Chinese
 
 # ------------------------------------------------------------
+# ---------- teaching (homepage only — not in the PDF) ----------
+teaching:
+  - years: Winter 2026/27
+    course: "Do Language Models Model Language or the Human Mind?"
+    where: Department of Linguistics, University of Tübingen
+  - years: Summer 2025/26
+    course: "Tutorial series: Large language models for social sciences research; NLP in the era of LLMs"
+    where: Department of Linguistics, University of Tübingen
+
 grants:
   - years: 2020 – 2024
     funder: National Social Science Fund of China

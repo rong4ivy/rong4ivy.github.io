@@ -153,22 +153,22 @@ footer { max-width: 1180px; margin: 0 auto; padding: 22px 40px 40px; color: var(
    ============================================================ */
 @media screen {
   :root {
-    --ink: #20242b;
-    --text: #292d34;
-    --muted: #515761;
-    --faint: #69717a;
-    --accent: #354c78;
-    --accent-dark: #273958;
+    --ink: #11151b;
+    --text: #1c2129;
+    --muted: #3b4350;
+    --faint: #4d5562;
+    --accent: #1f3f73;
+    --accent-dark: #152d55;
     --accent-soft: #e8edf5;
-    --blue2: #4a6a9e;
+    --blue2: #2f5592;
     --blue2-soft: #edf1f6;
     --blue3: #687da5;
-    --rule: #d5d9de;
+    --rule: #cfd5dd;
     --bg: #f8f9fc;
   }
   html { background: var(--bg); }
-  body { font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif; font-size: 16.5px; line-height: 1.72; color: var(--text); }
-  h1, h2, h3, h4, .brand { font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 16.5px; line-height: 1.7; color: var(--text); -webkit-font-smoothing: auto; }
+  h1, h2, h3, h4, .brand { font-family: Charter, "Bitstream Charter", Cambria, Georgia, serif; }
   section:nth-of-type(even)::before { background: #f0f3f8; }
 
   /* top bar */
@@ -228,6 +228,12 @@ footer { max-width: 1180px; margin: 0 auto; padding: 22px 40px 40px; color: var(
   .crosslink { background: var(--accent-soft); }
   .hero-cross { border-color: var(--accent); color: var(--accent); }
   .hero-cross:hover { background: var(--accent-soft); }
+  /* readability: darker secondary text, slightly heavier small text */
+  .row .org { color: var(--muted); font-size: 0.98rem; }
+  ol.pubs li { color: var(--text); }
+  ol.pubs li a { color: var(--accent); font-weight: 500; }
+  .hero-mail, .legend, .strengths span, .project p:last-child { color: var(--muted); }
+  .project .ctx { color: var(--blue2); }
   footer { color: var(--faint); }
 }
 
