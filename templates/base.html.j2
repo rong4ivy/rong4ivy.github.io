@@ -12,7 +12,7 @@
 <meta name="description" content="{{ cv.name }} — {{ page_subtitle }}">
 <meta name="author" content="{{ cv.name }}">
 {% block head_extra %}{% endblock %}
-<link rel="stylesheet" href="{{ base }}assets/style.css">
+<link rel="stylesheet" href="{{ base }}assets/style.css?v={{ asset_v }}">
 </head>
 <body class="{{ body_class }}">
 {% if not print %}
@@ -49,7 +49,7 @@
 {% else %}
 <section id="{{ nav[0][0] }}" class="hero">
   <div class="hero-side">
-    <img class="avatar" src="{{ base }}{{ cv.photo }}" alt="Photo of {{ cv.name }}">
+    <img class="avatar" src="{{ base }}{{ cv.photo }}?v={{ asset_v }}" alt="Photo of {{ cv.name }}">
     <h1>{{ cv.name }}</h1>
     <p class="hero-title">{{ page_title }}</p>
     <p class="hero-sub">{{ page_subtitle }}</p>

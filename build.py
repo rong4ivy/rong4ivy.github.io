@@ -66,6 +66,15 @@ PAGES = [
 ]
 
 
+def asset_version(cv) -> str:
+    """Short hash of stylesheet + photo: changes whenever they change, so browsers reload them."""
+    import hashlib
+    h = hashlib.sha1()
+    for f in ("assets/style.css", cv["photo"]):
+        h.update((ROOT / f).read_bytes())
+    return h.hexdigest()[:8]
+
+
 def render(cv, template, base, print_mode: bool, with_phone: bool = False) -> str:
     env = Environment(loader=FileSystemLoader(ROOT / "templates"),
                       autoescape=select_autoescape(["html", "j2"]),
@@ -89,7 +98,7 @@ def render(cv, template, base, print_mode: bool, with_phone: bool = False) -> st
     return env.get_template(template).render(
         cv=cv, c=cv["contact"], pubs=pubs, selected=selected, n_pubs=len(cv["publications"]),
         pub=make_pub(cv["me"]), print=print_mode, with_phone=with_phone, base=base,
-        updated=datetime.date.today().strftime("%B %Y"))
+        updated=datetime.date.today().strftime("%B %Y"), asset_v=asset_version(cv))
 
 
 def find_chrome():
