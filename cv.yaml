@@ -182,12 +182,14 @@ publications:
     doi: 10.1111/cogs.70092
   - section: journal
     authors: "Sun, K.; Wang, R.; Baayen, R. H."
-    year: 2024
+    corresponding: true
+    year: 2025
     title: "Attention-aware measures of semantic relevance for predicting human reading behavior"
     venue: Linguistics
     note: in press
   - section: journal
     authors: "Sun, K.; Wang, R."
+    corresponding: true
     year: 2023
     title: "Semantic similarity and mutual information predicting sentence comprehension: The case of dangling topic construction in Chinese"
     venue: Journal of Cognitive Psychology
