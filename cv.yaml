@@ -82,7 +82,7 @@ experience:
       - Built ETL pipelines to structure unstructured vehicle-inspection reports; developed predictive models for inspection scheduling and interactive dashboards.
   - role: Assistant Professor
     org: Hangzhou Dianzi University — Hangzhou, China
-    years: 06.2016 – 06.2021
+    years: 06.2016 – 12.2022
     bullets:
       - Data-driven research in computational linguistics and digital humanities; secured one national and two provincial grants (PI on two).
       - "Taught English academic writing, general linguistics and gender in literature; supervised undergraduate and postgraduate students."
@@ -247,7 +247,7 @@ publications:
     authors: "Wang, R.; Sun, K."
     year: 2026
     title: "Prior over evidence: Stereotype-driven diagnosis in LLM-based L2 pronunciation feedback"
-    note: under review
+    note: under review at NAACL 2027
   - section: preprint
     authors: "Sun, K.; Wang, R."
     corresponding: true
@@ -279,18 +279,6 @@ publications:
     venue: arXiv:2404.14052
     url: https://arxiv.org/abs/2404.14052
     note: under review
-  - section: preprint
-    authors: "Sun, K.; Wang, R.; Søgaard, A."
-    year: 2024
-    title: "Comprehensive reassessment of large-scale evaluation outcomes in LLMs: A multifaceted statistical approach"
-    venue: arXiv:2403.15250
-    url: https://arxiv.org/abs/2403.15250
-  - section: preprint
-    authors: "Wang, R.; Kuhn, J."
-    year: 2024
-    title: "A pipeline of neural-symbolic integration to enhance spatial reasoning in large language models"
-    venue: arXiv:2411.18564
-    url: https://arxiv.org/abs/2411.18564
   - section: preprint
     authors: "Wang, R.; Sun, K."
     year: 2024
