@@ -9,7 +9,7 @@
 name: Rong Wang
 title: Postdoctoral Researcher · Computational Linguistics & NLP
 affiliation: Quantitative Linguistics, University of Tübingen
-photo: assets/photo.png
+photo: assets/photo.jpg
 
 contact:
   email: rong.wang@uni-tuebingen.de
@@ -128,6 +128,7 @@ publications:
   # ---------- journal articles ----------
   - section: journal
     authors: "Sun, K.; Wang, R.; Wu, Y."
+    corresponding: true
     year: 2026
     title: "Affective profiles of figurative language: Cognitive and computational insights"
     venue: Cognitive Computation
@@ -348,73 +349,73 @@ publications:
     venue: arXiv:2404.12077
     url: https://arxiv.org/abs/2404.12077
 
-  # ---------- earlier work: humanities & translation studies ----------
-  - section: earlier
-    authors: "Wang, R."
-    year: 2023
-    title: "Enchanting Africa in Rider Haggard's romances: An anthropological narration"
-    venue: Journal of Shandong Foreign Language Teaching
-    lang: in Chinese
-    doi: 10.16482/j.sdwy37-1026.2023-06-010
-  - section: earlier
-    authors: "Wang, R."
-    year: 2023
-    title: "Yan Fu's literary style in translation and linguistic worldview"
-    venue: Journal of Chengdu University of Technology
-    lang: in Chinese
-  - section: earlier
-    authors: "Wang, R."
-    year: 2020
-    title: "Imperial masculinities in Victorian adventure romances"
-    venue: Journal of Guangdong University of Foreign Studies
-    lang: in Chinese
-  - section: earlier
-    authors: "Wang, R."
-    year: 2020
-    title: "Revival of adventure romances and the crisis of masculinity in the late Victorian era"
-    venue: Journal of Chinese
-    lang: in Chinese
-  - section: earlier
-    authors: "Wang, R."
-    year: 2017
-    title: "Literary canonization of The Canterbury Tales in China"
-    venue: Journal of Hangzhou Dianzi University
-    lang: in Chinese
-  - section: earlier
-    authors: "Wang, R."
-    year: 2015
-    title: "A new interpretation of Yan Fu's translation from the perspective of Chinese traditional Tongcheng writing theory"
-    venue: Foreign Language and Foreign Language Teaching
-    lang: in Chinese
-  - section: earlier
-    authors: "Wang, R."
-    year: 2014
-    title: "The review of Contrastive Linguistics: History and philosophy"
-    venue: Languages in Contrast
-    doi: 10.1075/lic.9.2.06kun
-  - section: earlier
-    authors: "Wang, R."
-    year: 2014
-    title: "Translation activities of Buddhist monks and their influence on Chinese translation history"
-    venue: Journal of Macao Polytechnic Institute
-  - section: earlier
-    authors: "Wang, R."
-    year: 2014
-    title: "The reproduction of The Canterbury Tales in the context of popular culture"
-    venue: The Contemporary Film
-    lang: in Chinese
-  - section: earlier
-    authors: "Wang, R."
-    year: 2013
-    title: "On Yan Fu's view of language based on his coined terms"
-    venue: Guangxi Social Science
-    lang: in Chinese
-  - section: earlier
-    authors: "Wang, R.; Sun, K."
-    year: 2010
-    title: "An overview of punctuation studies overseas"
-    venue: Contemporary Linguistics
-    lang: in Chinese
+  # ---------- earlier work: humanities & translation studies ----------  (commented out: not shown anywhere)
+#  - section: earlier
+#    authors: "Wang, R."
+#    year: 2023
+#    title: "Enchanting Africa in Rider Haggard's romances: An anthropological narration"
+#    venue: Journal of Shandong Foreign Language Teaching
+#    lang: in Chinese
+#    doi: 10.16482/j.sdwy37-1026.2023-06-010
+#  - section: earlier
+#    authors: "Wang, R."
+#    year: 2023
+#    title: "Yan Fu's literary style in translation and linguistic worldview"
+#    venue: Journal of Chengdu University of Technology
+#    lang: in Chinese
+#  - section: earlier
+#    authors: "Wang, R."
+#    year: 2020
+#    title: "Imperial masculinities in Victorian adventure romances"
+#    venue: Journal of Guangdong University of Foreign Studies
+#    lang: in Chinese
+#  - section: earlier
+#    authors: "Wang, R."
+#    year: 2020
+#    title: "Revival of adventure romances and the crisis of masculinity in the late Victorian era"
+#    venue: Journal of Chinese
+#    lang: in Chinese
+#  - section: earlier
+#    authors: "Wang, R."
+#    year: 2017
+#    title: "Literary canonization of The Canterbury Tales in China"
+#    venue: Journal of Hangzhou Dianzi University
+#    lang: in Chinese
+#  - section: earlier
+#    authors: "Wang, R."
+#    year: 2015
+#    title: "A new interpretation of Yan Fu's translation from the perspective of Chinese traditional Tongcheng writing theory"
+#    venue: Foreign Language and Foreign Language Teaching
+#    lang: in Chinese
+#  - section: earlier
+#    authors: "Wang, R."
+#    year: 2014
+#    title: "The review of Contrastive Linguistics: History and philosophy"
+#    venue: Languages in Contrast
+#    doi: 10.1075/lic.9.2.06kun
+#  - section: earlier
+#    authors: "Wang, R."
+#    year: 2014
+#    title: "Translation activities of Buddhist monks and their influence on Chinese translation history"
+#    venue: Journal of Macao Polytechnic Institute
+#  - section: earlier
+#    authors: "Wang, R."
+#    year: 2014
+#    title: "The reproduction of The Canterbury Tales in the context of popular culture"
+#    venue: The Contemporary Film
+#    lang: in Chinese
+#  - section: earlier
+#    authors: "Wang, R."
+#    year: 2013
+#    title: "On Yan Fu's view of language based on his coined terms"
+#    venue: Guangxi Social Science
+#    lang: in Chinese
+#  - section: earlier
+#    authors: "Wang, R.; Sun, K."
+#    year: 2010
+#    title: "An overview of punctuation studies overseas"
+#    venue: Contemporary Linguistics
+#    lang: in Chinese
 
 # ------------------------------------------------------------
 grants:

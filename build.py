@@ -73,11 +73,19 @@ def render(cv, template, base, print_mode: bool, with_phone: bool = False) -> st
     pubs = {}
     for p in cv["publications"]:
         pubs.setdefault(p["section"], []).append(p)
+    me = cv["me"]
+
+    def order(p):
+        # newest year first; within a year, papers where I am first author come first;
+        # otherwise keep the order of cv.yaml (sort is stable)
+        first = p["authors"].split(";")[0].strip() == me
+        return (-int(p["year"]), 0 if first else 1)
+
     for lst in pubs.values():
-        lst.sort(key=lambda p: -int(p["year"]))  # stable: keeps file order within a year
+        lst.sort(key=order)
     for key in ("journal", "conference", "preprint", "earlier"):
         pubs.setdefault(key, [])
-    selected = sorted((p for p in cv["publications"] if p.get("industry")), key=lambda p: -int(p["year"]))
+    selected = sorted((p for p in cv["publications"] if p.get("industry")), key=order)
     return env.get_template(template).render(
         cv=cv, c=cv["contact"], pubs=pubs, selected=selected, n_pubs=len(cv["publications"]),
         pub=make_pub(cv["me"]), print=print_mode, with_phone=with_phone, base=base,

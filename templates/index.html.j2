@@ -38,11 +38,13 @@
   <h3>{{ label }}</h3>
   <ol class="pubs">{% for p in pubs[key] %}{{ pub(p) }}{% endfor %}</ol>
   {% endfor %}
+{% if pubs.earlier %}
   <details{% if print %} open{% endif %}>
     <summary>Earlier work in literary studies &amp; translation studies ({{ pubs.earlier|length }})</summary>
     <h3>Earlier work · literary &amp; translation studies</h3>
     <ol class="pubs">{% for p in pubs.earlier %}{{ pub(p) }}{% endfor %}</ol>
   </details>
+  {% endif %}
 </section>
 
 <section id="grants">
