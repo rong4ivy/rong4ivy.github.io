@@ -123,15 +123,6 @@ me: Wang, R.
 publications:
   # ---------- journal articles ----------
   - section: journal
-    authors: "Sun, K.; Wang, R.; Wu, Y."
-    corresponding: true
-    year: 2026
-    title: "Affective profiles of figurative language: Cognitive and computational insights"
-    venue: Cognitive Computation
-    volume: "18"
-    pages: "115"
-    doi: 10.1007/s12559-026-10648-w
-  - section: journal
     authors: "Sun, K.; Wang, R."
     corresponding: true
     year: 2026
@@ -168,6 +159,15 @@ publications:
     volume: "18"
     pages: "e25"
     doi: 10.1017/langcog.2026.10072
+  - section: journal
+    authors: "Sun, K.; Wang, R.; Wu, Y."
+    corresponding: true
+    year: 2026
+    title: "Affective profiles of figurative language: Cognitive and computational insights"
+    venue: Cognitive Computation
+    volume: "18"
+    pages: "115"
+    doi: 10.1007/s12559-026-10648-w
   - section: journal
     authors: "Sun, K.; Wang, R."
     year: 2025

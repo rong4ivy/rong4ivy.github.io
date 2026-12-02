@@ -34,7 +34,7 @@
 <section id="publications">
   <h2>Publications</h2>
   <p class="legend"><span class="me">Bold</span> = me · * = corresponding author</p>
-  {% for key, label in [("journal","Journal articles"),("conference","Conference & workshop papers"),("preprint","Preprints & under review")] %}
+  {% for key, label in [("conference","Conference papers"),("journal","Journal articles"),("preprint","Preprints & under review")] %}
   <h3>{{ label }}</h3>
   <ol class="pubs">{% for p in pubs[key] %}{{ pub(p) }}{% endfor %}</ol>
   {% endfor %}
