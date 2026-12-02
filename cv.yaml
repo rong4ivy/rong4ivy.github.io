@@ -527,10 +527,11 @@ industry:
     - name: Statistical audit of LLM scaling and “emergent abilities”
       context: Neurocomputing, 2026
       text: >-
-        Re-analysed a large pool of published LLM evaluation results with ANOVA,
-        Tukey HSD, GAMMs and clustering. The analysis challenges common
-        assumptions about emergent abilities and about the effects of training
-        type and architecture on benchmark performance.
+        Re-analysed two datasets of LLM evaluation results from the Open LLM
+        Leaderboard, collected at different times for temporal cross-validation,
+        with ANOVA, Tukey HSD, GAMMs and clustering. The results challenge common
+        assumptions about scaling laws, emergent abilities, and the influence of
+        training type and architecture on benchmark performance.
       url: https://doi.org/10.1016/j.neucom.2025.132542
     - name: Do LLMs really have “cultural tendencies”?
       context: arXiv preprint, 2025
@@ -543,8 +544,11 @@ industry:
     - name: LLM politeness vs. human pragmatic norms
       context: Findings of EMNLP, 2026
       text: >-
-        Benchmarked LLM politeness judgments against human pragmatic norms and
-        showed where model judgments and human judgments systematically diverge.
+        Evaluated seven LLMs on two English politeness datasets (continuous
+        ratings and three-way labels). Models agree more with each other than with
+        humans, and show systematic “neutral compression” — over-predicting
+        Neutral and under-predicting Impolite — a pattern that persists against
+        expert consensus.
       url: https://doi.org/10.18653/2026.findings-emnlp.1248
     - name: Personality_LM — open model on Hugging Face
       context: 70K downloads in 3 months
@@ -557,6 +561,9 @@ industry:
     - name: Evaluating neural text-to-speech
       context: Interspeech, 2026
       text: >-
-        Evaluated neural TTS architectures with prosodic, acoustic and
-        information-theoretic metrics, showing that synthetic speech diverges
-        from human speech differently at the prosodic and segmental levels.
+        Analysed four TTS systems (Tacotron2-DDC, FastSpeech2, Glow-TTS,
+        MixerTTS) on 13,100 matched utterances to locate where synthesis departs
+        from natural speech: global pitch variability is compressed while local
+        pitch reversals increase, and vowel spaces shrink to 9–30% of the human
+        baseline. The two deviations are largely uncorrelated — quality
+        dimensions that MOS-style metrics conflate.
