@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rong Wang — AI / LLM Engineer</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="industry">
+<header>
+  <img src="../assets/photo.png" alt="Photo of Rong Wang">
+  <div>
+    <h1>Rong Wang</h1>
+    <p class="subtitle"><span class="tagline">AI / LLM Engineer</span> · LLM evaluation · AI safety · applied NLP</p>
+    <p class="links">
+      <a href="mailto:rong.wang@uni-tuebingen.de">rong.wang@uni-tuebingen.de</a>
+      <span>Tübingen, Germany</span>
+<a href="https://github.com/rong4ivy">github.com/rong4ivy</a><a href="https://www.linkedin.com/in/rong-wang-998b89219">LinkedIn</a><a href="Rong_Wang_Resume.pdf">Résumé (PDF)</a>    </p>
+  </div>
+</header>
+
+<div class="highlights">
+<div><b>~3,000</b><span>multilingual adversarial prompts tested against Llama Guard 3</span></div><div><b>+40–50%</b><span>accuracy gain of my LLM + ASP pipeline over direct prompting (StepGame)</span></div><div><b>70K</b><span>downloads of my open Personality_LM model in its first three months</span></div><div><b>4</b><span>working languages — Chinese, English, German, Japanese</span></div></div>
+
+<nav>
+  <a href="#summary">Summary</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
+  <a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#education">Education</a>
+</nav>
+
+<section id="summary">
+  <h2>Summary</h2>
+  <p class="about">AI/LLM engineer and NLP researcher who builds and evaluates language-model systems with statistical rigour. I have red-teamed a production safety classifier across languages, built neural-symbolic LLM pipelines, released open models on Hugging Face, and published LLM-evaluation work in Neural Networks, Neurocomputing and Findings of EMNLP. My edge is the combination of hands-on ML/LLM engineering with solid inferential statistics — I can tell when a benchmark gain, a capability claim or a safety property actually holds — and native Chinese plus English and German for cross-lingual evaluation.</p>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <dl class="kv">
+<dt>LLM engineering</dt><dd>Fine-tuning &amp; post-training (PEFT/LoRA, TRL); RAG; DSPy, LangChain, LlamaIndex; prompt &amp; context design; agentic workflows (Claude Code, Codex, CrewAI, AutoGen)</dd><dt>Evaluation &amp; safety</dt><dd>Red-teaming, adversarial &amp; multilingual testing, benchmark design, bias and robustness analysis, statistical testing (ANOVA, mixed-effects models, GAMMs)</dd><dt>ML / NLP</dt><dd>PyTorch, Hugging Face Transformers, scikit-learn, XGBoost; embeddings and probing; speech / TTS evaluation</dd><dt>Data &amp; tooling</dt><dd>Python (advanced), R (advanced), SQL, Bash, JavaScript; Pandas, NumPy; ETL pipelines; dashboards (Power BI); Git</dd><dt>Cloud</dt><dd>Azure ML &amp; AI Studio, AWS SageMaker &amp; Bedrock</dd><dt>Certificates</dt><dd>Microsoft Azure Data Scientist Associate; AWS AI Practitioner; Agent Engineer</dd><dt>Languages</dt><dd>Chinese (native), English (C1+), German (B2), Japanese (B1)</dd>  </dl>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="row">
+    <div class="when">04.2025 – present</div>
+    <div class="what"><strong>Postdoctoral Researcher</strong> <span class="org">· University of Tübingen, Germany — group of Prof. Dr. Harald Baayen</span>
+<ul><li>Design and run statistical evaluations of LLM claims — emergent abilities, cultural tendencies, pragmatic alignment, stereotype-driven bias — across multiple model families and languages.</li><li>Build end-to-end evaluation pipelines in Python and R: prompt-based probing, embedding extraction, fine-tuned open models, and mixed-effects / GAMM analysis.</li><li>Developed attention-aware semantic-relevance metrics and validated them against human eye-tracking and EEG data.</li><li>Evaluate neural text-to-speech systems with prosodic, acoustic and information-theoretic metrics.</li><li>Published in Neural Networks, Neurocomputing, Findings of EMNLP and Interspeech (2025–2026).</li></ul>    </div>
+  </div>
+  <div class="row">
+    <div class="when">12.2024 – 03.2025</div>
+    <div class="what"><strong>AI Prompt Engineer</strong> <span class="org">· TELUS International Digital AI — Essen, Germany</span>
+<ul><li>Tested and audited ~3,000 multilingual adversarial prompts against Llama Guard 3 in a Meta-facing GenAI safety project.</li><li>Covered prompt attacks, jailbreak patterns and policy edge cases; audited annotations and model outputs for policy compliance, robustness and consistency.</li><li>Found that non-English prompts bypassed safety filtering more readily than English ones — a cross-lingual safety gap.</li></ul>    </div>
+  </div>
+  <div class="row">
+    <div class="when">10.2023 – 04.2024</div>
+    <div class="what"><strong>Data Science Intern</strong> <span class="org">· DEKRA GmbH — Stuttgart, Germany</span>
+<ul><li>Built ETL pipelines to extract, clean and structure unstructured vehicle-inspection reports.</li><li>Developed machine-learning models to predict and optimise equipment inspection schedules.</li><li>Created interactive dashboards shared with teams across international markets.</li></ul>    </div>
+  </div>
+  <div class="row">
+    <div class="when">06.2016 – 12.2022</div>
+    <div class="what"><strong>Assistant Professor</strong> <span class="org">· Hangzhou Dianzi University — Hangzhou, China</span>
+<ul><li>Led three externally funded research projects (one national, two provincial; PI on two) from proposal to delivery, applying computational and statistical text analysis.</li><li>Taught and supervised undergraduate and postgraduate students.</li></ul>    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Selected Projects</h2>
+  <div class="projects">
+    <div class="project">
+      <h4>Multilingual red-teaming of a production safety classifier</h4>
+      <p class="ctx">TELUS International · Meta-facing project</p>
+      <p>Tested ~3,000 multilingual adversarial prompts against Llama Guard 3, covering prompt attacks and policy edge cases. Found that non-English prompts bypassed safety filtering more readily than English ones — a cross-lingual gap in a deployed safety layer.</p>
+    </div>
+    <div class="project">
+      <h4><a href="https://doi.org/10.1016/j.neunet.2025.108022">Neural-symbolic spatial reasoning with DSPy</a></h4>
+      <p class="ctx">Neural Networks, 2026</p>
+      <p>Built a DSPy pipeline in which an LLM translates problems into Answer Set Programming and iterates with the ASP solver on errors. Reached 82% accuracy on StepGame and 69% on SparQA — 40–50% and 8–15% above direct prompting — and held up across DeepSeek, Llama 3 70B and GPT models.</p>
+    </div>
+    <div class="project">
+      <h4><a href="https://doi.org/10.1016/j.neucom.2025.132542">Statistical audit of LLM scaling and “emergent abilities”</a></h4>
+      <p class="ctx">Neurocomputing, 2026</p>
+      <p>Re-analysed a large pool of published LLM evaluation results with ANOVA, Tukey HSD, GAMMs and clustering. The analysis challenges common assumptions about emergent abilities and about the effects of training type and architecture on benchmark performance.</p>
+    </div>
+    <div class="project">
+      <h4><a href="https://arxiv.org/abs/2510.05869">Do LLMs really have “cultural tendencies”?</a></h4>
+      <p class="ctx">arXiv preprint, 2025</p>
+      <p>Replicated a published claim that prompt language shifts LLMs between “Eastern” and “Western” reasoning styles, using more models and more test items. Prompt language had minimal effect: the reported tendencies were fragile artefacts of model choice and task design.</p>
+    </div>
+    <div class="project">
+      <h4><a href="https://doi.org/10.18653/2026.findings-emnlp.1248">LLM politeness vs. human pragmatic norms</a></h4>
+      <p class="ctx">Findings of EMNLP, 2026</p>
+      <p>Benchmarked LLM politeness judgments against human pragmatic norms and showed where model judgments and human judgments systematically diverge.</p>
+    </div>
+    <div class="project">
+      <h4><a href="https://huggingface.co/KevSun/Personality_LM">Personality_LM — open model on Hugging Face</a></h4>
+      <p class="ctx">70K downloads in 3 months</p>
+      <p>Fine-tuned RoBERTa on the PANDORA Reddit corpus to predict continuous Big Five personality scores instead of binary labels, outperforming binary classification baselines. Companion model for multi-dimensional automatic essay scoring of L2 writing.</p>
+    </div>
+    <div class="project">
+      <h4>Evaluating neural text-to-speech</h4>
+      <p class="ctx">Interspeech, 2026</p>
+      <p>Evaluated neural TTS architectures with prosodic, acoustic and information-theoretic metrics, showing that synthetic speech diverges from human speech differently at the prosodic and segmental levels.</p>
+    </div>
+  </div>
+</section>
+
+<section id="publications">
+  <h2>Selected Publications</h2>
+  <ol class="pubs"><li>Sun, K., &amp; <span class="me">Wang, R.*</span> (2026). <a href="https://doi.org/10.1016/j.neucom.2025.132542">Breaking myths in LLM scaling and emergent abilities with a comprehensive statistical analysis</a>. <span class="venue">Neurocomputing</span>, <i>670</i>, 132542.</li><li><span class="me">Wang, R.</span>, &amp; Sun, K. (2026). <a href="https://doi.org/10.1016/j.neunet.2025.108022">DSPy-based neural-symbolic pipeline to enhance spatial reasoning in LLMs</a>. <span class="venue">Neural Networks</span>, <i>193</i>, 108022.</li><li><span class="me">Wang, R.</span>, Sun, K., &amp; Guo, Y. (2026). <a href="https://doi.org/10.18653/2026.findings-emnlp.1248">Polite but misaligned: Evaluating LLM politeness judgments against human pragmatic norms</a>. <span class="venue">Findings of the Association for Computational Linguistics: EMNLP 2026</span>, 26402–26421.</li><li><span class="me">Wang, R.</span>, Sun, K., &amp; Baayen, R. H. (2026). Not flat, but dissociated: Prosodic and segmental divergence in neural TTS. <span class="venue">Proceedings of Interspeech 2026</span>.</li><li><span class="me">Wang, R.</span> (2026). <a href="https://doi.org/10.18653/2026.oracle-main.33">Do multilingual models represent colour differently across languages? The gap is in the vocabularies</a>. <span class="venue">Proceedings of the Workshop on Open Reasoning Across Cultures and Languages (ORACLE)</span>, 476–483.</li><li><span class="me">Wang, R.</span>, &amp; Sun, K. (2026). Prior over evidence: Stereotype-driven diagnosis in LLM-based L2 pronunciation feedback. <span class="tag">under review at NAACL 2027</span></li><li>Sun, K., &amp; <span class="me">Wang, R.*</span> (2025). <a href="https://arxiv.org/abs/2510.05869">The fragility of “cultural tendencies” in LLMs</a>. <span class="venue">arXiv:2510.05869</span>.</li><li>Sun, K., &amp; <span class="me">Wang, R.*</span> (2025). <a href="https://arxiv.org/abs/2512.09552">A systematic framework of application methods for large language models in language sciences</a>. <span class="venue">arXiv:2512.09552</span>.</li></ol>
+  <p class="crosslink">Full list of 42 publications, research grants and teaching:
+    <a href="../">academic CV &amp; publications →</a></p>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="row">
+    <div class="when">2021 – 2024</div>
+    <div class="what"><strong>M.Sc. in Computational Linguistics</strong> <span class="org">· University of Stuttgart (IMS), Germany</span>
+<ul><li>Thesis: Enhancing Spatial Reasoning Capability of LLMs via Prompting &amp; Neural-Symbolic Integration</li></ul>    </div>
+  </div>
+  <div class="row">
+    <div class="when">2012 – 2016</div>
+    <div class="what"><strong>Ph.D. in Digital Humanities</strong> <span class="org">· Zhejiang University, China</span>
+    </div>
+  </div>
+  <div class="row">
+    <div class="when">2005 – 2007</div>
+    <div class="what"><strong>M.A. in Linguistics</strong> <span class="org">· Beihang University, China</span>
+    </div>
+  </div>
+  <div class="row">
+    <div class="when">2001 – 2005</div>
+    <div class="what"><strong>B.A. in English (Minor in Auditing)</strong> <span class="org">· Nanjing Audit University, China</span>
+    </div>
+  </div>
+</section>
+
+<footer>Last updated December 2026<span class="web-only"> · <a href="Rong_Wang_Resume.pdf">Download résumé (PDF)</a> · <a href="../">Academic CV</a></span></footer>
+</body>
+</html>

@@ -2,7 +2,8 @@
 #  Rong Wang — CV / homepage content
 #  This is the ONLY file you normally edit.
 #  After editing, run:   python3 build.py
-#  (regenerates index.html and Rong_Wang_CV.pdf)
+#  (regenerates the academic site /, the industry site /industry/ and their PDFs)
+#  Keys starting with industry_ / the `industry:` block only affect /industry/.
 # ============================================================
 
 name: Rong Wang
@@ -69,29 +70,48 @@ experience:
       - Model eye-tracking and EEG data with generalised additive mixed models (GAMMs).
       - Statistically evaluate large language models — emergent-ability claims, cross-cultural robustness, stereotype and intrinsic bias.
       - Evaluate neural text-to-speech architectures with prosodic, acoustic and information-theoretic metrics.
+    industry_bullets:
+      - Design and run statistical evaluations of LLM claims — emergent abilities, cultural tendencies, pragmatic alignment, stereotype-driven bias — across multiple model families and languages.
+      - "Build end-to-end evaluation pipelines in Python and R: prompt-based probing, embedding extraction, fine-tuned open models, and mixed-effects / GAMM analysis."
+      - Developed attention-aware semantic-relevance metrics and validated them against human eye-tracking and EEG data.
+      - Evaluate neural text-to-speech systems with prosodic, acoustic and information-theoretic metrics.
+      - Published in Neural Networks, Neurocomputing, Findings of EMNLP and Interspeech (2025–2026).
   - role: AI Prompt Engineer
     org: TELUS International Digital AI — Essen, Germany
     years: 12.2024 – 03.2025
     bullets:
       - Tested and audited ~3,000 multilingual adversarial prompts against Llama Guard 3 in a Meta-facing GenAI safety project (red-teaming, prompt attacks, policy edge cases).
       - Found that non-English prompts bypassed safety filtering more readily than English ones.
+    industry_bullets:
+      - Tested and audited ~3,000 multilingual adversarial prompts against Llama Guard 3 in a Meta-facing GenAI safety project.
+      - Covered prompt attacks, jailbreak patterns and policy edge cases; audited annotations and model outputs for policy compliance, robustness and consistency.
+      - Found that non-English prompts bypassed safety filtering more readily than English ones — a cross-lingual safety gap.
   - role: Data Science Intern
     org: DEKRA GmbH — Stuttgart, Germany
     years: 10.2023 – 04.2024
     bullets:
       - Built ETL pipelines to structure unstructured vehicle-inspection reports; developed predictive models for inspection scheduling and interactive dashboards.
+    industry_bullets:
+      - Built ETL pipelines to extract, clean and structure unstructured vehicle-inspection reports.
+      - Developed machine-learning models to predict and optimise equipment inspection schedules.
+      - Created interactive dashboards shared with teams across international markets.
   - role: Assistant Professor
     org: Hangzhou Dianzi University — Hangzhou, China
     years: 06.2016 – 12.2022
     bullets:
       - Data-driven research in computational linguistics and digital humanities; secured one national and two provincial grants (PI on two).
       - "Taught English academic writing, general linguistics and gender in literature; supervised undergraduate and postgraduate students."
+    industry_bullets:
+      - Led three externally funded research projects (one national, two provincial; PI on two) from proposal to delivery, applying computational and statistical text analysis.
+      - Taught and supervised undergraduate and postgraduate students.
   - role: Visiting Scholar
     org: University of Tübingen, Germany — host Prof. Dr. Ingrid Hotz-Davies
     years: 10.2018 – 10.2019
+    industry: false
   - role: Lecturer
     org: Taizhou University — Zhejiang, China
     years: 08.2007 – 08.2012
+    industry: false
     bullets:
       - Taught graduate English reading and writing; research in translation studies.
 
@@ -119,6 +139,7 @@ publications:
     corresponding: true
     year: 2026
     title: "Breaking myths in LLM scaling and emergent abilities with a comprehensive statistical analysis"
+    industry: true
     venue: Neurocomputing
     volume: "670"
     pages: "132542"
@@ -127,6 +148,7 @@ publications:
     authors: "Wang, R.; Sun, K."
     year: 2026
     title: "DSPy-based neural-symbolic pipeline to enhance spatial reasoning in LLMs"
+    industry: true
     venue: Neural Networks
     volume: "193"
     pages: "108022"
@@ -215,6 +237,7 @@ publications:
     authors: "Wang, R.; Sun, K.; Guo, Y."
     year: 2026
     title: "Polite but misaligned: Evaluating LLM politeness judgments against human pragmatic norms"
+    industry: true
     venue: "Findings of the Association for Computational Linguistics: EMNLP 2026"
     pages: "26402–26421"
     doi: 10.18653/2026.findings-emnlp.1248
@@ -222,6 +245,7 @@ publications:
     authors: "Wang, R.; Sun, K.; Baayen, R. H."
     year: 2026
     title: "Not flat, but dissociated: Prosodic and segmental divergence in neural TTS"
+    industry: true
     venue: Proceedings of Interspeech 2026
   - section: conference
     authors: "Wang, R."
@@ -232,6 +256,7 @@ publications:
     authors: "Wang, R."
     year: 2026
     title: "Do multilingual models represent colour differently across languages? The gap is in the vocabularies"
+    industry: true
     venue: Proceedings of the Workshop on Open Reasoning Across Cultures and Languages (ORACLE)
     pages: "476–483"
     doi: 10.18653/2026.oracle-main.33
@@ -257,12 +282,14 @@ publications:
     authors: "Wang, R.; Sun, K."
     year: 2026
     title: "Prior over evidence: Stereotype-driven diagnosis in LLM-based L2 pronunciation feedback"
+    industry: true
     note: under review at NAACL 2027
   - section: preprint
     authors: "Sun, K.; Wang, R."
     corresponding: true
     year: 2025
     title: "The fragility of “cultural tendencies” in LLMs"
+    industry: true
     venue: arXiv:2510.05869
     url: https://arxiv.org/abs/2510.05869
   - section: preprint
@@ -270,6 +297,7 @@ publications:
     corresponding: true
     year: 2025
     title: "A systematic framework of application methods for large language models in language sciences"
+    industry: true
     venue: arXiv:2512.09552
     url: https://arxiv.org/abs/2512.09552
   - section: preprint
@@ -433,3 +461,102 @@ skills:
     text: Microsoft Azure Data Scientist Associate; AWS AI Practitioner; Agent Engineer
   - name: Languages
     text: Chinese (native), English (C1+), German (B2), Japanese (B1)
+
+# ============================================================
+#  INDUSTRY VERSION  (rong4ivy.github.io/industry/ — not linked from the academic site)
+#  Experience, education and publications above are reused:
+#    industry_bullets: replaces bullets on the industry page
+#    industry: false   hides an experience item there
+#    industry: true    (on a publication) puts it in "Selected publications"
+# ============================================================
+industry:
+  title: AI / LLM Engineer
+  tagline: LLM evaluation · AI safety · applied NLP
+  summary: >-
+    AI/LLM engineer and NLP researcher who builds and evaluates language-model
+    systems with statistical rigour. I have red-teamed a production safety
+    classifier across languages, built neural-symbolic LLM pipelines, released
+    open models on Hugging Face, and published LLM-evaluation work in Neural
+    Networks, Neurocomputing and Findings of EMNLP. My edge is the combination of
+    hands-on ML/LLM engineering with solid inferential statistics — I can tell
+    when a benchmark gain, a capability claim or a safety property actually holds
+    — and native Chinese plus English and German for cross-lingual evaluation.
+
+  highlights:
+    - num: "~3,000"
+      text: multilingual adversarial prompts tested against Llama Guard 3
+    - num: "+40–50%"
+      text: accuracy gain of my LLM + ASP pipeline over direct prompting (StepGame)
+    - num: "70K"
+      text: downloads of my open Personality_LM model in its first three months
+    - num: "4"
+      text: working languages — Chinese, English, German, Japanese
+
+  skills:
+    - name: LLM engineering
+      text: Fine-tuning & post-training (PEFT/LoRA, TRL); RAG; DSPy, LangChain, LlamaIndex; prompt & context design; agentic workflows (Claude Code, Codex, CrewAI, AutoGen)
+    - name: Evaluation & safety
+      text: Red-teaming, adversarial & multilingual testing, benchmark design, bias and robustness analysis, statistical testing (ANOVA, mixed-effects models, GAMMs)
+    - name: ML / NLP
+      text: PyTorch, Hugging Face Transformers, scikit-learn, XGBoost; embeddings and probing; speech / TTS evaluation
+    - name: Data & tooling
+      text: Python (advanced), R (advanced), SQL, Bash, JavaScript; Pandas, NumPy; ETL pipelines; dashboards (Power BI); Git
+    - name: Cloud
+      text: Azure ML & AI Studio, AWS SageMaker & Bedrock
+    - name: Certificates
+      text: Microsoft Azure Data Scientist Associate; AWS AI Practitioner; Agent Engineer
+    - name: Languages
+      text: Chinese (native), English (C1+), German (B2), Japanese (B1)
+
+  projects:
+    - name: Multilingual red-teaming of a production safety classifier
+      context: TELUS International · Meta-facing project
+      text: >-
+        Tested ~3,000 multilingual adversarial prompts against Llama Guard 3,
+        covering prompt attacks and policy edge cases. Found that non-English
+        prompts bypassed safety filtering more readily than English ones — a
+        cross-lingual gap in a deployed safety layer.
+    - name: Neural-symbolic spatial reasoning with DSPy
+      context: Neural Networks, 2026
+      text: >-
+        Built a DSPy pipeline in which an LLM translates problems into Answer Set
+        Programming and iterates with the ASP solver on errors. Reached 82%
+        accuracy on StepGame and 69% on SparQA — 40–50% and 8–15% above direct
+        prompting — and held up across DeepSeek, Llama 3 70B and GPT models.
+      url: https://doi.org/10.1016/j.neunet.2025.108022
+    - name: Statistical audit of LLM scaling and “emergent abilities”
+      context: Neurocomputing, 2026
+      text: >-
+        Re-analysed a large pool of published LLM evaluation results with ANOVA,
+        Tukey HSD, GAMMs and clustering. The analysis challenges common
+        assumptions about emergent abilities and about the effects of training
+        type and architecture on benchmark performance.
+      url: https://doi.org/10.1016/j.neucom.2025.132542
+    - name: Do LLMs really have “cultural tendencies”?
+      context: arXiv preprint, 2025
+      text: >-
+        Replicated a published claim that prompt language shifts LLMs between
+        “Eastern” and “Western” reasoning styles, using more models and more test
+        items. Prompt language had minimal effect: the reported tendencies were
+        fragile artefacts of model choice and task design.
+      url: https://arxiv.org/abs/2510.05869
+    - name: LLM politeness vs. human pragmatic norms
+      context: Findings of EMNLP, 2026
+      text: >-
+        Benchmarked LLM politeness judgments against human pragmatic norms and
+        showed where model judgments and human judgments systematically diverge.
+      url: https://doi.org/10.18653/2026.findings-emnlp.1248
+    - name: Personality_LM — open model on Hugging Face
+      context: 70K downloads in 3 months
+      text: >-
+        Fine-tuned RoBERTa on the PANDORA Reddit corpus to predict continuous
+        Big Five personality scores instead of binary labels, outperforming
+        binary classification baselines. Companion model for multi-dimensional
+        automatic essay scoring of L2 writing.
+      url: https://huggingface.co/KevSun/Personality_LM
+    - name: Evaluating neural text-to-speech
+      context: Interspeech, 2026
+      text: >-
+        Evaluated neural TTS architectures with prosodic, acoustic and
+        information-theoretic metrics, showing that synthetic speech diverges
+        from human speech differently at the prosodic and segmental levels.

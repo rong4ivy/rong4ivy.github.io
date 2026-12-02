@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build the homepage and the PDF CV from cv.yaml.
 
-    python3 build.py           # index.html + Rong_Wang_CV.pdf (public) + Rong_Wang_CV_private.pdf (with phone)
-    python3 build.py --no-pdf  # index.html only
+    python3 build.py           # both sites + PDFs (public, and *_private.pdf with phone)
+    python3 build.py --no-pdf  # HTML only
 
 Needs: pyyaml, jinja2, and Google Chrome (for the PDF).
 """
@@ -59,7 +59,14 @@ def make_pub(me):
     return pub
 
 
-def render(cv, print_mode: bool, with_phone: bool = False) -> str:
+# (template, output folder, path back to site root, PDF base name)
+PAGES = [
+    ("index.html.j2", ".", "", "Rong_Wang_CV"),                 # academic — rong4ivy.github.io/
+    ("industry.html.j2", "industry", "../", "Rong_Wang_Resume"),  # industry — /industry/ (unlinked)
+]
+
+
+def render(cv, template, base, print_mode: bool, with_phone: bool = False) -> str:
     env = Environment(loader=FileSystemLoader(ROOT / "templates"),
                       autoescape=select_autoescape(["html", "j2"]),
                       trim_blocks=True, lstrip_blocks=True)
@@ -70,8 +77,10 @@ def render(cv, print_mode: bool, with_phone: bool = False) -> str:
         lst.sort(key=lambda p: -int(p["year"]))  # stable: keeps file order within a year
     for key in ("journal", "conference", "preprint", "earlier"):
         pubs.setdefault(key, [])
-    return env.get_template("index.html.j2").render(
-        cv=cv, c=cv["contact"], pubs=pubs, pub=make_pub(cv["me"]), print=print_mode, with_phone=with_phone,
+    selected = sorted((p for p in cv["publications"] if p.get("industry")), key=lambda p: -int(p["year"]))
+    return env.get_template(template).render(
+        cv=cv, c=cv["contact"], pubs=pubs, selected=selected, n_pubs=len(cv["publications"]),
+        pub=make_pub(cv["me"]), print=print_mode, with_phone=with_phone, base=base,
         updated=datetime.date.today().strftime("%B %Y"))
 
 
@@ -87,24 +96,29 @@ def main():
     private = ROOT / "private.yaml"   # git-ignored: e.g.  phone: "+49 ..."
     if private.exists():
         cv["contact"].update(yaml.safe_load(private.read_text(encoding="utf-8")) or {})
-    (ROOT / "index.html").write_text(render(cv, False), encoding="utf-8")
-    print("✓ index.html")
+    for template, folder, base, _ in PAGES:
+        out = ROOT / folder
+        out.mkdir(exist_ok=True)
+        (out / "index.html").write_text(render(cv, template, base, False), encoding="utf-8")
+        print(f"✓ {folder}/index.html")
 
     if "--no-pdf" in sys.argv:
         return
     chrome = find_chrome()
     if not chrome:
         sys.exit("Chrome not found — install Google Chrome or run with --no-pdf")
-    # public PDF (linked from the website) has no phone; private one is for applications
-    for fname, with_phone in (("Rong_Wang_CV.pdf", False), ("Rong_Wang_CV_private.pdf", True)):
-        tmp = ROOT / "_cv_print.html"
-        tmp.write_text(render(cv, True, with_phone), encoding="utf-8")
-        pdf = ROOT / fname
-        subprocess.run([chrome, "--headless", "--disable-gpu", "--no-pdf-header-footer",
-                        f"--print-to-pdf={pdf}", tmp.as_uri()],
-                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        tmp.unlink()
-        print(f"✓ {fname}" + ("  (with phone — not uploaded)" if with_phone else ""))
+    # public PDFs (linked from the site) have no phone; *_private.pdf are for applications (git-ignored)
+    for template, folder, base, stem in PAGES:
+        for suffix, with_phone in (("", False), ("_private", True)):
+            tmp = ROOT / folder / "_print.html"
+            tmp.write_text(render(cv, template, base, True, with_phone), encoding="utf-8")
+            pdf = ROOT / folder / f"{stem}{suffix}.pdf"
+            subprocess.run([chrome, "--headless", "--disable-gpu", "--no-pdf-header-footer",
+                            f"--print-to-pdf={pdf}", tmp.as_uri()],
+                           check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            tmp.unlink()
+            print(f"✓ {folder}/{pdf.name}" + ("  (with phone — not uploaded)" if with_phone else ""))
+
 
 if __name__ == "__main__":
     main()
