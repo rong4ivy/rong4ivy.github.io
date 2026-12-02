@@ -13,7 +13,7 @@
 {% set hero_heading_print = "Research Profile" %}
 {% block hero_main %}
   <p class="about">{{ cv.about }}</p>
-  <h3>Research interests</h3>
+  <h3>Research directions</h3>
   <dl class="kv">
     {% for i in cv.interests %}<dt>{{ i.name }}</dt><dd>{{ i.text }}</dd>{% endfor %}
   </dl>

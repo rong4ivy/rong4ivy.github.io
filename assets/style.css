@@ -153,39 +153,38 @@ footer { max-width: 1180px; margin: 0 auto; padding: 22px 40px 40px; color: var(
    ============================================================ */
 @media screen {
   :root {
-    --ink: #321b25;
-    --text: #38252d;
-    --muted: #795b61;
-    --faint: #a77b78;
-    --accent: #a3324a;
-    --accent-dark: #782239;
-    --accent-soft: #f8e6e6;
-    --blue2: #bd4d55;
-    --blue2-soft: #fae9e5;
-    --blue3: #e77961;
-    --rule: #ead4cc;
-    --bg: #fffaf3;
+    --ink: #20242b;
+    --text: #292d34;
+    --muted: #515761;
+    --faint: #69717a;
+    --accent: #354c78;
+    --accent-dark: #273958;
+    --accent-soft: #e8edf5;
+    --blue2: #4a6a9e;
+    --blue2-soft: #edf1f6;
+    --blue3: #687da5;
+    --rule: #d5d9de;
+    --bg: #f8f9fc;
   }
   html { background: var(--bg); }
-  body { font-family: "Avenir Next", Avenir, "Trebuchet MS", sans-serif; font-size: 16.5px; line-height: 1.72; color: var(--text); }
-  h1, h2, h3, h4, .brand { font-family: Georgia, "Times New Roman", serif; }
-  section:nth-of-type(even)::before { background: #faeee6; }
+  body { font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif; font-size: 16.5px; line-height: 1.72; color: var(--text); }
+  h1, h2, h3, h4, .brand { font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif; }
+  section:nth-of-type(even)::before { background: #f0f3f8; }
 
   /* top bar */
   .brand { color: var(--ink); }
   .topnav a { color: var(--muted); }
-  .top-pdf { background: var(--accent); box-shadow: 0 2px 8px rgba(163,50,74,.28); }
+  .top-pdf { background: var(--accent); box-shadow: 0 2px 8px rgba(53,76,120,.2); }
   .top-pdf:hover { background: var(--accent-dark); }
 
   /* hero */
-  .hero { background: linear-gradient(180deg, #f8e5df 0%, #fffaf3 100%); }
-  .hero::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1;
-                  background: linear-gradient(180deg, #f8e5df 0%, #fff6ed 72%, #fffaf3 100%); }
   .hero { background: none; }
-  .avatar { width: 190px; height: 245px; border-radius: 48% 48% 5px 5px; object-position: center 22%;
-            box-shadow: 0 0 0 5px #fffaf3, 0 0 0 8px #d98b72, 0 12px 30px rgba(120,34,57,.2); }
+  .hero::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1;
+                  background: linear-gradient(180deg, #eaeff6 0%, #f1f4f9 72%, #f8f9fc 100%); }
+  .avatar { width: 160px; height: 206px; border-radius: 50%; object-position: center 18%;
+            box-shadow: 0 8px 24px rgba(38,52,76,.16); }
   .hero-side h1 { color: var(--ink); font-weight: 500; }
-  .hero-title { color: var(--text); font-weight: 500; }
+  .hero-title { color: var(--ink); font-weight: 600; }
   .hero-sub { color: var(--accent); font-weight: 500; }
   .hero-main.no-heading .about, .about { color: var(--text); }
   .hero-main h2 { color: var(--ink); font-weight: 400; }
@@ -194,13 +193,13 @@ footer { max-width: 1180px; margin: 0 auto; padding: 22px 40px 40px; color: var(
   section > h2 { color: var(--ink); font-weight: 400; }
   section > h2::after { content: ""; display: block; width: 44px; height: 4px; margin-top: 14px; border-radius: 2px;
                         background: linear-gradient(90deg, var(--accent), var(--blue3)); }
-  h3 { color: var(--blue2); }
+  h3 { color: var(--ink); }
 
   /* timeline */
-  .row .when { color: var(--blue2); }
+  .row .when { color: var(--accent); }
   .row .what strong { color: var(--ink); }
   .row .org { color: var(--muted); }
-  .row li::marker { color: var(--accent); }
+  .row li::marker { color: var(--muted); }
   .row { border-top-color: var(--rule); }
 
   /* key–value lists */
@@ -208,7 +207,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 22px 40px 40px; color: var(
   .kv dd { color: var(--text); }
 
   /* strengths & "open to" */
-  .strengths div { border-left: 3px solid var(--blue3); }
+  .strengths div { border-left: 3px solid var(--accent); }
   .strengths b { color: var(--ink); }
   .looking { background: var(--blue2-soft); }
   .looking span { color: var(--blue2); }
@@ -216,15 +215,15 @@ footer { max-width: 1180px; margin: 0 auto; padding: 22px 40px 40px; color: var(
   /* projects */
   .project { border-color: var(--rule); border-top: 3px solid var(--accent); }
   .project:nth-child(even) { border-top-color: var(--blue3); }
-  .project:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(120,34,57,.12); }
+  .project:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(32,36,43,.12); }
   .project { transition: box-shadow .18s, transform .18s, border-color .18s; }
-  .project .ctx { color: var(--blue2); }
+  .project .ctx { color: var(--muted); }
   .project p:last-child { color: var(--text); }
 
   /* publications */
-  .tag { color: var(--blue2); background: var(--blue2-soft); }
+  .tag { color: var(--ink); background: var(--blue2-soft); }
   .me { color: var(--ink); }
-  ol.pubs li::before { color: var(--faint); }
+  ol.pubs li::before { color: var(--muted); }
 
   .crosslink { background: var(--accent-soft); }
   .hero-cross { border-color: var(--accent); color: var(--accent); }
@@ -259,7 +258,8 @@ footer { max-width: 1180px; margin: 0 auto; padding: 22px 40px 40px; color: var(
   h2, h3 { break-after: avoid; }
   .legend { break-after: avoid; }
   .about { font-size: 9.6pt; }
-  .about + h3 { margin-top: 10px; }
+  .about + h3 { margin-top: 12px; }
+  section#about .kv, .academic .kv { grid-template-columns: 185px 1fr; }
 
   .row { grid-template-columns: 104px 1fr; gap: 2px 10px; margin-bottom: 7px; break-inside: avoid; }
   .row .when { font-size: 8.4pt; padding-top: 1px; }
@@ -282,6 +282,11 @@ footer { max-width: 1180px; margin: 0 auto; padding: 22px 40px 40px; color: var(
   .crosslink { display: none; }
 
   footer { margin-top: 18px; font-size: 7.5pt; padding-top: 6px; }
+
+  /* academic CV: a little tighter to fit three pages */
+  body.academic { font-size: 9.4pt; line-height: 1.38; }
+  body.academic section { margin-top: 13px; }
+  body.academic ol.pubs li { margin-bottom: 2.5px; }
 
   /* industry résumé: tighter to fit two pages */
   body.industry { page: tight; font-size: 9.2pt; line-height: 1.36; }

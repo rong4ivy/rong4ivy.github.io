@@ -8,7 +8,7 @@
 
 name: Rong Wang
 title: Postdoctoral Researcher · Computational Linguistics & NLP
-affiliation: Quantitative Linguistics, University of Tübingen
+affiliation: Department of Linguistics, University of Tübingen
 photo: assets/photo.jpg
 
 contact:
@@ -22,24 +22,24 @@ contact:
   group_page: https://uni-tuebingen.de/en/fakultaeten/philosophische-fakultaet/fachbereiche/neuphilologie/seminar-fuer-sprachwissenschaft/arbeitsbereiche/quantitative-linguistik/mitarbeitende/rong-wang/
 
 about: >-
-  I work at the intersection of machine learning and the language and cognitive
-  sciences. My research combines modern NLP and large language models with
-  rigorous inferential statistics: I build computational measures of meaning and
-  validate them against human reading, eye-tracking and EEG data, and I evaluate
-  claims about LLMs — emergent abilities, cultural tendencies, bias, pragmatic
-  competence — with the statistical care those claims require. Working natively
-  in Chinese and daily in English and German, I take a cross-lingual perspective
-  on how language models represent and misrepresent language.
+  I study what language models actually know about language — and how we can
+  tell. My work pairs modern NLP (fine-tuning, probing, activation steering,
+  neural-symbolic pipelines) with the inferential statistics of the cognitive
+  sciences (mixed-effects models, GAMMs), so that claims about models and about
+  human minds are tested with the same rigour. On the model side, I show that
+  widely cited capability claims, such as emergent abilities and cultural
+  tendencies, often dissolve under careful statistical analysis; I trace where
+  model judgments depart from human pragmatic norms, and what post-training
+  actually changes inside a model. On the human side, I build attention-aware
+  measures of meaning that predict how people read and where they look.
 
 interests:
   - name: LLM evaluation & reliability
-    text: Statistical evaluation of LLM claims; bias and cultural robustness; pragmatic alignment
+    text: Evaluation methods that separate genuine capability from artefacts of metrics, prompts and benchmarks; robustness across languages and cultures
+  - name: Interpretability & representations
+    text: Linking internal representations to behaviour; how alignment and post-training reshape models; how representations differ across languages
   - name: Computational cognition
-    text: Semantic relevance and surprisal; models of human reading; eye-tracking and EEG modelling (GAMMs)
-  - name: Neural-symbolic & multilingual NLP
-    text: Spatial reasoning, neural-symbolic pipelines, cross-lingual representations
-  - name: Speech
-    text: Evaluation of neural TTS; prosody; speaker profiling
+    text: Human reading and neural data as a benchmark for language models; cognitively grounded measures of meaning
 
 # ------------------------------------------------------------
 education:
