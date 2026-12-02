@@ -1,62 +1,38 @@
+{% extends "base.html.j2" %}
 {% set ind = cv.industry %}
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>{{ cv.name }} — {{ ind.title }}{% if print %} · Résumé{% endif %}</title>
-<link rel="stylesheet" href="{{ base }}assets/style.css">
-</head>
-<body class="industry">
-<header>
-  <img src="{{ base }}{{ cv.photo }}" alt="Photo of {{ cv.name }}">
-  <div>
-    <h1>{{ cv.name }}</h1>
-    <p class="subtitle"><span class="tagline">{{ ind.title }}</span> · {{ ind.tagline }}</p>
-    <p class="links">
-      <a href="mailto:{{ c.email }}">{{ c.email }}</a>
-      {% if with_phone and c.phone %}<span>{{ c.phone }}</span>{% endif %}
-      <span>{{ c.location }}</span>
-      {% if c.github %}<a href="https://github.com/{{ c.github }}">github.com/{{ c.github }}</a>{% endif %}
-      {% if c.linkedin %}<a href="https://www.linkedin.com/in/{{ c.linkedin }}">LinkedIn</a>{% endif %}
-      {% if print %}<a href="https://{{ c.github }}.github.io/industry/">{{ c.github }}.github.io/industry</a>{% else %}<a href="Rong_Wang_Resume.pdf">Résumé (PDF)</a>{% endif %}
-    </p>
-  </div>
-</header>
-
-<div class="highlights">
-  {% for h in ind.highlights %}<div><b>{{ h.num }}</b><span>{{ h.text }}</span></div>{% endfor %}
-</div>
-
-{% if not print %}
-<nav>
-  <a href="#summary">Summary</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
-  <a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#education">Education</a>
-</nav>
-{% endif %}
-
-<section id="summary">
-  <h2>Summary</h2>
+{% set page_title = ind.title %}
+{% set page_subtitle = ind.tagline %}
+{% set print_title = "Résumé" %}
+{% set pdf_name = "Rong_Wang_Resume.pdf" %}
+{% set body_class = "industry" %}
+{% set nav = [("summary","Home"),("experience","Experience"),("projects","Projects"),("skills","Skills"),("publications","Publications"),("education","Education")] %}
+{% block head_extra %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block hero_extra %}<a class="hero-cross" href="{{ base }}">Academic CV &amp; all publications →</a>{% endblock %}
+{% block print_links %}
+      <span>github.com/{{ c.github }}</span>
+      <span>{{ c.github }}.github.io/industry</span>
+{% endblock %}
+{% set hero_heading = "" %}
+{% set hero_heading_print = "Summary" %}
+{% block hero_main %}
   <p class="about">{{ ind.summary }}</p>
-</section>
-
-<section id="skills">
-  <h2>Skills</h2>
-  <dl class="kv">
-    {% for s in ind.skills %}<dt>{{ s.name }}</dt><dd>{{ s.text }}</dd>{% endfor %}
-  </dl>
-</section>
-
+  {% if not print %}
+  <div class="strengths">
+    {% for s in ind.strengths %}<div><b>{{ s.name }}</b><span>{{ s.text }}</span></div>{% endfor %}
+  </div>
+  {% if ind.looking_for %}<p class="looking"><span>Open to</span> {{ ind.looking_for }}</p>{% endif %}
+  {% endif %}
+{% endblock %}
+{% block content %}
 <section id="experience">
   <h2>Experience</h2>
   {% for e in cv.experience if e.industry is not false %}
   {% set bl = e.industry_bullets or e.bullets %}
   <div class="row">
     <div class="when">{{ e.years }}</div>
-    <div class="what"><strong>{{ e.role }}</strong> <span class="org">· {{ e.org }}</span>
-      {% if bl %}<ul>{% for b in bl %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+    <div class="what"><strong>{{ e.role }}</strong> <span class="org">{{ e.org }}</span>
     </div>
+    {% if bl %}<ul>{% for b in bl %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
   </div>
   {% endfor %}
 </section>
@@ -74,6 +50,13 @@
   </div>
 </section>
 
+<section id="skills">
+  <h2>Skills</h2>
+  <dl class="kv">
+    {% for s in ind.skills %}<dt>{{ s.name }}</dt><dd>{{ s.text }}</dd>{% endfor %}
+  </dl>
+</section>
+
 <section id="publications">
   <h2>Selected Publications</h2>
   <ol class="pubs">{% for p in (selected[:5] if print else selected) %}{{ pub(p) }}{% endfor %}</ol>
@@ -86,13 +69,10 @@
   {% for e in cv.education %}
   <div class="row">
     <div class="when">{{ e.years }}</div>
-    <div class="what"><strong>{{ e.degree }}</strong> <span class="org">· {{ e.school }}</span>
-      {% if e.details and loop.first %}<ul>{% for d in e.details %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}
+    <div class="what"><strong>{{ e.degree }}</strong> <span class="org">{{ e.school }}</span>
     </div>
+    {% if e.details and loop.first %}<ul>{% for d in e.details %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}
   </div>
   {% endfor %}
 </section>
-
-<footer>Last updated {{ updated }}<span class="web-only"> · <a href="Rong_Wang_Resume.pdf">Download résumé (PDF)</a> · <a href="{{ base }}">Academic CV</a></span></footer>
-</body>
-</html>
+{% endblock %}

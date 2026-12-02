@@ -1,56 +1,32 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ cv.name }}{% if print %} — Curriculum Vitae{% endif %}</title>
-<meta name="description" content="{{ cv.name }} — {{ cv.title }}, {{ cv.affiliation }}.">
-<meta name="author" content="{{ cv.name }}">
-<link rel="stylesheet" href="{{ base }}assets/style.css">
-</head>
-<body>
-<header>
-  <img src="{{ base }}{{ cv.photo }}" alt="Photo of {{ cv.name }}">
-  <div>
-    <h1>{{ cv.name }}</h1>
-    <p class="subtitle">{{ cv.title }}<br>{{ cv.affiliation }}</p>
-    <p class="links">
-      <a href="mailto:{{ c.email }}">{{ c.email }}</a>
-      {% if with_phone and c.phone %}<span>{{ c.phone }}</span>{% endif %}
-      <span>{{ c.location }}</span>
-      {% if c.orcid %}<a href="https://orcid.org/{{ c.orcid }}">ORCID {{ c.orcid }}</a>{% endif %}
-      {% if c.github %}<a href="https://github.com/{{ c.github }}">GitHub</a>{% endif %}
-      {% if c.linkedin %}<a href="https://www.linkedin.com/in/{{ c.linkedin }}">LinkedIn</a>{% endif %}
-      {% if c.scholar %}<a href="{{ c.scholar }}">Google Scholar</a>{% endif %}
-      {% if print %}<a href="https://{{ c.github }}.github.io">{{ c.github }}.github.io</a>{% else %}<a href="Rong_Wang_CV.pdf">CV (PDF)</a>{% endif %}
-    </p>
-  </div>
-</header>
-
-{% if not print %}
-<nav>
-  <a href="#about">About</a><a href="#experience">Experience</a><a href="#publications">Publications</a>
-  <a href="#grants">Grants</a><a href="#resources">Models &amp; Data</a><a href="#education">Education</a><a href="#skills">Skills</a>
-</nav>
-{% endif %}
-
-<section id="about">
-  <h2>{% if print %}Research Profile{% else %}About{% endif %}</h2>
+{% extends "base.html.j2" %}
+{% set page_title = cv.title %}
+{% set page_subtitle = cv.affiliation %}
+{% set print_title = "CV" %}
+{% set pdf_name = "Rong_Wang_CV.pdf" %}
+{% set body_class = "academic" %}
+{% set nav = [("about","About"),("experience","Experience"),("publications","Publications"),("grants","Grants"),("resources","Models & Data"),("education","Education"),("skills","Skills")] %}
+{% block print_links %}
+      {% if c.orcid %}<span>ORCID {{ c.orcid }}</span>{% endif %}
+      <span>{{ c.github }}.github.io</span>
+{% endblock %}
+{% set hero_heading = "About" %}
+{% set hero_heading_print = "Research Profile" %}
+{% block hero_main %}
   <p class="about">{{ cv.about }}</p>
   <h3>Research interests</h3>
   <dl class="kv">
     {% for i in cv.interests %}<dt>{{ i.name }}</dt><dd>{{ i.text }}</dd>{% endfor %}
   </dl>
-</section>
-
+{% endblock %}
+{% block content %}
 <section id="experience">
   <h2>Experience</h2>
   {% for e in cv.experience %}
   <div class="row">
     <div class="when">{{ e.years }}</div>
-    <div class="what"><strong>{{ e.role }}</strong> <span class="org">· {{ e.org }}</span>
-      {% if e.bullets %}<ul>{% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+    <div class="what"><strong>{{ e.role }}</strong> <span class="org">{{ e.org }}</span>
     </div>
+    {% if e.bullets %}<ul>{% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
   </div>
   {% endfor %}
 </section>
@@ -74,7 +50,7 @@
   {% for g in cv.grants %}
   <div class="row">
     <div class="when">{{ g.years }}</div>
-    <div class="what"><strong>{{ g.funder }}</strong> <span class="org">· {{ g.role }} · No. {{ g.number }}</span><br>{{ g.title }}</div>
+    <div class="what"><strong>{{ g.funder }}</strong> <span class="org">{{ g.role }} · No. {{ g.number }}</span><br>{{ g.title }}</div>
   </div>
   {% endfor %}
 </section>
@@ -91,9 +67,9 @@
   {% for e in cv.education %}
   <div class="row">
     <div class="when">{{ e.years }}</div>
-    <div class="what"><strong>{{ e.degree }}</strong> <span class="org">· {{ e.school }}</span>
-      {% if e.details %}<ul>{% for d in e.details %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}
+    <div class="what"><strong>{{ e.degree }}</strong> <span class="org">{{ e.school }}</span>
     </div>
+    {% if e.details %}<ul>{% for d in e.details %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}
   </div>
   {% endfor %}
 </section>
@@ -104,7 +80,4 @@
     {% for s in cv.skills %}<dt>{{ s.name }}</dt><dd>{{ s.text }}</dd>{% endfor %}
   </dl>
 </section>
-
-<footer>Last updated {{ updated }}<span class="web-only"> · <a href="Rong_Wang_CV.pdf">Download CV (PDF)</a></span></footer>
-</body>
-</html>
+{% endblock %}

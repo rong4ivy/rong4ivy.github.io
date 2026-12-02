@@ -482,15 +482,17 @@ industry:
     when a benchmark gain, a capability claim or a safety property actually holds
     — and native Chinese plus English and German for cross-lingual evaluation.
 
-  highlights:
-    - num: "~3,000"
-      text: multilingual adversarial prompts tested against Llama Guard 3
-    - num: "+40–50%"
-      text: accuracy gain of my LLM + ASP pipeline over direct prompting (StepGame)
-    - num: "70K"
-      text: downloads of my open Personality_LM model in its first three months
-    - num: "4"
-      text: working languages — Chinese, English, German, Japanese
+  # shown under the intro on the first screen of /industry/
+  strengths:
+    - name: LLM evaluation & statistics
+      text: Benchmarks, capability claims and bias tested with rigorous statistics, not just aggregate scores
+    - name: Multilingual AI safety
+      text: Red-teaming and safety-classifier testing across languages, including where non-English inputs slip through
+    - name: Interpretability & post-training
+      text: Probing, activation steering and clamping to see what SFT, DPO and RL change inside a model
+    - name: LLM engineering
+      text: DSPy and neural-symbolic pipelines, fine-tuning (LoRA, TRL), RAG, open models on Hugging Face
+  looking_for: "AI / LLM Engineer · Applied Scientist · LLM Evaluation & Safety — Germany, remote, or open to relocation"
 
   skills:
     - name: LLM engineering

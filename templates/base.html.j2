@@ -1,0 +1,95 @@
+{#
+  Shared layout for both sites.
+  Child templates set: page_title, page_subtitle, hero_heading, nav (list of (id, label)),
+  pdf_name, print_title, body_class; and fill blocks: hero_main, hero_extra, print_links, content.
+#}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ cv.name }} — {{ page_title }}{% if print %} · {{ print_title }}{% endif %}</title>
+<meta name="description" content="{{ cv.name }} — {{ page_subtitle }}">
+<meta name="author" content="{{ cv.name }}">
+{% block head_extra %}{% endblock %}
+<link rel="stylesheet" href="{{ base }}assets/style.css">
+</head>
+<body class="{{ body_class }}">
+{% if not print %}
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">{{ cv.name }}</a>
+    <nav class="topnav">
+      {% for id, label in nav %}<a href="#{{ id }}">{{ label }}</a>{% endfor %}
+    </nav>
+    <a class="top-pdf" href="{{ pdf_name }}">{{ print_title }} PDF</a>
+  </div>
+</header>
+{% endif %}
+
+<main id="top">
+{% if print %}
+<header class="print-header">
+  <img src="{{ base }}{{ cv.photo }}" alt="">
+  <div>
+    <h1>{{ cv.name }}</h1>
+    <p class="subtitle">{{ page_title }}<br>{{ page_subtitle }}</p>
+    <p class="links">
+      <span>{{ c.email }}</span>
+      {% if with_phone and c.phone %}<span>{{ c.phone }}</span>{% endif %}
+      <span>{{ c.location }}</span>
+      {% block print_links %}{% endblock %}
+    </p>
+  </div>
+</header>
+<section id="{{ nav[0][0] }}">
+  <h2>{{ hero_heading_print }}</h2>
+  {{ self.hero_main() }}
+</section>
+{% else %}
+<section id="{{ nav[0][0] }}" class="hero">
+  <div class="hero-side">
+    <img class="avatar" src="{{ base }}{{ cv.photo }}" alt="Photo of {{ cv.name }}">
+    <h1>{{ cv.name }}</h1>
+    <p class="hero-title">{{ page_title }}</p>
+    <p class="hero-sub">{{ page_subtitle }}</p>
+    <p class="hero-links">
+      <a href="mailto:{{ c.email }}">Email</a>
+      {% if c.github %}<a href="https://github.com/{{ c.github }}">GitHub</a>{% endif %}
+      {% if c.linkedin %}<a href="https://www.linkedin.com/in/{{ c.linkedin }}">LinkedIn</a>{% endif %}
+      {% if c.orcid %}<a href="https://orcid.org/{{ c.orcid }}">ORCID</a>{% endif %}
+      {% if c.scholar %}<a href="{{ c.scholar }}">Scholar</a>{% endif %}
+    </p>
+    <p class="hero-mail">{{ c.email }}<br>{{ c.location }}</p>
+    {% block hero_extra %}{% endblock %}
+  </div>
+  <div class="hero-main{% if not hero_heading %} no-heading{% endif %}">
+    {% if hero_heading %}<h2>{{ hero_heading }}</h2>{% endif %}
+    {% block hero_main %}{% endblock %}
+  </div>
+</section>
+{% endif %}
+
+{% block content %}{% endblock %}
+
+<footer>Last updated {{ updated }}{% if not print %} · <a href="{{ pdf_name }}">Download {{ print_title }} (PDF)</a>{% endif %}</footer>
+</main>
+
+{% if not print %}
+<script>
+  // highlight the nav link of the section currently in view
+  const links = [...document.querySelectorAll('.topnav a')];
+  const byId = Object.fromEntries(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(a => a.classList.remove('active'));
+        byId[e.target.id]?.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  document.querySelectorAll('main section[id]').forEach(s => obs.observe(s));
+</script>
+{% endif %}
+</body>
+</html>
