@@ -498,7 +498,7 @@ industry:
     - name: Evaluation & safety
       text: Red-teaming, adversarial & multilingual testing, benchmark design, bias and robustness analysis, statistical testing (ANOVA, mixed-effects models, GAMMs)
     - name: ML / NLP
-      text: PyTorch, Hugging Face Transformers, scikit-learn, XGBoost; embeddings and probing; speech / TTS evaluation
+      text: PyTorch, Hugging Face Transformers, scikit-learn, XGBoost; interpretability (linear probing, activation steering & clamping); speech / TTS evaluation
     - name: Data & tooling
       text: Python (advanced), R (advanced), SQL, Bash, JavaScript; Pandas, NumPy; ETL pipelines; dashboards (Power BI); Git
     - name: Cloud
@@ -516,6 +516,15 @@ industry:
         covering prompt attacks and policy edge cases. Found that non-English
         prompts bypassed safety filtering more readily than English ones — a
         cross-lingual gap in a deployed safety layer.
+    - name: What post-training (SFT → DPO → RL) changes inside a model
+      context: ICLR 2027 submission · under review
+      text: >-
+        Tracked emotion representations and replies across the post-training
+        stages of four model families, using linear probes, LLM judges, and
+        activation steering and clamping. The user's emotion stays equally
+        decodable at every stage, yet replies turn sharply more positive at DPO.
+        Steering and clamping locate that change in the response policy, not
+        in the representation.
     - name: Neural-symbolic spatial reasoning with DSPy
       context: Neural Networks, 2026
       text: >-

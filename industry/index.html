@@ -36,7 +36,7 @@
 <section id="skills">
   <h2>Skills</h2>
   <dl class="kv">
-<dt>LLM engineering</dt><dd>Fine-tuning &amp; post-training (PEFT/LoRA, TRL); RAG; DSPy, LangChain, LlamaIndex; prompt &amp; context design; agentic workflows (Claude Code, Codex, CrewAI, AutoGen)</dd><dt>Evaluation &amp; safety</dt><dd>Red-teaming, adversarial &amp; multilingual testing, benchmark design, bias and robustness analysis, statistical testing (ANOVA, mixed-effects models, GAMMs)</dd><dt>ML / NLP</dt><dd>PyTorch, Hugging Face Transformers, scikit-learn, XGBoost; embeddings and probing; speech / TTS evaluation</dd><dt>Data &amp; tooling</dt><dd>Python (advanced), R (advanced), SQL, Bash, JavaScript; Pandas, NumPy; ETL pipelines; dashboards (Power BI); Git</dd><dt>Cloud</dt><dd>Azure ML &amp; AI Studio, AWS SageMaker &amp; Bedrock</dd><dt>Certificates</dt><dd>Microsoft Azure Data Scientist Associate; AWS AI Practitioner; Agent Engineer</dd><dt>Languages</dt><dd>Chinese (native), English (C1+), German (B2), Japanese (B1)</dd>  </dl>
+<dt>LLM engineering</dt><dd>Fine-tuning &amp; post-training (PEFT/LoRA, TRL); RAG; DSPy, LangChain, LlamaIndex; prompt &amp; context design; agentic workflows (Claude Code, Codex, CrewAI, AutoGen)</dd><dt>Evaluation &amp; safety</dt><dd>Red-teaming, adversarial &amp; multilingual testing, benchmark design, bias and robustness analysis, statistical testing (ANOVA, mixed-effects models, GAMMs)</dd><dt>ML / NLP</dt><dd>PyTorch, Hugging Face Transformers, scikit-learn, XGBoost; interpretability (linear probing, activation steering &amp; clamping); speech / TTS evaluation</dd><dt>Data &amp; tooling</dt><dd>Python (advanced), R (advanced), SQL, Bash, JavaScript; Pandas, NumPy; ETL pipelines; dashboards (Power BI); Git</dd><dt>Cloud</dt><dd>Azure ML &amp; AI Studio, AWS SageMaker &amp; Bedrock</dd><dt>Certificates</dt><dd>Microsoft Azure Data Scientist Associate; AWS AI Practitioner; Agent Engineer</dd><dt>Languages</dt><dd>Chinese (native), English (C1+), German (B2), Japanese (B1)</dd>  </dl>
 </section>
 
 <section id="experience">
@@ -70,6 +70,11 @@
       <h4>Multilingual red-teaming of a production safety classifier</h4>
       <p class="ctx">TELUS International · Meta-facing project</p>
       <p>Tested ~3,000 multilingual adversarial prompts against Llama Guard 3, covering prompt attacks and policy edge cases. Found that non-English prompts bypassed safety filtering more readily than English ones — a cross-lingual gap in a deployed safety layer.</p>
+    </div>
+    <div class="project">
+      <h4>What post-training (SFT → DPO → RL) changes inside a model</h4>
+      <p class="ctx">ICLR 2027 submission · under review</p>
+      <p>Tracked emotion representations and replies across the post-training stages of four model families, using linear probes, LLM judges, and activation steering and clamping. The user&#39;s emotion stays equally decodable at every stage, yet replies turn sharply more positive at DPO. Steering and clamping locate that change in the response policy, not in the representation.</p>
     </div>
     <div class="project">
       <h4><a href="https://doi.org/10.1016/j.neunet.2025.108022">Neural-symbolic spatial reasoning with DSPy</a></h4>
