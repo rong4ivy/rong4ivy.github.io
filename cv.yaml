@@ -1,0 +1,437 @@
+# ============================================================
+#  Rong Wang — CV / homepage content
+#  This is the ONLY file you normally edit.
+#  After editing, run:   python3 build.py
+#  (regenerates index.html and Rong_Wang_CV.pdf)
+# ============================================================
+
+name: Rong Wang
+title: Postdoctoral Researcher · Computational Linguistics & NLP
+affiliation: Quantitative Linguistics, University of Tübingen
+photo: assets/photo.png
+
+contact:
+  email: rong.wang@uni-tuebingen.de
+  location: Tübingen, Germany
+  # phone number lives in private.yaml (git-ignored), used only for the private PDF
+  github: rong4ivy
+  linkedin: rong-wang-998b89219
+  orcid: 0009-0004-5335-5152
+  scholar: ""          # paste your Google Scholar URL here if you have one
+  group_page: https://uni-tuebingen.de/en/fakultaeten/philosophische-fakultaet/fachbereiche/neuphilologie/seminar-fuer-sprachwissenschaft/arbeitsbereiche/quantitative-linguistik/mitarbeitende/rong-wang/
+
+about: >-
+  I work at the intersection of machine learning and the language and cognitive
+  sciences. My research combines modern NLP and large language models with
+  rigorous inferential statistics: I build computational measures of meaning and
+  validate them against human reading, eye-tracking and EEG data, and I evaluate
+  claims about LLMs — emergent abilities, cultural tendencies, bias, pragmatic
+  competence — with the statistical care those claims require. Working natively
+  in Chinese and daily in English and German, I take a cross-lingual perspective
+  on how language models represent and misrepresent language.
+
+interests:
+  - name: LLM evaluation & reliability
+    text: Statistical evaluation of LLM claims; bias and cultural robustness; pragmatic alignment
+  - name: Computational cognition
+    text: Semantic relevance and surprisal; models of human reading; eye-tracking and EEG modelling (GAMMs)
+  - name: Neural-symbolic & multilingual NLP
+    text: Spatial reasoning, neural-symbolic pipelines, cross-lingual representations
+  - name: Speech
+    text: Evaluation of neural TTS; prosody; speaker profiling
+
+# ------------------------------------------------------------
+education:
+  - degree: M.Sc. in Computational Linguistics
+    school: University of Stuttgart (IMS), Germany
+    years: 2021 – 2024
+    details:
+      - "Thesis: Enhancing Spatial Reasoning Capability of LLMs via Prompting & Neural-Symbolic Integration"
+  - degree: Ph.D. in Digital Humanities
+    school: Zhejiang University, China
+    years: 2012 – 2016
+    details:
+      - "Thesis: Sentiment Analysis of Character and Imagery in English Adventure Fiction"
+  - degree: M.A. in Linguistics
+    school: Beihang University, China
+    years: 2005 – 2007
+  - degree: B.A. in English (Minor in Auditing)
+    school: Nanjing Audit University, China
+    years: 2001 – 2005
+
+# ------------------------------------------------------------
+experience:
+  - role: Postdoctoral Researcher
+    org: University of Tübingen, Germany — group of Prof. Dr. Harald Baayen
+    years: 04.2025 – present
+    bullets:
+      - Develop and validate semantic relevance and surprisal measures as predictors of language comprehension in behavioural, eye-tracking and EEG studies.
+      - Model eye-tracking and EEG data with generalised additive mixed models (GAMMs).
+      - Statistically evaluate large language models — emergent-ability claims, cross-cultural robustness, stereotype and intrinsic bias.
+      - Evaluate neural text-to-speech architectures with prosodic, acoustic and information-theoretic metrics.
+  - role: AI Prompt Engineer
+    org: TELUS International Digital AI — Essen, Germany
+    years: 12.2024 – 03.2025
+    bullets:
+      - Tested and audited ~3,000 multilingual adversarial prompts against Llama Guard 3 in a Meta-facing GenAI safety project (red-teaming, prompt attacks, policy edge cases).
+      - Found that non-English prompts bypassed safety filtering more readily than English ones.
+  - role: Data Science Intern
+    org: DEKRA GmbH — Stuttgart, Germany
+    years: 10.2023 – 04.2024
+    bullets:
+      - Built ETL pipelines to structure unstructured vehicle-inspection reports; developed predictive models for inspection scheduling and interactive dashboards.
+  - role: Assistant Professor
+    org: Hangzhou Dianzi University — Hangzhou, China
+    years: 06.2016 – 06.2021
+    bullets:
+      - Data-driven research in computational linguistics and digital humanities; secured one national and two provincial grants (PI on two).
+      - "Taught English academic writing, general linguistics and gender in literature; supervised undergraduate and postgraduate students."
+  - role: Visiting Scholar
+    org: University of Tübingen, Germany — host Prof. Dr. Ingrid Hotz-Davies
+    years: 10.2018 – 10.2019
+  - role: Lecturer
+    org: Taizhou University — Zhejiang, China
+    years: 08.2007 – 08.2012
+    bullets:
+      - Taught graduate English reading and writing; research in translation studies.
+
+# ------------------------------------------------------------
+#  Publications
+#  - authors: "Surname, I.; Surname, I."  (your name is bolded automatically)
+#  - corresponding: true  → adds * after your name
+#  - section: journal | conference | preprint | earlier
+#  - add new items anywhere; they are sorted by year within each section
+# ------------------------------------------------------------
+me: Wang, R.
+
+publications:
+  # ---------- journal articles ----------
+  - section: journal
+    authors: "Sun, K.; Wang, R.; Wu, Y."
+    year: 2026
+    title: "Affective profiles of figurative language: Cognitive and computational insights"
+    venue: Cognitive Computation
+    volume: "18"
+    pages: "115"
+    doi: 10.1007/s12559-026-10648-w
+  - section: journal
+    authors: "Sun, K.; Wang, R."
+    corresponding: true
+    year: 2026
+    title: "Breaking myths in LLM scaling and emergent abilities with a comprehensive statistical analysis"
+    venue: Neurocomputing
+    volume: "670"
+    pages: "132542"
+    doi: 10.1016/j.neucom.2025.132542
+  - section: journal
+    authors: "Wang, R.; Sun, K."
+    year: 2026
+    title: "DSPy-based neural-symbolic pipeline to enhance spatial reasoning in LLMs"
+    venue: Neural Networks
+    volume: "193"
+    pages: "108022"
+    doi: 10.1016/j.neunet.2025.108022
+  - section: journal
+    authors: "Sun, K.; Wang, R."
+    corresponding: true
+    year: 2026
+    title: "Contextual semantic relevance predicting human visual attention"
+    venue: IEEE Transactions on Cognitive and Developmental Systems
+    volume: "18"
+    pages: "1355–1368"
+    doi: 10.1109/tcds.2026.3683873
+  - section: journal
+    authors: "Sun, K.; Wang, R."
+    corresponding: true
+    year: 2026
+    title: "The ebb and flow of discourse connectives: Cognitive decline or stylistic change?"
+    venue: Language and Cognition
+    volume: "18"
+    pages: "e25"
+    doi: 10.1017/langcog.2026.10072
+  - section: journal
+    authors: "Sun, K.; Wang, R."
+    year: 2025
+    title: "Computational sentence-level metrics of reading speed and its ramifications for sentence comprehension"
+    venue: Cognitive Science
+    volume: "49"
+    pages: "e70092"
+    doi: 10.1111/cogs.70092
+  - section: journal
+    authors: "Sun, K.; Wang, R.; Baayen, R. H."
+    year: 2024
+    title: "Attention-aware measures of semantic relevance for predicting human reading behavior"
+    venue: Linguistics
+    note: in press
+  - section: journal
+    authors: "Sun, K.; Wang, R."
+    year: 2023
+    title: "Semantic similarity and mutual information predicting sentence comprehension: The case of dangling topic construction in Chinese"
+    venue: Journal of Cognitive Psychology
+    volume: "35"
+    pages: "142–165"
+    doi: 10.1080/20445911.2022.2154781
+  - section: journal
+    authors: "Sun, K.; Wang, R."
+    year: 2022
+    title: "The evolutionary pattern of language in English fiction over the last two centuries: Insights from linguistic concreteness and imageability"
+    venue: SAGE Open
+    volume: "12"
+    doi: 10.1177/21582440211069386
+  - section: journal
+    authors: "Sun, K.; Wang, R."
+    year: 2021
+    title: "Using the relative entropy of linguistic complexity to assess L2 language proficiency development"
+    venue: Entropy
+    volume: "23"
+    pages: "1080"
+    doi: 10.3390/e23081080
+  - section: journal
+    authors: "Sun, K.; Wang, R.; Xiong, W."
+    year: 2021
+    title: "Investigating genre distinctions through discourse distance and discourse network"
+    venue: Corpus Linguistics and Linguistic Theory
+    volume: "17"
+    pages: "599–624"
+    doi: 10.1515/cllt-2020-0064
+  - section: journal
+    authors: "Wang, R.; Sun, K."
+    year: 2020
+    title: "Review of Bodo Winter, Sensory linguistics: Language, perception and metaphor"
+    venue: Folia Linguistica
+    volume: "54"
+    doi: 10.1515/flin-2020-2036
+  - section: journal
+    authors: "Sun, K.; Wang, R."
+    year: 2019
+    title: "Frequency distributions of punctuation marks in English"
+    venue: English Today
+    volume: "35"
+    pages: "23–35"
+    doi: 10.1017/s0266078418000512
+
+  # ---------- conference papers ----------
+  - section: conference
+    authors: "Wang, R.; Sun, K.; Guo, Y."
+    year: 2026
+    title: "Polite but misaligned: Evaluating LLM politeness judgments against human pragmatic norms"
+    venue: "Findings of the Association for Computational Linguistics: EMNLP 2026"
+    pages: "26402–26421"
+    doi: 10.18653/2026.findings-emnlp.1248
+  - section: conference
+    authors: "Wang, R.; Sun, K.; Baayen, R. H."
+    year: 2026
+    title: "Not flat, but dissociated: Prosodic and segmental divergence in neural TTS"
+    venue: Proceedings of Interspeech 2026
+  - section: conference
+    authors: "Wang, R."
+    year: 2026
+    title: "Non-linear effects of semantic relevance on word duration in spontaneous speech"
+    venue: Proceedings of Interspeech 2026
+  - section: conference
+    authors: "Wang, R."
+    year: 2026
+    title: "Do multilingual models represent colour differently across languages? The gap is in the vocabularies"
+    venue: Proceedings of the Workshop on Open Reasoning Across Cultures and Languages (ORACLE)
+    pages: "476–483"
+    doi: 10.18653/2026.oracle-main.33
+  - section: conference
+    authors: "Wang, R.; Sun, K."
+    year: 2022
+    title: "Constructing the Corpus of Chinese Textual 'Run-on' Sentences (CCTRS): Discourse corpus benchmark with multi-layer annotations"
+    venue: Proceedings of the 5th International Conference on Natural Language and Speech Processing (ICNLSP 2022)
+    url: https://aclanthology.org/2022.icnlsp-1.31.pdf
+
+  # ---------- preprints & under review ----------
+  - section: preprint
+    authors: "Wang, R.; Sun, K."
+    year: 2026
+    title: "Prior over evidence: Stereotype-driven diagnosis in LLM-based L2 pronunciation feedback"
+    note: under review
+  - section: preprint
+    authors: "Sun, K.; Wang, R."
+    corresponding: true
+    year: 2025
+    title: "The fragility of “cultural tendencies” in LLMs"
+    venue: arXiv:2510.05869
+    url: https://arxiv.org/abs/2510.05869
+  - section: preprint
+    authors: "Sun, K.; Wang, R."
+    corresponding: true
+    year: 2025
+    title: "A systematic framework of application methods for large language models in language sciences"
+    venue: arXiv:2512.09552
+    url: https://arxiv.org/abs/2512.09552
+  - section: preprint
+    authors: "Sun, K.; Wang, R."
+    year: 2025
+    title: "Mind the gap: Rethinking AI's path from computation to human-like intelligence"
+    note: under review
+  - section: preprint
+    authors: "Sun, K.; Wang, R."
+    year: 2025
+    title: "Tracking neural dynamics of language comprehension: Semantic integration and lexical expectation during naturalistic discourse reading across extensive EEG channels"
+    note: under review
+  - section: preprint
+    authors: "Sun, K.; Wang, R."
+    year: 2024
+    title: "Differential contributions of machine learning and statistical analysis to language and cognitive sciences"
+    venue: arXiv:2404.14052
+    url: https://arxiv.org/abs/2404.14052
+    note: under review
+  - section: preprint
+    authors: "Sun, K.; Wang, R.; Søgaard, A."
+    year: 2024
+    title: "Comprehensive reassessment of large-scale evaluation outcomes in LLMs: A multifaceted statistical approach"
+    venue: arXiv:2403.15250
+    url: https://arxiv.org/abs/2403.15250
+  - section: preprint
+    authors: "Wang, R.; Kuhn, J."
+    year: 2024
+    title: "A pipeline of neural-symbolic integration to enhance spatial reasoning in large language models"
+    venue: arXiv:2411.18564
+    url: https://arxiv.org/abs/2411.18564
+  - section: preprint
+    authors: "Wang, R.; Sun, K."
+    year: 2024
+    title: "A novel dependency framework for enhancing discourse data analysis"
+    venue: arXiv:2407.12473
+    url: https://arxiv.org/abs/2407.12473
+  - section: preprint
+    authors: "Wang, R.; Sun, K."
+    year: 2024
+    title: "Continuous output personality detection models via mixed strategy training"
+    venue: arXiv:2406.16223
+    url: https://arxiv.org/abs/2406.16223
+  - section: preprint
+    authors: "Sun, K.; Wang, R."
+    year: 2024
+    title: "Automatic essay multi-dimensional scoring with fine-tuning and multiple regression"
+    venue: arXiv:2406.01198
+    url: https://arxiv.org/abs/2406.01198
+  - section: preprint
+    authors: "Sun, K.; Wang, R."
+    year: 2024
+    title: "Textual similarity as a key metric in machine translation quality estimation"
+    venue: arXiv:2406.07440
+    url: https://arxiv.org/abs/2406.07440
+  - section: preprint
+    authors: "Wang, R.; Sun, K."
+    year: 2024
+    title: "TIMIT speaker profiling: A comparison of multi-task learning and single-task learning approaches"
+    venue: arXiv:2404.12077
+    url: https://arxiv.org/abs/2404.12077
+
+  # ---------- earlier work: humanities & translation studies ----------
+  - section: earlier
+    authors: "Wang, R."
+    year: 2023
+    title: "Enchanting Africa in Rider Haggard's romances: An anthropological narration"
+    venue: Journal of Shandong Foreign Language Teaching
+    lang: in Chinese
+    doi: 10.16482/j.sdwy37-1026.2023-06-010
+  - section: earlier
+    authors: "Wang, R."
+    year: 2023
+    title: "Yan Fu's literary style in translation and linguistic worldview"
+    venue: Journal of Chengdu University of Technology
+    lang: in Chinese
+  - section: earlier
+    authors: "Wang, R."
+    year: 2020
+    title: "Imperial masculinities in Victorian adventure romances"
+    venue: Journal of Guangdong University of Foreign Studies
+    lang: in Chinese
+  - section: earlier
+    authors: "Wang, R."
+    year: 2020
+    title: "Revival of adventure romances and the crisis of masculinity in the late Victorian era"
+    venue: Journal of Chinese
+    lang: in Chinese
+  - section: earlier
+    authors: "Wang, R."
+    year: 2017
+    title: "Literary canonization of The Canterbury Tales in China"
+    venue: Journal of Hangzhou Dianzi University
+    lang: in Chinese
+  - section: earlier
+    authors: "Wang, R."
+    year: 2015
+    title: "A new interpretation of Yan Fu's translation from the perspective of Chinese traditional Tongcheng writing theory"
+    venue: Foreign Language and Foreign Language Teaching
+    lang: in Chinese
+  - section: earlier
+    authors: "Wang, R."
+    year: 2014
+    title: "The review of Contrastive Linguistics: History and philosophy"
+    venue: Languages in Contrast
+    doi: 10.1075/lic.9.2.06kun
+  - section: earlier
+    authors: "Wang, R."
+    year: 2014
+    title: "Translation activities of Buddhist monks and their influence on Chinese translation history"
+    venue: Journal of Macao Polytechnic Institute
+  - section: earlier
+    authors: "Wang, R."
+    year: 2014
+    title: "The reproduction of The Canterbury Tales in the context of popular culture"
+    venue: The Contemporary Film
+    lang: in Chinese
+  - section: earlier
+    authors: "Wang, R."
+    year: 2013
+    title: "On Yan Fu's view of language based on his coined terms"
+    venue: Guangxi Social Science
+    lang: in Chinese
+  - section: earlier
+    authors: "Wang, R.; Sun, K."
+    year: 2010
+    title: "An overview of punctuation studies overseas"
+    venue: Contemporary Linguistics
+    lang: in Chinese
+
+# ------------------------------------------------------------
+grants:
+  - years: 2020 – 2024
+    funder: National Social Science Fund of China
+    number: 2020FWWB038
+    role: Co-PI
+    title: "Digital Masculinities: Computational Analysis of Gender Dynamics in Literature"
+  - years: 2018 – 2022
+    funder: Zhejiang Key Social Science Research Project
+    number: 2018QN071
+    role: PI
+    title: "A Computational Approach to Multidimensional Linguistic Features of Excellent Translations"
+  - years: 2017 – 2023
+    funder: China MOE Humanities and Social Sciences Project
+    number: 17YJC752032
+    role: PI
+    title: "African Imagery and Identity Construction in Rider Haggard's Romances"
+
+# ------------------------------------------------------------
+resources:
+  - name: Personality_LM
+    text: Fine-tuned transformer for continuous personality prediction (70K downloads in its first three months)
+    url: https://huggingface.co/KevSun/Personality_LM
+  - name: Automatic essay scoring LM
+    text: Multi-dimensional scoring model for L2 learner writing
+    url: https://huggingface.co/papers/2406.01198
+  - name: Semantic relevance & surprisal measures
+    text: Attention-aware computational measures across languages
+  - name: Datasets
+    text: Natural-language navigation; Chinese textual “run-on” sentences (CCTRS); good vs. bad Chinese translations; multilingual psychosemantic database
+
+# ------------------------------------------------------------
+skills:
+  - name: Programming
+    text: Python (advanced), R (advanced), SQL, Bash, JavaScript
+  - name: ML / NLP
+    text: PyTorch, Hugging Face Transformers, scikit-learn, XGBoost; fine-tuning (PEFT/LoRA, TRL); RAG; DSPy, LangChain
+  - name: Statistics
+    text: GAMMs, mixed-effects models, information-theoretic measures, ggplot2
+  - name: Cloud
+    text: Azure ML, AWS SageMaker & Bedrock
+  - name: Certificates
+    text: Microsoft Azure Data Scientist Associate; AWS AI Practitioner; Agent Engineer
+  - name: Languages
+    text: Chinese (native), English (C1+), German (B2), Japanese (B1)

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rong Wang</title>
+<meta name="description" content="Rong Wang — Postdoctoral Researcher · Computational Linguistics &amp; NLP, Quantitative Linguistics, University of Tübingen.">
+<meta name="author" content="Rong Wang">
+<style>
+  :root {
+    --ink: #1f2933;
+    --muted: #5f6b76;
+    --accent: #1f4e79;
+    --rule: #dfe3e8;
+    --bg: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); color: var(--ink); }
+  body {
+    margin: 0 auto; max-width: 860px; padding: 48px 28px 64px;
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  h1, h2, h3, p, ul, ol { margin: 0; }
+
+  /* header */
+  header { display: flex; gap: 28px; align-items: center; }
+  header img { width: 132px; height: 170px; object-fit: cover; border-radius: 6px; flex: none; }
+  h1 { font-size: 2.1rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
+  .subtitle { margin-top: 4px; color: var(--muted); font-size: 1.05rem; }
+  .links { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.95rem; }
+  .links span { color: var(--muted); }
+
+  nav { margin: 28px 0 8px; padding: 10px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+        display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 0.92rem; position: sticky; top: 0; background: var(--bg); z-index: 1; }
+
+  section { margin-top: 36px; scroll-margin-top: 56px; }
+  h2 { font-size: 1.2rem; font-weight: 700; color: var(--accent); margin-bottom: 12px;
+       padding-bottom: 4px; border-bottom: 2px solid var(--accent); display: inline-block; }
+  h3 { font-size: 1rem; font-weight: 600; color: var(--muted); margin: 20px 0 8px; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.82rem; }
+
+  .about { font-size: 1.02rem; }
+
+  /* two-column rows: label | content */
+  .row { display: grid; grid-template-columns: 150px 1fr; gap: 4px 20px; margin-bottom: 14px; }
+  .row .when { color: var(--muted); font-size: 0.92rem; padding-top: 1px; font-variant-numeric: tabular-nums; }
+  .row .what strong { font-weight: 600; }
+  .row .org { color: var(--muted); }
+  .row ul { margin-top: 4px; padding-left: 18px; }
+  .row li { margin-bottom: 2px; }
+
+  .kv { display: grid; grid-template-columns: 210px 1fr; gap: 6px 20px; }
+  .kv dt { font-weight: 600; }
+  .kv dd { margin: 0; }
+
+  /* publications */
+  ol.pubs { padding-left: 0; list-style: none; counter-reset: pub; }
+  ol.pubs li { position: relative; padding-left: 2.4em; margin-bottom: 9px; counter-increment: pub; }
+  ol.pubs li::before { content: counter(pub) "."; position: absolute; left: 0; width: 1.9em; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .me { font-weight: 700; }
+  .venue { font-style: italic; }
+  .tag { font-size: 0.78rem; color: var(--muted); border: 1px solid var(--rule); border-radius: 3px; padding: 0 5px; margin-left: 4px; white-space: nowrap; }
+  .legend { color: var(--muted); font-size: 0.88rem; margin-bottom: 6px; }
+  details summary { cursor: pointer; color: var(--accent); margin: 20px 0 8px; font-size: 0.95rem; }
+
+  footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--rule); padding-top: 12px; }
+
+  @media (max-width: 640px) {
+    body { padding: 28px 18px 48px; font-size: 15px; }
+    header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    header img { width: 104px; height: 134px; }
+    .row, .kv { grid-template-columns: 1fr; gap: 0 0; }
+    .row .when { padding-top: 0; }
+    .kv dd { margin-bottom: 8px; }
+  }
+
+  /* ---------- print / PDF ---------- */
+  @page { size: A4; margin: 14mm 15mm 14mm; }
+  @media print {
+    body { max-width: none; padding: 0; font-size: 9.6pt; line-height: 1.42; }
+    nav, footer .web-only, details summary { display: none; }
+    header img { width: 82px; height: 106px; }
+    h1 { font-size: 20pt; }
+    .subtitle { font-size: 10.5pt; }
+    .links { font-size: 8.8pt; gap: 2px 12px; margin-top: 6px; }
+    section { margin-top: 16px; }
+    h2 { font-size: 11pt; margin-bottom: 7px; }
+    h3 { margin: 10px 0 5px; font-size: 7.8pt; }
+    .about { font-size: 9.6pt; }
+    .row { grid-template-columns: 104px 1fr; gap: 2px 10px; margin-bottom: 7px; break-inside: avoid; }
+    .row .when { font-size: 8.4pt; white-space: nowrap; }
+    .row ul { margin-top: 2px; }
+    .kv { grid-template-columns: 150px 1fr; gap: 2px 12px; }
+    ol.pubs li { margin-bottom: 3.5px; font-size: 9pt; break-inside: avoid; }
+    h2, h3 { break-after: avoid; }
+    a { color: var(--ink); }
+    footer { margin-top: 18px; font-size: 7.5pt; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/photo.png" alt="Photo of Rong Wang">
+  <div>
+    <h1>Rong Wang</h1>
+    <p class="subtitle">Postdoctoral Researcher · Computational Linguistics &amp; NLP<br>Quantitative Linguistics, University of Tübingen</p>
+    <p class="links">
+      <a href="mailto:rong.wang@uni-tuebingen.de">rong.wang@uni-tuebingen.de</a>
+      <span>Tübingen, Germany</span>
+<a href="https://orcid.org/0009-0004-5335-5152">ORCID 0009-0004-5335-5152</a><a href="https://github.com/rong4ivy">GitHub</a><a href="https://www.linkedin.com/in/rong-wang-998b89219">LinkedIn</a><a href="Rong_Wang_CV.pdf">CV (PDF)</a>    </p>
+  </div>
+</header>
+
+<nav>
+  <a href="#about">About</a><a href="#experience">Experience</a><a href="#publications">Publications</a>
+  <a href="#grants">Grants</a><a href="#resources">Models &amp; Data</a><a href="#education">Education</a><a href="#skills">Skills</a>
+</nav>
+
+<section id="about">
+  <h2>About</h2>
+  <p class="about">I work at the intersection of machine learning and the language and cognitive sciences. My research combines modern NLP and large language models with rigorous inferential statistics: I build computational measures of meaning and validate them against human reading, eye-tracking and EEG data, and I evaluate claims about LLMs — emergent abilities, cultural tendencies, bias, pragmatic competence — with the statistical care those claims require. Working natively in Chinese and daily in English and German, I take a cross-lingual perspective on how language models represent and misrepresent language.</p>
+  <h3>Research interests</h3>
+  <dl class="kv">
+<dt>LLM evaluation &amp; reliability</dt><dd>Statistical evaluation of LLM claims; bias and cultural robustness; pragmatic alignment</dd><dt>Computational cognition</dt><dd>Semantic relevance and surprisal; models of human reading; eye-tracking and EEG modelling (GAMMs)</dd><dt>Neural-symbolic &amp; multilingual NLP</dt><dd>Spatial reasoning, neural-symbolic pipelines, cross-lingual representations</dd><dt>Speech</dt><dd>Evaluation of neural TTS; prosody; speaker profiling</dd>  </dl>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="row">
+    <div class="when">04.2025 – present</div>
+    <div class="what"><strong>Postdoctoral Researcher</strong> <span class="org">· University of Tübingen, Germany — group of Prof. Dr. Harald Baayen</span>
+<ul><li>Develop and validate semantic relevance and surprisal measures as predictors of language comprehension in behavioural, eye-tracking and EEG studies.</li><li>Model eye-tracking and EEG data with generalised additive mixed models (GAMMs).</li><li>Statistically evaluate large language models — emergent-ability claims, cross-cultural robustness, stereotype and intrinsic bias.</li><li>Evaluate neural text-to-speech architectures with prosodic, acoustic and information-theoretic metrics.</li></ul>    </div>
+  </div>
+  <div class="row">
+    <div class="when">12.2024 – 03.2025</div>
+    <div class="what"><strong>AI Prompt Engineer</strong> <span class="org">· TELUS International Digital AI — Essen, Germany</span>
+<ul><li>Tested and audited ~3,000 multilingual adversarial prompts against Llama Guard 3 in a Meta-facing GenAI safety project (red-teaming, prompt attacks, policy edge cases).</li><li>Found that non-English prompts bypassed safety filtering more readily than English ones.</li></ul>    </div>
+  </div>
+  <div class="row">
+    <div class="when">10.2023 – 04.2024</div>
+    <div class="what"><strong>Data Science Intern</strong> <span class="org">· DEKRA GmbH — Stuttgart, Germany</span>
+<ul><li>Built ETL pipelines to structure unstructured vehicle-inspection reports; developed predictive models for inspection scheduling and interactive dashboards.</li></ul>    </div>
+  </div>
+  <div class="row">
+    <div class="when">06.2016 – 06.2021</div>
+    <div class="what"><strong>Assistant Professor</strong> <span class="org">· Hangzhou Dianzi University — Hangzhou, China</span>
+<ul><li>Data-driven research in computational linguistics and digital humanities; secured one national and two provincial grants (PI on two).</li><li>Taught English academic writing, general linguistics and gender in literature; supervised undergraduate and postgraduate students.</li></ul>    </div>
+  </div>
+  <div class="row">
+    <div class="when">10.2018 – 10.2019</div>
+    <div class="what"><strong>Visiting Scholar</strong> <span class="org">· University of Tübingen, Germany — host Prof. Dr. Ingrid Hotz-Davies</span>
+    </div>
+  </div>
+  <div class="row">
+    <div class="when">08.2007 – 08.2012</div>
+    <div class="what"><strong>Lecturer</strong> <span class="org">· Taizhou University — Zhejiang, China</span>
+<ul><li>Taught graduate English reading and writing; research in translation studies.</li></ul>    </div>
+  </div>
+</section>
+
+<section id="publications">
+  <h2>Publications</h2>
+  <p class="legend"><span class="me">Bold</span> = me · * = corresponding author</p>
+  <h3>Journal articles</h3>
+  <ol class="pubs"><li>Sun, K., <span class="me">Wang, R.</span>, &amp; Wu, Y. (2026). <a href="https://doi.org/10.1007/s12559-026-10648-w">Affective profiles of figurative language: Cognitive and computational insights</a>. <span class="venue">Cognitive Computation</span>, <i>18</i>, 115.</li><li>Sun, K., &amp; <span class="me">Wang, R.*</span> (2026). <a href="https://doi.org/10.1016/j.neucom.2025.132542">Breaking myths in LLM scaling and emergent abilities with a comprehensive statistical analysis</a>. <span class="venue">Neurocomputing</span>, <i>670</i>, 132542.</li><li><span class="me">Wang, R.</span>, &amp; Sun, K. (2026). <a href="https://doi.org/10.1016/j.neunet.2025.108022">DSPy-based neural-symbolic pipeline to enhance spatial reasoning in LLMs</a>. <span class="venue">Neural Networks</span>, <i>193</i>, 108022.</li><li>Sun, K., &amp; <span class="me">Wang, R.*</span> (2026). <a href="https://doi.org/10.1109/tcds.2026.3683873">Contextual semantic relevance predicting human visual attention</a>. <span class="venue">IEEE Transactions on Cognitive and Developmental Systems</span>, <i>18</i>, 1355–1368.</li><li>Sun, K., &amp; <span class="me">Wang, R.*</span> (2026). <a href="https://doi.org/10.1017/langcog.2026.10072">The ebb and flow of discourse connectives: Cognitive decline or stylistic change?</a> <span class="venue">Language and Cognition</span>, <i>18</i>, e25.</li><li>Sun, K., &amp; <span class="me">Wang, R.</span> (2025). <a href="https://doi.org/10.1111/cogs.70092">Computational sentence-level metrics of reading speed and its ramifications for sentence comprehension</a>. <span class="venue">Cognitive Science</span>, <i>49</i>, e70092.</li><li>Sun, K., <span class="me">Wang, R.</span>, &amp; Baayen, R. H. (2024). Attention-aware measures of semantic relevance for predicting human reading behavior. <span class="venue">Linguistics</span>.<span class="tag">in press</span></li><li>Sun, K., &amp; <span class="me">Wang, R.</span> (2023). <a href="https://doi.org/10.1080/20445911.2022.2154781">Semantic similarity and mutual information predicting sentence comprehension: The case of dangling topic construction in Chinese</a>. <span class="venue">Journal of Cognitive Psychology</span>, <i>35</i>, 142–165.</li><li>Sun, K., &amp; <span class="me">Wang, R.</span> (2022). <a href="https://doi.org/10.1177/21582440211069386">The evolutionary pattern of language in English fiction over the last two centuries: Insights from linguistic concreteness and imageability</a>. <span class="venue">SAGE Open</span>, <i>12</i>.</li><li>Sun, K., &amp; <span class="me">Wang, R.</span> (2021). <a href="https://doi.org/10.3390/e23081080">Using the relative entropy of linguistic complexity to assess L2 language proficiency development</a>. <span class="venue">Entropy</span>, <i>23</i>, 1080.</li><li>Sun, K., <span class="me">Wang, R.</span>, &amp; Xiong, W. (2021). <a href="https://doi.org/10.1515/cllt-2020-0064">Investigating genre distinctions through discourse distance and discourse network</a>. <span class="venue">Corpus Linguistics and Linguistic Theory</span>, <i>17</i>, 599–624.</li><li><span class="me">Wang, R.</span>, &amp; Sun, K. (2020). <a href="https://doi.org/10.1515/flin-2020-2036">Review of Bodo Winter, Sensory linguistics: Language, perception and metaphor</a>. <span class="venue">Folia Linguistica</span>, <i>54</i>.</li><li>Sun, K., &amp; <span class="me">Wang, R.</span> (2019). <a href="https://doi.org/10.1017/s0266078418000512">Frequency distributions of punctuation marks in English</a>. <span class="venue">English Today</span>, <i>35</i>, 23–35.</li></ol>
+  <h3>Conference &amp; workshop papers</h3>
+  <ol class="pubs"><li><span class="me">Wang, R.</span>, Sun, K., &amp; Guo, Y. (2026). <a href="https://doi.org/10.18653/2026.findings-emnlp.1248">Polite but misaligned: Evaluating LLM politeness judgments against human pragmatic norms</a>. <span class="venue">Findings of the Association for Computational Linguistics: EMNLP 2026</span>, 26402–26421.</li><li><span class="me">Wang, R.</span>, Sun, K., &amp; Baayen, R. H. (2026). Not flat, but dissociated: Prosodic and segmental divergence in neural TTS. <span class="venue">Proceedings of Interspeech 2026</span>.</li><li><span class="me">Wang, R.</span> (2026). Non-linear effects of semantic relevance on word duration in spontaneous speech. <span class="venue">Proceedings of Interspeech 2026</span>.</li><li><span class="me">Wang, R.</span> (2026). <a href="https://doi.org/10.18653/2026.oracle-main.33">Do multilingual models represent colour differently across languages? The gap is in the vocabularies</a>. <span class="venue">Proceedings of the Workshop on Open Reasoning Across Cultures and Languages (ORACLE)</span>, 476–483.</li><li><span class="me">Wang, R.</span>, &amp; Sun, K. (2022). <a href="https://aclanthology.org/2022.icnlsp-1.31.pdf">Constructing the Corpus of Chinese Textual &#39;Run-on&#39; Sentences (CCTRS): Discourse corpus benchmark with multi-layer annotations</a>. <span class="venue">Proceedings of the 5th International Conference on Natural Language and Speech Processing (ICNLSP 2022)</span>.</li></ol>
+  <h3>Preprints &amp; under review</h3>
+  <ol class="pubs"><li><span class="me">Wang, R.</span>, &amp; Sun, K. (2026). Prior over evidence: Stereotype-driven diagnosis in LLM-based L2 pronunciation feedback. <span class="tag">under review</span></li><li>Sun, K., &amp; <span class="me">Wang, R.*</span> (2025). <a href="https://arxiv.org/abs/2510.05869">The fragility of “cultural tendencies” in LLMs</a>. <span class="venue">arXiv:2510.05869</span>.</li><li>Sun, K., &amp; <span class="me">Wang, R.*</span> (2025). <a href="https://arxiv.org/abs/2512.09552">A systematic framework of application methods for large language models in language sciences</a>. <span class="venue">arXiv:2512.09552</span>.</li><li>Sun, K., &amp; <span class="me">Wang, R.</span> (2025). Mind the gap: Rethinking AI&#39;s path from computation to human-like intelligence. <span class="tag">under review</span></li><li>Sun, K., &amp; <span class="me">Wang, R.</span> (2025). Tracking neural dynamics of language comprehension: Semantic integration and lexical expectation during naturalistic discourse reading across extensive EEG channels. <span class="tag">under review</span></li><li>Sun, K., &amp; <span class="me">Wang, R.</span> (2024). <a href="https://arxiv.org/abs/2404.14052">Differential contributions of machine learning and statistical analysis to language and cognitive sciences</a>. <span class="venue">arXiv:2404.14052</span>.<span class="tag">under review</span></li><li>Sun, K., <span class="me">Wang, R.</span>, &amp; Søgaard, A. (2024). <a href="https://arxiv.org/abs/2403.15250">Comprehensive reassessment of large-scale evaluation outcomes in LLMs: A multifaceted statistical approach</a>. <span class="venue">arXiv:2403.15250</span>.</li><li><span class="me">Wang, R.</span>, &amp; Kuhn, J. (2024). <a href="https://arxiv.org/abs/2411.18564">A pipeline of neural-symbolic integration to enhance spatial reasoning in large language models</a>. <span class="venue">arXiv:2411.18564</span>.</li><li><span class="me">Wang, R.</span>, &amp; Sun, K. (2024). <a href="https://arxiv.org/abs/2407.12473">A novel dependency framework for enhancing discourse data analysis</a>. <span class="venue">arXiv:2407.12473</span>.</li><li><span class="me">Wang, R.</span>, &amp; Sun, K. (2024). <a href="https://arxiv.org/abs/2406.16223">Continuous output personality detection models via mixed strategy training</a>. <span class="venue">arXiv:2406.16223</span>.</li><li>Sun, K., &amp; <span class="me">Wang, R.</span> (2024). <a href="https://arxiv.org/abs/2406.01198">Automatic essay multi-dimensional scoring with fine-tuning and multiple regression</a>. <span class="venue">arXiv:2406.01198</span>.</li><li>Sun, K., &amp; <span class="me">Wang, R.</span> (2024). <a href="https://arxiv.org/abs/2406.07440">Textual similarity as a key metric in machine translation quality estimation</a>. <span class="venue">arXiv:2406.07440</span>.</li><li><span class="me">Wang, R.</span>, &amp; Sun, K. (2024). <a href="https://arxiv.org/abs/2404.12077">TIMIT speaker profiling: A comparison of multi-task learning and single-task learning approaches</a>. <span class="venue">arXiv:2404.12077</span>.</li></ol>
+  <details>
+    <summary>Earlier work in literary studies &amp; translation studies (11)</summary>
+    <h3>Earlier work · literary &amp; translation studies</h3>
+    <ol class="pubs"><li><span class="me">Wang, R.</span> (2023). <a href="https://doi.org/10.16482/j.sdwy37-1026.2023-06-010">Enchanting Africa in Rider Haggard&#39;s romances: An anthropological narration</a>. <span class="venue">Journal of Shandong Foreign Language Teaching</span>.<span class="tag">in Chinese</span></li><li><span class="me">Wang, R.</span> (2023). Yan Fu&#39;s literary style in translation and linguistic worldview. <span class="venue">Journal of Chengdu University of Technology</span>.<span class="tag">in Chinese</span></li><li><span class="me">Wang, R.</span> (2020). Imperial masculinities in Victorian adventure romances. <span class="venue">Journal of Guangdong University of Foreign Studies</span>.<span class="tag">in Chinese</span></li><li><span class="me">Wang, R.</span> (2020). Revival of adventure romances and the crisis of masculinity in the late Victorian era. <span class="venue">Journal of Chinese</span>.<span class="tag">in Chinese</span></li><li><span class="me">Wang, R.</span> (2017). Literary canonization of The Canterbury Tales in China. <span class="venue">Journal of Hangzhou Dianzi University</span>.<span class="tag">in Chinese</span></li><li><span class="me">Wang, R.</span> (2015). A new interpretation of Yan Fu&#39;s translation from the perspective of Chinese traditional Tongcheng writing theory. <span class="venue">Foreign Language and Foreign Language Teaching</span>.<span class="tag">in Chinese</span></li><li><span class="me">Wang, R.</span> (2014). <a href="https://doi.org/10.1075/lic.9.2.06kun">The review of Contrastive Linguistics: History and philosophy</a>. <span class="venue">Languages in Contrast</span>.</li><li><span class="me">Wang, R.</span> (2014). Translation activities of Buddhist monks and their influence on Chinese translation history. <span class="venue">Journal of Macao Polytechnic Institute</span>.</li><li><span class="me">Wang, R.</span> (2014). The reproduction of The Canterbury Tales in the context of popular culture. <span class="venue">The Contemporary Film</span>.<span class="tag">in Chinese</span></li><li><span class="me">Wang, R.</span> (2013). On Yan Fu&#39;s view of language based on his coined terms. <span class="venue">Guangxi Social Science</span>.<span class="tag">in Chinese</span></li><li><span class="me">Wang, R.</span>, &amp; Sun, K. (2010). An overview of punctuation studies overseas. <span class="venue">Contemporary Linguistics</span>.<span class="tag">in Chinese</span></li></ol>
+  </details>
+</section>
+
+<section id="grants">
+  <h2>Grants</h2>
+  <div class="row">
+    <div class="when">2020 – 2024</div>
+    <div class="what"><strong>National Social Science Fund of China</strong> <span class="org">· Co-PI · No. 2020FWWB038</span><br>Digital Masculinities: Computational Analysis of Gender Dynamics in Literature</div>
+  </div>
+  <div class="row">
+    <div class="when">2018 – 2022</div>
+    <div class="what"><strong>Zhejiang Key Social Science Research Project</strong> <span class="org">· PI · No. 2018QN071</span><br>A Computational Approach to Multidimensional Linguistic Features of Excellent Translations</div>
+  </div>
+  <div class="row">
+    <div class="when">2017 – 2023</div>
+    <div class="what"><strong>China MOE Humanities and Social Sciences Project</strong> <span class="org">· PI · No. 17YJC752032</span><br>African Imagery and Identity Construction in Rider Haggard&#39;s Romances</div>
+  </div>
+</section>
+
+<section id="resources">
+  <h2>Models, Tools &amp; Datasets</h2>
+  <dl class="kv">
+<dt><a href="https://huggingface.co/KevSun/Personality_LM">Personality_LM</a></dt><dd>Fine-tuned transformer for continuous personality prediction (70K downloads in its first three months)</dd><dt><a href="https://huggingface.co/papers/2406.01198">Automatic essay scoring LM</a></dt><dd>Multi-dimensional scoring model for L2 learner writing</dd><dt>Semantic relevance &amp; surprisal measures</dt><dd>Attention-aware computational measures across languages</dd><dt>Datasets</dt><dd>Natural-language navigation; Chinese textual “run-on” sentences (CCTRS); good vs. bad Chinese translations; multilingual psychosemantic database</dd>  </dl>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="row">
+    <div class="when">2021 – 2024</div>
+    <div class="what"><strong>M.Sc. in Computational Linguistics</strong> <span class="org">· University of Stuttgart (IMS), Germany</span>
+<ul><li>Thesis: Enhancing Spatial Reasoning Capability of LLMs via Prompting &amp; Neural-Symbolic Integration</li></ul>    </div>
+  </div>
+  <div class="row">
+    <div class="when">2012 – 2016</div>
+    <div class="what"><strong>Ph.D. in Digital Humanities</strong> <span class="org">· Zhejiang University, China</span>
+<ul><li>Thesis: Sentiment Analysis of Character and Imagery in English Adventure Fiction</li></ul>    </div>
+  </div>
+  <div class="row">
+    <div class="when">2005 – 2007</div>
+    <div class="what"><strong>M.A. in Linguistics</strong> <span class="org">· Beihang University, China</span>
+    </div>
+  </div>
+  <div class="row">
+    <div class="when">2001 – 2005</div>
+    <div class="what"><strong>B.A. in English (Minor in Auditing)</strong> <span class="org">· Nanjing Audit University, China</span>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <dl class="kv">
+<dt>Programming</dt><dd>Python (advanced), R (advanced), SQL, Bash, JavaScript</dd><dt>ML / NLP</dt><dd>PyTorch, Hugging Face Transformers, scikit-learn, XGBoost; fine-tuning (PEFT/LoRA, TRL); RAG; DSPy, LangChain</dd><dt>Statistics</dt><dd>GAMMs, mixed-effects models, information-theoretic measures, ggplot2</dd><dt>Cloud</dt><dd>Azure ML, AWS SageMaker &amp; Bedrock</dd><dt>Certificates</dt><dd>Microsoft Azure Data Scientist Associate; AWS AI Practitioner; Agent Engineer</dd><dt>Languages</dt><dd>Chinese (native), English (C1+), German (B2), Japanese (B1)</dd>  </dl>
+</section>
+
+<footer>Last updated December 2026<span class="web-only"> · <a href="Rong_Wang_CV.pdf">Download CV (PDF)</a></span></footer>
+</body>
+</html>
