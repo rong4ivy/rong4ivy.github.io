@@ -246,6 +246,16 @@ publications:
   - section: preprint
     authors: "Wang, R.; Sun, K."
     year: 2026
+    title: "Post-training changes replies to emotional messages while measured affect representations remain stable"
+    note: under review at ICLR 2027
+  - section: preprint
+    authors: "Wang, R.; Sun, K."
+    year: 2026
+    title: "Beyond lexical alignment: Testing cross-lingual colour representations against human naming"
+    note: under review at ICLR 2027
+  - section: preprint
+    authors: "Wang, R.; Sun, K."
+    year: 2026
     title: "Prior over evidence: Stereotype-driven diagnosis in LLM-based L2 pronunciation feedback"
     note: under review at NAACL 2027
   - section: preprint
