@@ -12,6 +12,7 @@
 {% block print_links %}
       <span>github.com/{{ c.github }}</span>
       <span>{{ c.github }}.github.io/industry</span>
+      {% if c.linkedin %}<span>linkedin.com/in/{{ c.linkedin }}</span>{% endif %}
 {% endblock %}
 {% set hero_heading = "" %}
 {% set hero_heading_print = "Summary" %}

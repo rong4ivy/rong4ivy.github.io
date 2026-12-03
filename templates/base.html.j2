@@ -30,7 +30,7 @@
 <main id="top">
 {% if print %}
 <header class="print-header">
-  <img src="{{ base }}{{ cv.photo }}" alt="">
+  <div class="ph" style="background-image:url('{{ base }}{{ cv.photo }}')" role="img" aria-label="Photo of {{ cv.name }}"></div>
   <div>
     <h1>{{ cv.name }}</h1>
     <p class="subtitle">{{ page_title }}<br>{{ page_subtitle }}</p>

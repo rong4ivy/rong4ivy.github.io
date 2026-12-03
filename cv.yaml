@@ -466,7 +466,7 @@ skills:
   - name: Certificates
     text: Microsoft Azure Data Scientist Associate; AWS Certified AI Practitioner
   - name: Languages
-    text: Chinese (native), English (C1+), German (B2), Japanese (B1)
+    text: Chinese (native), English (C1+), German (B1+), Japanese (B1)
 
 # ============================================================
 #  INDUSTRY VERSION  (rong4ivy.github.io/industry/ — not linked from the academic site)
@@ -514,7 +514,7 @@ industry:
     - name: Certifications
       text: "Microsoft Azure Data Scientist Associate; AWS Certified AI Practitioner"
     - name: Languages
-      text: Chinese (native), English (C1+), German (B2), Japanese (B1)
+      text: Chinese (native), English (C1+), German (B1+), Japanese (B1)
 
   projects:
     # each card: one line on the problem/contribution + one on method & result; links only to public material.
