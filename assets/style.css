@@ -73,11 +73,13 @@ section > h3:first-of-type { margin-top: 0; }
 .strengths div::before { content: ""; position: absolute; left: 0; top: 0.3em; width: 2px; height: 1.1em; border-radius: 1px; background: #b9c3d1; }
 .strengths b { display: block; font-size: 0.98rem; }
 .strengths span { display: block; margin-top: 2px; font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
-.looking { margin-top: 26px; padding: 11px 16px; background: var(--accent-soft); border-radius: 6px; font-size: 0.95rem; }
+.looking { margin: 0 0 30px; font-size: 1.15rem; line-height: 1.6; color: var(--ink); }
 .looking span { font-weight: 700; color: var(--accent); margin-right: 6px; }
 .strengths.dirs { grid-template-columns: 0.92fr 1.03fr 1.05fr; gap: 14px 14px; margin-top: 34px; }
 .strengths.dirs b { font-size: 0.98rem; white-space: nowrap; }
 .strengths.dirs span { font-size: 0.95rem; }
+.industry .strengths.dirs { grid-template-columns: repeat(3, 1fr); }
+.looking small { display: block; font-size: 1.05rem; color: var(--text); }
 @media (max-width: 900px) { .strengths.dirs { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .strengths { grid-template-columns: 1fr; } }
 .avatar { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; object-position: 50% 18%;
@@ -122,15 +124,20 @@ details summary { cursor: pointer; color: var(--accent); margin: 28px 0 10px; fo
 details[open] summary { display: none; }
 
 /* industry: project cards */
-.projects { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.project { border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; background: #fff;
+.projects { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+/* projects on screen: one column of wide cards inside the content column (same left–right layout as other sections) */
+@media screen { .projects { grid-template-columns: 1fr; gap: 18px; } }
+.project { border: 1px solid var(--rule); border-radius: 10px; padding: 20px 24px 18px; background: #fff;
            box-shadow: 0 1px 2px rgba(16,24,40,.04); transition: box-shadow .15s, border-color .15s; }
 .project:hover { border-color: #c9d6e3; box-shadow: 0 6px 18px rgba(16,24,40,.08); }
-.project h4 { font-size: 1.02rem; line-height: 1.35; }
+.project h4 { font-size: 1.12rem; line-height: 1.35; }
 .project h4 a { color: var(--ink); }
 .project h4 a:hover { color: var(--accent); }
-.project .ctx { color: var(--accent); font-size: 0.8rem; font-weight: 600; margin: 5px 0 9px; }
-.project p:last-child { font-size: 0.94rem; color: #333e49; }
+.project .plinks { margin-top: 12px; font-size: 0.92rem; font-weight: 600; }
+.project .plinks a { margin-right: 14px; }
+.project .plinks a::after { content: " →"; }
+.project .ctx { color: var(--accent); font-size: 0.88rem; font-weight: 600; margin: 5px 0 10px; }
+.project .desc { font-size: 1rem; line-height: 1.6; color: #333e49; }
 .crosslink { margin-top: 22px; padding: 13px 16px; background: var(--accent-soft); border-radius: 6px; font-size: 0.95rem; }
 
 footer { max-width: 1180px; margin: 0 auto; padding: 22px 40px 40px; color: var(--faint); font-size: 0.85rem; border-top: 1px solid var(--rule); }
@@ -224,15 +231,15 @@ footer { max-width: 1180px; margin: 0 auto; padding: 22px 40px 40px; color: var(
 
   /* strengths & "open to" */
   .strengths b { color: var(--ink); }
-  .looking { background: var(--blue2-soft); }
-  .looking span { color: var(--blue2); }
+  .looking { background: none; }
+  .looking span { color: var(--accent); }
 
   /* projects */
   .project { border-color: var(--rule); border-top: 2px solid #b9c3d1; }
   .project:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(32,36,43,.12); }
   .project { transition: box-shadow .18s, transform .18s, border-color .18s; }
   .project .ctx { color: var(--muted); }
-  .project p:last-child { color: var(--text); }
+  .project .desc { color: var(--text); }
 
   /* publications */
   .tag { color: var(--ink); background: var(--blue2-soft); }
@@ -246,7 +253,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 22px 40px 40px; color: var(
   .row .org { color: var(--muted); font-size: 0.98rem; }
   ol.pubs li { color: var(--text); }
   ol.pubs li a { color: var(--accent); font-weight: 500; }
-  .hero-mail, .legend, .strengths span, .project p:last-child { color: var(--muted); }
+  .hero-mail, .legend, .strengths span, .project .desc { color: var(--muted); }
   .project .ctx { color: var(--blue2); }
   footer { color: var(--faint); }
 }
@@ -257,6 +264,8 @@ footer { max-width: 1180px; margin: 0 auto; padding: 22px 40px 40px; color: var(
 @page { size: A4; margin: 14mm 15mm 14mm; }
 @page tight { size: A4; margin: 10mm 13mm 10mm; }
 @media print {
+  .looking { margin-top: 5px; padding: 0; background: none; border-radius: 0; font-size: 9.2pt; }
+  .looking span { color: var(--accent); margin-right: 3px; }
   body { font-size: 9.6pt; line-height: 1.42; }
   main { margin: 0; padding: 0; max-width: none; overflow: visible; }
   section { display: block; max-width: none; padding: 0; }
@@ -303,7 +312,9 @@ footer { max-width: 1180px; margin: 0 auto; padding: 22px 40px 40px; color: var(
   .project { padding: 6px 9px; break-inside: avoid; border-radius: 4px; box-shadow: none; }
   .project h4 { font-size: 9.4pt; }
   .project .ctx { font-size: 7.8pt; margin: 0 0 2px; }
-  .project p:last-child { font-size: 8.6pt; line-height: 1.35; }
+  .project .plinks { margin-top: 2px; font-size: 7.8pt; }
+  .project .plinks a::after { content: ""; }
+  .project .desc { font-size: 8.6pt; line-height: 1.35; }
   .crosslink { display: none; }
 
   footer { margin-top: 18px; font-size: 7.5pt; padding-top: 6px; }

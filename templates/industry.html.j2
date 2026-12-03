@@ -8,6 +8,7 @@
 {% set nav = [("summary","Home"),("experience","Experience"),("projects","Projects"),("skills","Skills"),("publications","Publications"),("education","Education")] %}
 {% block head_extra %}<meta name="robots" content="noindex, nofollow">{% endblock %}
 {% block hero_extra %}<a class="hero-cross" href="{{ base }}">Academic CV &amp; all publications →</a>{% endblock %}
+{% block print_header_extra %}{% if ind.print_open_to %}<p class="looking"><span>Open to:</span> {{ ind.print_open_to }}</p>{% endif %}{% endblock %}
 {% block print_links %}
       <span>github.com/{{ c.github }}</span>
       <span>{{ c.github }}.github.io/industry</span>
@@ -15,12 +16,12 @@
 {% set hero_heading = "" %}
 {% set hero_heading_print = "Summary" %}
 {% block hero_main %}
+  {% if not print and ind.looking_for %}<p class="looking"><span>Open to</span> {{ ind.looking_for }}{% if ind.where %}<br><small>{{ ind.where }}</small>{% endif %}</p>{% endif %}
   <p class="about">{{ ind.summary }}</p>
   {% if not print %}
-  <div class="strengths">
+  <div class="strengths dirs">
     {% for s in ind.strengths %}<div><b>{{ s.name }}</b><span>{{ s.text }}</span></div>{% endfor %}
   </div>
-  {% if ind.looking_for %}<p class="looking"><span>Open to</span> {{ ind.looking_for }}</p>{% endif %}
   {% endif %}
 {% endblock %}
 {% block content %}
@@ -40,11 +41,12 @@
 <section id="projects">
   <h2>Selected Projects</h2>
   <div class="projects">
-    {% for p in (ind.projects[:6] if print else ind.projects) %}
+    {% for p in ind.projects if not p.hidden %}
     <div class="project">
-      <h4>{% if p.url %}<a href="{{ p.url }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h4>
+      <h4>{{ p.name }}</h4>
       <p class="ctx">{{ p.context }}</p>
-      <p>{{ p.text }}</p>
+      <p class="desc">{{ p.text }}</p>
+      {% if p.links %}<p class="plinks">{% for l in p.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>{% endif %}
     </div>
     {% endfor %}
   </div>
