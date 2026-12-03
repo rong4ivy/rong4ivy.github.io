@@ -264,12 +264,16 @@ publications:
     authors: "Wang, R.; Sun, K."
     year: 2026
     title: "Post-training changes replies to emotional messages while measured affect representations remain stable"
+    industry: true
     note: under review at ICLR 2027 · overall score 2.67/4
+    industry_note: under review at ICLR 2027
   - section: preprint
     authors: "Wang, R.; Sun, K."
     year: 2026
     title: "Beyond lexical alignment: Testing cross-lingual colour representations against human naming"
+    industry: true
     note: under review at ICLR 2027 · overall score 3.0/4
+    industry_note: under review at ICLR 2027
   - section: preprint
     authors: "Wang, R.; Sun, K."
     year: 2026
@@ -277,6 +281,7 @@ publications:
     industry: true
     url: https://arxiv.org/abs/2606.15325
     note: under review at NAACL 2027 · overall score 3.33/5
+    industry_note: under review at NAACL 2027
   - section: preprint
     authors: "Sun, K.; Wang, R."
     corresponding: true

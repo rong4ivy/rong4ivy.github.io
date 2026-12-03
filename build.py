@@ -97,7 +97,9 @@ def render(cv, template, base, print_mode: bool, with_phone: bool = False) -> st
         lst.sort(key=order)
     for key in ("journal", "conference", "preprint", "earlier"):
         pubs.setdefault(key, [])
-    selected = sorted((p for p in cv["publications"] if p.get("industry")), key=order)
+    # industry page: same papers, but review scores are dropped (industry_note overrides note)
+    selected = sorted(({**p, "note": p.get("industry_note", p.get("note"))}
+                       for p in cv["publications"] if p.get("industry")), key=order)
     return env.get_template(template).render(
         cv=cv, c=cv["contact"], pubs=pubs, selected=selected, n_pubs=len(cv["publications"]),
         pub=make_pub(cv["me"]), print=print_mode, with_phone=with_phone, base=base,

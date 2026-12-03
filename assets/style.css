@@ -308,13 +308,19 @@ footer { max-width: 1180px; margin: 0 auto; padding: 22px 40px 40px; color: var(
   .tag { background: none; border: 0.5px solid var(--rule); color: var(--muted); }
   details summary { display: none; }
 
-  .projects { gap: 7px; }
-  .project { padding: 6px 9px; break-inside: avoid; border-radius: 4px; box-shadow: none; }
-  .project h4 { font-size: 9.4pt; }
-  .project .ctx { font-size: 7.8pt; margin: 0 0 2px; }
-  .project .plinks { margin-top: 2px; font-size: 7.8pt; }
+  /* PDF: projects as a compact one-column list (no boxes) so they flow across the page break */
+  .projects { display: block; }
+  .project { border: 0; border-radius: 0; padding: 0; margin: 0 0 5px; background: none; box-shadow: none; break-inside: avoid; }
+  .project h4 { display: inline; font-size: 9.4pt; }
+  .project .ctx { display: inline; font-size: 8.4pt; font-weight: 600; margin: 0; }
+  .project .ctx::before { content: " · "; color: var(--muted); }
+  .project .ctx::after { content: "\A"; white-space: pre; }
+  .project .desc { display: inline; font-size: 9pt; line-height: 1.38; }
+  .project .plinks { margin-left: 6px !important; }
+  .project .plinks { display: inline; margin: 0; font-size: 8.4pt; }
+  .project .desc + .plinks::before { content: ""; }
+  .project .plinks a { margin: 0 8px 0 0; }
   .project .plinks a::after { content: ""; }
-  .project .desc { font-size: 8.6pt; line-height: 1.35; }
   .crosslink { display: none; }
 
   footer { margin-top: 18px; font-size: 7.5pt; padding-top: 6px; }

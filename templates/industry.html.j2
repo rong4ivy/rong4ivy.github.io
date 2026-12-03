@@ -61,7 +61,7 @@
 
 <section id="publications">
   <h2>Selected Publications</h2>
-  <ol class="pubs">{% for p in (selected[:5] if print else selected) %}{{ pub(p) }}{% endfor %}</ol>
+  <ol class="pubs">{% for p in selected %}{{ pub(p) }}{% endfor %}</ol>
   <p class="crosslink">Full list of {{ n_pubs }} publications, research grants and teaching:
     <a href="{{ base }}">academic CV &amp; publications →</a></p>
 </section>
