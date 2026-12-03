@@ -75,8 +75,9 @@ section > h3:first-of-type { margin-top: 0; }
 .strengths span { display: block; margin-top: 2px; font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
 .looking { margin-top: 26px; padding: 11px 16px; background: var(--accent-soft); border-radius: 6px; font-size: 0.95rem; }
 .looking span { font-weight: 700; color: var(--accent); margin-right: 6px; }
-.strengths.dirs { grid-template-columns: repeat(3, 1fr); gap: 14px 18px; margin-top: 34px; }
-.strengths.dirs b { font-size: 0.9rem; white-space: nowrap; }
+.strengths.dirs { grid-template-columns: 0.92fr 1.03fr 1.05fr; gap: 14px 14px; margin-top: 34px; }
+.strengths.dirs b { font-size: 0.98rem; white-space: nowrap; }
+.strengths.dirs span { font-size: 0.95rem; }
 @media (max-width: 900px) { .strengths.dirs { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .strengths { grid-template-columns: 1fr; } }
 .avatar { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; object-position: 50% 18%;
