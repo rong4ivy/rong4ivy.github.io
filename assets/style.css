@@ -276,8 +276,9 @@ footer { max-width: 1180px; margin: 0 auto; padding: 22px 40px 40px; color: var(
   footer { max-width: none; padding: 6px 0 0; }
   a { color: var(--ink); }
 
-  .print-header { display: flex; gap: 18px; align-items: center; margin-bottom: 4px; }
-  .print-header img { width: 82px; height: 106px; object-fit: cover; border-radius: 4px; flex: none; }
+  .print-header { display: flex; gap: 18px; align-items: flex-start; margin-bottom: 4px; }
+  .print-header img { width: 70px; height: 88px; margin-top: 3px; object-fit: cover; object-position: center top; border-radius: 4px; flex: none; }
+  body.industry .print-header img { width: 82px; height: 109px; }
   .print-header h1 { font-size: 20pt; line-height: 1.1; color: #17324d; }
   .print-header .subtitle { margin-top: 3px; font-size: 10.5pt; color: var(--muted); line-height: 1.35; }
   .print-header .links { margin-top: 6px; font-size: 8.8pt; display: flex; flex-wrap: wrap; gap: 2px 12px; }
