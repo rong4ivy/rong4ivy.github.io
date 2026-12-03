@@ -4,7 +4,7 @@
 {% set print_title = "CV" %}
 {% set pdf_name = "Rong_Wang_CV.pdf" %}
 {% set body_class = "academic" %}
-{% set nav = [("about","About"),("experience","Experience"),("publications","Publications"),("teaching","Teaching"),("resources","Models & Data"),("education","Education"),("skills","Skills"),("grants","Grants")] %}
+{% set nav = [("about","About"),("experience","Experience"),("publications","Publications"),("teaching","Teaching"),("resources","Models & Tools"),("education","Education"),("skills","Skills"),("grants","Grants")] %}
 {% block print_links %}
       {% if c.orcid %}<span>ORCID {{ c.orcid }}</span>{% endif %}
       <span>{{ c.github }}.github.io</span>
@@ -12,13 +12,23 @@
 {% set hero_heading = "About" %}
 {% set hero_heading_print = "Research Profile" %}
 {% block hero_main %}
-  <p class="about">{{ cv.about }}</p>
-  <h3>Research directions</h3>
+  {% for para in cv.about.split("\n") %}<p class="about">{{ para | kw }}</p>{% endfor %}
+  {% if not print %}
+  <div class="strengths dirs">
+    {% for i in cv.interests %}<div><b>{{ i.name }}</b><span>{{ i.text }}</span></div>{% endfor %}
+  </div>
+  {% endif %}
+{% endblock %}
+{% macro directions() %}
+<section id="directions">
+  <h2>Research Directions</h2>
   <dl class="kv">
     {% for i in cv.interests %}<dt>{{ i.name }}</dt><dd>{{ i.text }}</dd>{% endfor %}
   </dl>
-{% endblock %}
+</section>
+{% endmacro %}
 {% block content %}
+{% if print %}{{ directions() }}{% endif %}
 <section id="experience">
   <h2>Experience</h2>
   {% for e in cv.experience %}
@@ -33,7 +43,7 @@
 
 <section id="publications">
   <h2>Publications</h2>
-  <p class="legend"><span class="me">Bold</span> = me · * = corresponding author</p>
+  <p class="legend">* corresponding author</p>
   {% for key, label in [("conference","Conference papers"),("journal","Journal articles"),("preprint","Preprints & under review")] %}
   <h3>{{ label }}</h3>
   <ol class="pubs">{% for p in pubs[key] %}{{ pub(p) }}{% endfor %}</ol>
@@ -74,7 +84,8 @@
     <div class="when">{{ e.years }}</div>
     <div class="what"><strong>{{ e.degree }}</strong> <span class="org">{{ e.school }}</span>
     </div>
-    {% if e.details %}<ul>{% for d in e.details %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}
+    {% set dl = (e.details or []) + ((e.web_details or []) if not print else []) %}
+    {% if dl %}<ul>{% for d in dl %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}
   </div>
   {% endfor %}
 </section>
@@ -91,7 +102,7 @@
   {% for g in cv.grants %}
   <div class="row">
     <div class="when">{{ g.years }}</div>
-    <div class="what"><strong>{{ g.funder }}</strong> <span class="org">{{ g.role }} · No. {{ g.number }}</span><br>{{ g.title }}</div>
+    <div class="what"><strong>{{ g.funder }}</strong> <span class="org">{{ g.role }} · No. {{ g.number }}</span><span class="gtitle">{{ g.title }}</span></div>
   </div>
   {% endfor %}
 </section>

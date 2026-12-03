@@ -15,6 +15,7 @@ from pathlib import Path
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup, escape
+import re
 
 ROOT = Path(__file__).resolve().parent
 CHROME_CANDIDATES = [
@@ -40,7 +41,7 @@ def format_authors(authors: str, me: str, corresponding: bool) -> Markup:
 def make_pub(me):
     def pub(p) -> Markup:
         parts = [format_authors(p["authors"], me, p.get("corresponding", False)),
-                 Markup(" ({}). ").format(p["year"])]
+                 Markup(" ({}). ").format(p.get("year_label", p["year"]))]
         title = escape(p["title"].rstrip("."))
         link = p.get("url") or (f"https://doi.org/{p['doi']}" if p.get("doi") else None)
         parts.append(Markup('<a href="{}">{}</a>').format(link, title) if link else title)
@@ -79,6 +80,8 @@ def render(cv, template, base, print_mode: bool, with_phone: bool = False) -> st
     env = Environment(loader=FileSystemLoader(ROOT / "templates"),
                       autoescape=select_autoescape(["html", "j2"]),
                       trim_blocks=True, lstrip_blocks=True)
+    # **text** in cv.yaml -> <strong class="kw">text</strong> (rest stays escaped)
+    env.filters["kw"] = lambda t: Markup(re.sub(r"\*\*(.+?)\*\*", r'<strong class="kw">\1</strong>', str(escape(t))))
     pubs = {}
     for p in cv["publications"]:
         pubs.setdefault(p["section"], []).append(p)

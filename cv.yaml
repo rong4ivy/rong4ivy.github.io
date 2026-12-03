@@ -21,25 +21,17 @@ contact:
   scholar: ""          # paste your Google Scholar URL here if you have one
   group_page: https://uni-tuebingen.de/en/fakultaeten/philosophische-fakultaet/fachbereiche/neuphilologie/seminar-fuer-sprachwissenschaft/arbeitsbereiche/quantitative-linguistik/mitarbeitende/rong-wang/
 
-about: >-
-  I study what language models actually know about language — and how we can
-  tell. My work pairs modern NLP (fine-tuning, probing, activation steering,
-  neural-symbolic pipelines) with the inferential statistics of the cognitive
-  sciences (mixed-effects models, GAMMs), so that claims about models and about
-  human minds are tested with the same rigour. On the model side, I show that
-  widely cited capability claims, such as emergent abilities and cultural
-  tendencies, often dissolve under careful statistical analysis; I trace where
-  model judgments depart from human pragmatic norms, and what post-training
-  actually changes inside a model. On the human side, I build attention-aware
-  measures of meaning that predict how people read and where they look.
+about: |-
+  I investigate **what language models know about language** and how to test those claims against evidence. I combine **modern NLP methods**, including fine-tuning, probing, activation steering, and neural-symbolic pipelines, with **inferential approaches from cognitive science**, such as mixed-effects models and GAMMs.
+  My research tests influential claims about **emergent abilities** and **cultural tendencies**, examines where LLM judgments diverge from **human pragmatic norms**, and investigates how **post-training** affects model representations and responses. I also develop **attention-aware measures of meaning** that predict human reading behaviour and visual attention.
 
 interests:
   - name: LLM evaluation & reliability
-    text: Evaluation methods that separate genuine capability from artefacts of metrics, prompts and benchmarks; robustness across languages and cultures
+    text: Capability vs. measurement artefacts; bias across cultures
   - name: Interpretability & representations
-    text: Linking internal representations to behaviour; how alignment and post-training reshape models; how representations differ across languages
+    text: What post-training changes inside models; model vs. human judgment
   - name: Computational cognition
-    text: Human reading and neural data as a benchmark for language models; cognitively grounded measures of meaning
+    text: Model-based measures predicting reading and brain responses
 
 # ------------------------------------------------------------
 education:
@@ -47,13 +39,14 @@ education:
     school: University of Stuttgart (IMS), Germany
     years: 2021 – 2024
     details:
-      - "Thesis: Enhancing Spatial Reasoning Capability of LLMs via Prompting & Neural-Symbolic Integration"
+      - "Thesis: Enhancing Spatial Reasoning Capability of LLMs via Prompting & Neural-Symbolic Integration (supervisor: Prof. Dr. Jonas Kuhn)"
+      - "Key Modules: Deep Learning, NLP Methods, Machine Learning, Computational Semantics, Speech Processing, Cognitive Computing"
   - degree: Ph.D. in Digital Humanities
     school: Zhejiang University, China
     years: 2012 – 2016
     details:
       - "Thesis: Sentiment Analysis of Character and Imagery in English Adventure Fiction"
-  - degree: M.A. in Linguistics
+  - degree: M.A. in Corpus Linguistics
     school: Beihang University, China
     years: 2005 – 2007
   - degree: B.A. in English (Minor in Auditing)
@@ -66,16 +59,12 @@ experience:
     org: University of Tübingen, Germany — group of Prof. Dr. Harald Baayen
     years: 04.2025 – present
     bullets:
-      - Develop and validate semantic relevance and surprisal measures as predictors of language comprehension in behavioural, eye-tracking and EEG studies.
-      - Model eye-tracking and EEG data with generalised additive mixed models (GAMMs).
-      - Statistically evaluate large language models — emergent-ability claims, cross-cultural robustness, stereotype and intrinsic bias.
-      - Evaluate neural text-to-speech architectures with prosodic, acoustic and information-theoretic metrics.
+      - "LLM evaluation and representations: statistically test claims about emergent abilities and cultural tendencies, measure stereotype and intrinsic bias, and analyse how post-training changes model representations."
+      - "Cognitive modelling: develop model-based measures of meaning (semantic relevance, surprisal) and test them against behavioural, eye-tracking and EEG data with generalised additive mixed models (GAMMs)."
     industry_bullets:
-      - Design and run statistical evaluations of LLM claims — emergent abilities, cultural tendencies, pragmatic alignment, stereotype-driven bias — across multiple model families and languages.
-      - "Build end-to-end evaluation pipelines in Python and R: prompt-based probing, embedding extraction, fine-tuned open models, and mixed-effects / GAMM analysis."
-      - Developed attention-aware semantic-relevance metrics and validated them against human eye-tracking and EEG data.
-      - Evaluate neural text-to-speech systems with prosodic, acoustic and information-theoretic metrics.
-      - Published in Neural Networks, Neurocomputing, Findings of EMNLP and Interspeech (2025–2026).
+      - "LLM evaluation: design statistical tests of capability claims, cultural tendencies and stereotype bias across model families and languages; analyse what post-training changes inside models with probing and activation steering."
+      - "Pipelines: build end-to-end evaluation pipelines in Python and R, from prompting and embedding extraction to fine-tuned open models and mixed-effects / GAMM analysis."
+      - "Cognitive modelling and speech: develop model-based measures of meaning validated against eye-tracking and EEG data; evaluate neural TTS systems with prosodic and acoustic metrics."
   - role: AI Prompt Engineer
     org: TELUS International Digital AI — Essen, Germany
     years: 12.2024 – 03.2025
@@ -180,9 +169,9 @@ publications:
     authors: "Sun, K.; Wang, R.; Baayen, R. H."
     corresponding: true
     year: 2025
-    title: "Attention-aware measures of semantic relevance for predicting human reading behavior"
+    year_label: in press
+    title: "Semantic coherence predicts reading fixation durations across languages beyond surprisal and lexical factors"
     venue: Linguistics
-    note: in press
   - section: journal
     authors: "Sun, K.; Wang, R."
     corresponding: true
@@ -246,6 +235,8 @@ publications:
     title: "Not flat, but dissociated: Prosodic and segmental divergence in neural TTS"
     industry: true
     venue: Proceedings of Interspeech 2026
+    pages: "107–111"
+    doi: 10.21437/Interspeech.2026-2730
   - section: conference
     authors: "Sun, K.; Wang, R."
     corresponding: true
@@ -259,7 +250,7 @@ publications:
     year: 2026
     title: "Do multilingual models represent colour differently across languages? The gap is in the vocabularies"
     industry: true
-    venue: Proceedings of the Workshop on Open Reasoning Across Cultures and Languages (ORACLE)
+    venue: Proceedings of the Workshop on Open Reasoning Across Cultures and Languages (ORACLE) at EMNLP 2026
     pages: "476–483"
     doi: 10.18653/2026.oracle-main.33
   - section: conference
@@ -285,6 +276,7 @@ publications:
     year: 2026
     title: "Prior over evidence: Stereotype-driven diagnosis in LLM-based L2 pronunciation feedback"
     industry: true
+    url: https://arxiv.org/abs/2606.15325
     note: under review at NAACL 2027 · overall score 3.33/5
   - section: preprint
     authors: "Sun, K.; Wang, R."
@@ -428,17 +420,17 @@ teaching:
     where: Department of Linguistics, University of Tübingen
 
 grants:
-  - years: 2020 – 2024
-    funder: National Social Science Fund of China
-    number: 2020FWWB038
+  - years: 2026 – 2030
+    funder: National Social Science Fund of China (Key Project)
+    number: 26AYY010
     role: Co-PI
-    title: "Digital Masculinities: Computational Analysis of Gender Dynamics in Literature"
+    title: "Cognitive-Computational Mechanisms of Sentence-Level Semantic Processing"
   - years: 2018 – 2022
     funder: Zhejiang Key Social Science Research Project
     number: 2018QN071
     role: PI
     title: "A Computational Approach to Multidimensional Linguistic Features of Excellent Translations"
-  - years: 2017 – 2023
+  - years: 2017 – 2021
     funder: China MOE Humanities and Social Sciences Project
     number: 17YJC752032
     role: PI
@@ -447,15 +439,15 @@ grants:
 # ------------------------------------------------------------
 resources:
   - name: Personality_LM
-    text: Fine-tuned transformer for continuous personality prediction (70K downloads in its first three months)
+    text: Fine-tuned transformer that predicts Big Five personality traits from text; 120K+ downloads on Hugging Face
     url: https://huggingface.co/KevSun/Personality_LM
-  - name: Automatic essay scoring LM
-    text: Multi-dimensional scoring model for L2 learner writing
-    url: https://huggingface.co/papers/2406.01198
-  - name: Semantic relevance & surprisal measures
-    text: Attention-aware computational measures across languages
-  - name: Datasets
-    text: Natural-language navigation; Chinese textual “run-on” sentences (CCTRS); good vs. bad Chinese translations; multilingual psychosemantic database
+  - name: Essay grading LM
+    text: Multi-dimensional scoring of L2 English essays (grammar, coherence, vocabulary, task response); 88K+ downloads
+    url: https://huggingface.co/KevSun/Engessay_grading_ML
+  - name: Semantic measures toolkit
+    text: Attention-aware semantic relevance and surprisal measures that predict reading behaviour across languages
+  - name: Corpora & databases
+    text: Chinese textual “run-on” sentences corpus (CCTRS, multi-layer annotations); natural-language navigation dataset; good vs. bad Chinese translations; multilingual psychosemantic database
 
 # ------------------------------------------------------------
 skills:
@@ -485,23 +477,22 @@ industry:
   summary: >-
     AI/LLM engineer and NLP researcher who builds and evaluates language-model
     systems with statistical rigour. I have red-teamed a production safety
-    classifier across languages, built neural-symbolic LLM pipelines, released
-    open models on Hugging Face, and published LLM-evaluation work in Neural
-    Networks, Neurocomputing and Findings of EMNLP. My edge is the combination of
-    hands-on ML/LLM engineering with solid inferential statistics — I can tell
-    when a benchmark gain, a capability claim or a safety property actually holds
-    — and native Chinese plus English and German for cross-lingual evaluation.
+    classifier across languages, built neural-symbolic LLM pipelines, studied what
+    post-training changes inside models, and released open models with 200K+
+    downloads on Hugging Face. My edge is combining hands-on ML/LLM engineering
+    with solid inferential statistics, so I can tell when a benchmark gain, a
+    capability claim or a safety property actually holds.
 
   # shown under the intro on the first screen of /industry/
   strengths:
     - name: LLM evaluation & statistics
-      text: Benchmarks, capability claims and bias tested with rigorous statistics, not just aggregate scores
+      text: Testing benchmarks, capability claims and bias with rigorous statistics
     - name: Multilingual AI safety
-      text: Red-teaming and safety-classifier testing across languages, including where non-English inputs slip through
+      text: Red-teaming safety classifiers to find where non-English inputs slip through
     - name: Interpretability & post-training
-      text: Probing, activation steering and clamping to see what SFT, DPO and RL change inside a model
+      text: Probing and activation steering to see what SFT, DPO and RL change inside models
     - name: LLM engineering
-      text: DSPy and neural-symbolic pipelines, fine-tuning (LoRA, TRL), RAG, open models on Hugging Face
+      text: DSPy and neural-symbolic pipelines, fine-tuning (LoRA, TRL), RAG
   looking_for: "AI / LLM Engineer · Applied Scientist · LLM Evaluation & Safety — Germany, remote, or open to relocation"
 
   skills:
@@ -543,7 +534,7 @@ industry:
         Built a DSPy pipeline in which an LLM translates problems into Answer Set
         Programming and iterates with the ASP solver on errors. Reached 82%
         accuracy on StepGame and 69% on SparQA — 40–50% and 8–15% above direct
-        prompting — and held up across DeepSeek, Llama 3 70B and GPT models.
+        prompting — and held up across Llama 3 70B and GPT models.
       url: https://doi.org/10.1016/j.neunet.2025.108022
     - name: Statistical audit of LLM scaling and “emergent abilities”
       context: Neurocomputing, 2026
@@ -572,7 +563,7 @@ industry:
         expert consensus.
       url: https://doi.org/10.18653/2026.findings-emnlp.1248
     - name: Personality_LM — open model on Hugging Face
-      context: 70K downloads in 3 months
+      context: 120K+ downloads
       text: >-
         Fine-tuned RoBERTa on the PANDORA Reddit corpus to predict continuous
         Big Five personality scores instead of binary labels, outperforming
@@ -588,3 +579,4 @@ industry:
         pitch reversals increase, and vowel spaces shrink to 9–30% of the human
         baseline. The two deviations are largely uncorrelated — quality
         dimensions that MOS-style metrics conflate.
+      url: https://doi.org/10.21437/Interspeech.2026-2730

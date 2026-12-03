@@ -2,3 +2,4 @@ _print.html
 *_private.pdf
 .DS_Store
 private.yaml
+__pycache__/
