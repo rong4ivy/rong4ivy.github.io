@@ -62,7 +62,8 @@ experience:
       - "LLM evaluation and representations: statistically test claims about emergent abilities and cultural tendencies, measure stereotype and intrinsic bias, and analyse how post-training changes model representations."
       - "Cognitive modelling: develop model-based measures of meaning (semantic relevance, surprisal) and test them against behavioural, eye-tracking and EEG data with generalised additive mixed models (GAMMs)."
     industry_bullets:
-      - "LLM evaluation: designed statistical evaluations of capability, cultural-tendency and bias claims across model families and languages; used probing and activation interventions to study post-training effects."
+      - "LLM evaluation: designed statistical evaluations of capability, cultural-tendency and bias claims across model families and languages; built LLM-as-judge pipelines."
+      - "Audio-LLM and post-training analysis: tested whether audio-capable LLMs ground pronunciation feedback in the speech; used probing and activation interventions to study post-training effects."
       - "Evaluation pipelines: built Python and R workflows from prompt design and embedding extraction through model fine-tuning and mixed-effects / GAMM analysis."
       - "Cognitive and speech modelling: developed semantic measures and tested them against eye-tracking and EEG data; evaluated neural TTS with prosodic and acoustic metrics."
   - role: AI Prompt Engineer
@@ -295,7 +296,6 @@ publications:
     corresponding: true
     year: 2025
     title: "A systematic framework of application methods for large language models in language sciences"
-    industry: true
     venue: arXiv:2512.09552
     url: https://arxiv.org/abs/2512.09552
 #  - section: preprint
@@ -481,7 +481,7 @@ industry:
   summary: >-
     I build and evaluate language-model systems, combining hands-on NLP
     engineering with rigorous statistical analysis. My work includes multilingual
-    red-teaming of Llama Guard 3, neural-symbolic reasoning, and research on how
+    red-teaming of Llama Guard 3, evaluation of audio-capable LLMs, and research on how
     post-training changes models’ representations and responses. Our fine-tuned
     open models on Hugging Face have 200K+ downloads.
 
@@ -500,15 +500,15 @@ industry:
 
   skills:
     - name: LLM evaluation & safety
-      text: Evaluation and benchmark design; multilingual adversarial testing and red-teaming; bias and robustness analysis; ANOVA, mixed-effects models, GAMMs
+      text: Evaluation and benchmark design; LLM-as-judge pipelines validated against human ratings; multilingual red-teaming; bias and robustness analysis; ANOVA, mixed-effects models, GAMMs
     - name: LLM engineering
       text: DSPy and neural-symbolic pipelines; fine-tuning (PEFT/LoRA, TRL); RAG; prompt and context design
     - name: ML & model analysis
       text: PyTorch, Hugging Face Transformers, scikit-learn, XGBoost; linear probing; activation steering and clamping
     - name: Programming & data
       text: Python and R (advanced); SQL, Bash, JavaScript; pandas, NumPy; ETL pipelines; Git
-    - name: Speech & TTS
-      text: Neural TTS evaluation; prosodic and acoustic analysis
+    - name: Speech & audio
+      text: Evaluation of audio-capable LLMs and neural TTS; prosodic and acoustic analysis
     - name: Cloud & dashboards
       text: Azure ML and AI Studio; AWS SageMaker and Bedrock; Power BI
     - name: Certifications
@@ -528,7 +528,7 @@ industry:
     - name: Post-training and emotional responses
       context: ICLR 2027 submission · under review
       text: >-
-        Tracked emotion representations and replies across post-training stages
+        Built an LLM-as-judge pipeline and tracked emotion representations and replies across post-training stages
         (SFT → DPO → RL) in four model families. The user's emotion stays equally
         decodable, yet replies turn more positive after DPO; steering and clamping
         place the shift in the response policy, not the representation.
@@ -560,8 +560,19 @@ industry:
       links:
         - {label: Paper, url: "https://doi.org/10.18653/2026.findings-emnlp.1248"}
         - {label: Code, url: "https://github.com/rong4ivy/llm-politeness"}
+    - name: Do audio LLMs listen? Grounding in pronunciation feedback
+      context: NAACL 2027 submission · under review
+      text: >-
+        Tested three audio-capable LLMs on L2-Arctic and SpeechOcean762 with a
+        five-step evidence ladder. The best model flags 98% of error utterances
+        but locates the mispronounced words in only 75%. Adding speaker metadata
+        (L1, gender) makes models report errors that are not there.
+      links:
+        - {label: Preprint, url: "https://arxiv.org/abs/2606.15325"}
+        - {label: Code, url: "https://github.com/rong4ivy/LLM_pronunciation_feedback"}
     - name: Personality_LM
       context: Hugging Face · 120K+ downloads
+      hidden: true
       text: >-
         Fine-tuned RoBERTa on the PANDORA Reddit corpus to predict continuous Big
         Five scores, outperforming binary-classification baselines.

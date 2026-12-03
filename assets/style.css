@@ -264,6 +264,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 22px 40px 40px; color: var(
 @page { size: A4; margin: 14mm 15mm 14mm; }
 @page tight { size: A4; margin: 10mm 13mm 10mm; }
 @media print {
+  body.industry footer { display: none; }
   .looking { margin-top: 5px; padding: 0; background: none; border-radius: 0; font-size: 9.2pt; }
   .looking span { color: var(--accent); margin-right: 3px; }
   body { font-size: 9.6pt; line-height: 1.42; }

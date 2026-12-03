@@ -6,7 +6,7 @@
 <title>Rong Wang — AI / LLM Engineer</title>
 <meta name="description" content="Rong Wang — LLM evaluation · AI safety · applied NLP">
 <meta name="author" content="Rong Wang">
-<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="../assets/style.css?v=cdc92c86">
+<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="../assets/style.css?v=26774fd5">
 </head>
 <body class="industry">
 <header class="topbar">
@@ -21,7 +21,7 @@
 <main id="top">
 <section id="summary" class="hero">
   <div class="hero-side">
-    <img class="avatar" src="../assets/photo.jpg?v=cdc92c86" alt="Photo of Rong Wang">
+    <img class="avatar" src="../assets/photo.jpg?v=26774fd5" alt="Photo of Rong Wang">
     <h1>Rong Wang</h1>
     <p class="hero-title">AI / LLM Engineer</p>
     <p class="hero-sub">LLM evaluation · AI safety · applied NLP</p>
@@ -31,7 +31,7 @@
     <p class="hero-mail">rong.wang@uni-tuebingen.de<br>Tübingen, Germany</p>
 <a class="hero-cross" href="../">Academic CV &amp; all publications →</a>  </div>
   <div class="hero-main no-heading">
-<p class="looking"><span>Open to</span> AI / LLM Engineer · Applied Scientist · LLM Evaluation &amp; Safety<br><small>Germany · Remote · Open to relocation</small></p>  <p class="about">I build and evaluate language-model systems, combining hands-on NLP engineering with rigorous statistical analysis. My work includes multilingual red-teaming of Llama Guard 3, neural-symbolic reasoning, and research on how post-training changes models’ representations and responses. Our fine-tuned open models on Hugging Face have 200K+ downloads.</p>
+<p class="looking"><span>Open to</span> AI / LLM Engineer · Applied Scientist · LLM Evaluation &amp; Safety<br><small>Germany · Remote · Open to relocation</small></p>  <p class="about">I build and evaluate language-model systems, combining hands-on NLP engineering with rigorous statistical analysis. My work includes multilingual red-teaming of Llama Guard 3, evaluation of audio-capable LLMs, and research on how post-training changes models’ representations and responses. Our fine-tuned open models on Hugging Face have 200K+ downloads.</p>
   <div class="strengths dirs">
 <div><b>LLM evaluation &amp; safety</b><span>Statistical testing of model claims, benchmarks, bias, and cross-lingual robustness</span></div><div><b>LLM engineering</b><span>DSPy and neural-symbolic pipelines, fine-tuning, and RAG</span></div><div><b>Model analysis</b><span>Probing and activation steering to see what post-training changes inside models</span></div>  </div>
   </div>
@@ -43,7 +43,7 @@
     <div class="when">04.2025 – present</div>
     <div class="what"><strong>Postdoctoral Researcher</strong> <span class="org">University of Tübingen, Germany — group of Prof. Dr. Harald Baayen</span>
     </div>
-<ul><li>LLM evaluation: designed statistical evaluations of capability, cultural-tendency and bias claims across model families and languages; used probing and activation interventions to study post-training effects.</li><li>Evaluation pipelines: built Python and R workflows from prompt design and embedding extraction through model fine-tuning and mixed-effects / GAMM analysis.</li><li>Cognitive and speech modelling: developed semantic measures and tested them against eye-tracking and EEG data; evaluated neural TTS with prosodic and acoustic metrics.</li></ul>  </div>
+<ul><li>LLM evaluation: designed statistical evaluations of capability, cultural-tendency and bias claims across model families and languages; built LLM-as-judge pipelines.</li><li>Audio-LLM and post-training analysis: tested whether audio-capable LLMs ground pronunciation feedback in the speech; used probing and activation interventions to study post-training effects.</li><li>Evaluation pipelines: built Python and R workflows from prompt design and embedding extraction through model fine-tuning and mixed-effects / GAMM analysis.</li><li>Cognitive and speech modelling: developed semantic measures and tested them against eye-tracking and EEG data; evaluated neural TTS with prosodic and acoustic metrics.</li></ul>  </div>
   <div class="row">
     <div class="when">12.2024 – 03.2025</div>
     <div class="what"><strong>AI Prompt Engineer</strong> <span class="org">TELUS International Digital AI — Essen, Germany</span>
@@ -72,7 +72,7 @@
     <div class="project">
       <h4>Post-training and emotional responses</h4>
       <p class="ctx">ICLR 2027 submission · under review</p>
-      <p class="desc">Tracked emotion representations and replies across post-training stages (SFT → DPO → RL) in four model families. The user&#39;s emotion stays equally decodable, yet replies turn more positive after DPO; steering and clamping place the shift in the response policy, not the representation.</p>
+      <p class="desc">Built an LLM-as-judge pipeline and tracked emotion representations and replies across post-training stages (SFT → DPO → RL) in four model families. The user&#39;s emotion stays equally decodable, yet replies turn more positive after DPO; steering and clamping place the shift in the response policy, not the representation.</p>
     </div>
     <div class="project">
       <h4>Neural-symbolic spatial reasoning with DSPy</h4>
@@ -90,22 +90,22 @@
       <p class="desc">Evaluated seven LLMs on two English politeness datasets. Models agree more with one another than with humans, and consistently over-predict Neutral and under-predict Impolite.</p>
 <p class="plinks"><a href="https://doi.org/10.18653/2026.findings-emnlp.1248">Paper</a><a href="https://github.com/rong4ivy/llm-politeness">Code</a></p>    </div>
     <div class="project">
-      <h4>Personality_LM</h4>
-      <p class="ctx">Hugging Face · 120K+ downloads</p>
-      <p class="desc">Fine-tuned RoBERTa on the PANDORA Reddit corpus to predict continuous Big Five scores, outperforming binary-classification baselines.</p>
-<p class="plinks"><a href="https://huggingface.co/KevSun/Personality_LM">Hugging Face model</a></p>    </div>
+      <h4>Do audio LLMs listen? Grounding in pronunciation feedback</h4>
+      <p class="ctx">NAACL 2027 submission · under review</p>
+      <p class="desc">Tested three audio-capable LLMs on L2-Arctic and SpeechOcean762 with a five-step evidence ladder. The best model flags 98% of error utterances but locates the mispronounced words in only 75%. Adding speaker metadata (L1, gender) makes models report errors that are not there.</p>
+<p class="plinks"><a href="https://arxiv.org/abs/2606.15325">Preprint</a><a href="https://github.com/rong4ivy/LLM_pronunciation_feedback">Code</a></p>    </div>
   </div>
 </section>
 
 <section id="skills">
   <h2>Skills</h2>
   <dl class="kv">
-<dt>LLM evaluation &amp; safety</dt><dd>Evaluation and benchmark design; multilingual adversarial testing and red-teaming; bias and robustness analysis; ANOVA, mixed-effects models, GAMMs</dd><dt>LLM engineering</dt><dd>DSPy and neural-symbolic pipelines; fine-tuning (PEFT/LoRA, TRL); RAG; prompt and context design</dd><dt>ML &amp; model analysis</dt><dd>PyTorch, Hugging Face Transformers, scikit-learn, XGBoost; linear probing; activation steering and clamping</dd><dt>Programming &amp; data</dt><dd>Python and R (advanced); SQL, Bash, JavaScript; pandas, NumPy; ETL pipelines; Git</dd><dt>Speech &amp; TTS</dt><dd>Neural TTS evaluation; prosodic and acoustic analysis</dd><dt>Cloud &amp; dashboards</dt><dd>Azure ML and AI Studio; AWS SageMaker and Bedrock; Power BI</dd><dt>Certifications</dt><dd>Microsoft Azure Data Scientist Associate (2025); AWS Certified AI Practitioner (2025)</dd><dt>Languages</dt><dd>Chinese (native), English (C1+), German (B2), Japanese (B1)</dd>  </dl>
+<dt>LLM evaluation &amp; safety</dt><dd>Evaluation and benchmark design; LLM-as-judge pipelines validated against human ratings; multilingual red-teaming; bias and robustness analysis; ANOVA, mixed-effects models, GAMMs</dd><dt>LLM engineering</dt><dd>DSPy and neural-symbolic pipelines; fine-tuning (PEFT/LoRA, TRL); RAG; prompt and context design</dd><dt>ML &amp; model analysis</dt><dd>PyTorch, Hugging Face Transformers, scikit-learn, XGBoost; linear probing; activation steering and clamping</dd><dt>Programming &amp; data</dt><dd>Python and R (advanced); SQL, Bash, JavaScript; pandas, NumPy; ETL pipelines; Git</dd><dt>Speech &amp; audio</dt><dd>Evaluation of audio-capable LLMs and neural TTS; prosodic and acoustic analysis</dd><dt>Cloud &amp; dashboards</dt><dd>Azure ML and AI Studio; AWS SageMaker and Bedrock; Power BI</dd><dt>Certifications</dt><dd>Microsoft Azure Data Scientist Associate (2025); AWS Certified AI Practitioner (2025)</dd><dt>Languages</dt><dd>Chinese (native), English (C1+), German (B2), Japanese (B1)</dd>  </dl>
 </section>
 
 <section id="publications">
   <h2>Selected Publications</h2>
-  <ol class="pubs"><li><span class="me">Wang, R.</span>, &amp; Sun, K. (2026). <a href="https://doi.org/10.1016/j.neunet.2025.108022">DSPy-based neural-symbolic pipeline to enhance spatial reasoning in LLMs</a>. <span class="venue">Neural Networks</span>, <i>193</i>, 108022.</li><li><span class="me">Wang, R.</span>, Sun, K., &amp; Guo, Y. (2026). <a href="https://doi.org/10.18653/2026.findings-emnlp.1248">Polite but misaligned: Evaluating LLM politeness judgments against human pragmatic norms</a>. <span class="venue">Findings of the Association for Computational Linguistics: EMNLP 2026</span>, 26402–26421.</li><li><span class="me">Wang, R.</span>, Sun, K., &amp; Baayen, R. H. (2026). <a href="https://doi.org/10.21437/Interspeech.2026-2730">Not flat, but dissociated: Prosodic and segmental divergence in neural TTS</a>. <span class="venue">Proceedings of Interspeech 2026</span>, 107–111.</li><li><span class="me">Wang, R.</span> (2026). <a href="https://doi.org/10.18653/2026.oracle-main.33">Do multilingual models represent colour differently across languages? The gap is in the vocabularies</a>. <span class="venue">Proceedings of the Workshop on Open Reasoning Across Cultures and Languages (ORACLE) at EMNLP 2026</span>, 476–483.</li><li><span class="me">Wang, R.</span>, &amp; Sun, K. (2026). Post-training changes replies to emotional messages while measured affect representations remain stable. <span class="tag">under review at ICLR 2027</span></li><li><span class="me">Wang, R.</span>, &amp; Sun, K. (2026). Beyond lexical alignment: Testing cross-lingual colour representations against human naming. <span class="tag">under review at ICLR 2027</span></li><li><span class="me">Wang, R.</span>, &amp; Sun, K. (2026). <a href="https://arxiv.org/abs/2606.15325">Prior over evidence: Stereotype-driven diagnosis in LLM-based L2 pronunciation feedback</a>. <span class="tag">under review at NAACL 2027</span></li><li>Sun, K., &amp; <span class="me">Wang, R.*</span> (2026). <a href="https://doi.org/10.1016/j.neucom.2025.132542">Breaking myths in LLM scaling and emergent abilities with a comprehensive statistical analysis</a>. <span class="venue">Neurocomputing</span>, <i>670</i>, 132542.</li><li>Sun, K., &amp; <span class="me">Wang, R.*</span> (2025). <a href="https://arxiv.org/abs/2510.05869">The fragility of “cultural tendencies” in LLMs</a>. <span class="venue">arXiv:2510.05869</span>.</li><li>Sun, K., &amp; <span class="me">Wang, R.*</span> (2025). <a href="https://arxiv.org/abs/2512.09552">A systematic framework of application methods for large language models in language sciences</a>. <span class="venue">arXiv:2512.09552</span>.</li></ol>
+  <ol class="pubs"><li><span class="me">Wang, R.</span>, &amp; Sun, K. (2026). <a href="https://doi.org/10.1016/j.neunet.2025.108022">DSPy-based neural-symbolic pipeline to enhance spatial reasoning in LLMs</a>. <span class="venue">Neural Networks</span>, <i>193</i>, 108022.</li><li><span class="me">Wang, R.</span>, Sun, K., &amp; Guo, Y. (2026). <a href="https://doi.org/10.18653/2026.findings-emnlp.1248">Polite but misaligned: Evaluating LLM politeness judgments against human pragmatic norms</a>. <span class="venue">Findings of the Association for Computational Linguistics: EMNLP 2026</span>, 26402–26421.</li><li><span class="me">Wang, R.</span>, Sun, K., &amp; Baayen, R. H. (2026). <a href="https://doi.org/10.21437/Interspeech.2026-2730">Not flat, but dissociated: Prosodic and segmental divergence in neural TTS</a>. <span class="venue">Proceedings of Interspeech 2026</span>, 107–111.</li><li><span class="me">Wang, R.</span> (2026). <a href="https://doi.org/10.18653/2026.oracle-main.33">Do multilingual models represent colour differently across languages? The gap is in the vocabularies</a>. <span class="venue">Proceedings of the Workshop on Open Reasoning Across Cultures and Languages (ORACLE) at EMNLP 2026</span>, 476–483.</li><li><span class="me">Wang, R.</span>, &amp; Sun, K. (2026). Post-training changes replies to emotional messages while measured affect representations remain stable. <span class="tag">under review at ICLR 2027</span></li><li><span class="me">Wang, R.</span>, &amp; Sun, K. (2026). Beyond lexical alignment: Testing cross-lingual colour representations against human naming. <span class="tag">under review at ICLR 2027</span></li><li><span class="me">Wang, R.</span>, &amp; Sun, K. (2026). <a href="https://arxiv.org/abs/2606.15325">Prior over evidence: Stereotype-driven diagnosis in LLM-based L2 pronunciation feedback</a>. <span class="tag">under review at NAACL 2027</span></li><li>Sun, K., &amp; <span class="me">Wang, R.*</span> (2026). <a href="https://doi.org/10.1016/j.neucom.2025.132542">Breaking myths in LLM scaling and emergent abilities with a comprehensive statistical analysis</a>. <span class="venue">Neurocomputing</span>, <i>670</i>, 132542.</li><li>Sun, K., &amp; <span class="me">Wang, R.*</span> (2025). <a href="https://arxiv.org/abs/2510.05869">The fragility of “cultural tendencies” in LLMs</a>. <span class="venue">arXiv:2510.05869</span>.</li></ol>
   <p class="crosslink">Full list of 29 publications, research grants and teaching:
     <a href="../">academic CV &amp; publications →</a></p>
 </section>
