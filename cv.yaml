@@ -482,8 +482,8 @@ industry:
     I build and evaluate language-model systems, combining hands-on NLP
     engineering with rigorous statistical analysis. My work includes multilingual
     red-teaming of Llama Guard 3, neural-symbolic reasoning, and research on how
-    post-training changes models’ representations and responses. I have also
-    fine-tuned and released language models on Hugging Face, with 200K+ downloads.
+    post-training changes models’ representations and responses. Our fine-tuned
+    open models on Hugging Face have 200K+ downloads.
 
   # shown under the intro on the first screen of /industry/
   strengths:
@@ -561,7 +561,7 @@ industry:
         - {label: Paper, url: "https://doi.org/10.18653/2026.findings-emnlp.1248"}
         - {label: Code, url: "https://github.com/rong4ivy/llm-politeness"}
     - name: Personality_LM
-      context: Open model · 120K+ downloads
+      context: Hugging Face · 120K+ downloads
       text: >-
         Fine-tuned RoBERTa on the PANDORA Reddit corpus to predict continuous Big
         Five scores, outperforming binary-classification baselines.
