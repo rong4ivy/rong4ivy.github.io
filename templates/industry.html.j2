@@ -2,32 +2,36 @@
 {% set ind = cv.industry %}
 {% set page_title = ind.title %}
 {% set page_subtitle = ind.tagline %}
-{% set print_title = "Résumé" %}
-{% set pdf_name = "Rong_Wang_Resume.pdf" %}
+{% set print_title = L.print_title %}
+{% set pdf_name = L.pdf_name %}
 {% set body_class = "industry" %}
-{% set nav = [("summary","Home"),("experience","Experience"),("projects","Projects"),("skills","Skills"),("publications","Publications"),("education","Education")] %}
+{% set _names = {"experience": L.nav[1], "projects": L.nav[2], "skills": L.nav[3], "publications": L.nav[4], "education": L.nav[5]} %}
+{% set nav = [(idp ~ "summary", L.nav[0])] %}
+{% for id in (L.order or ["experience","projects","skills","publications","education"]) %}{% set _x = nav.append((idp ~ id, _names[id])) %}{% endfor %}
 {% block head_extra %}<meta name="robots" content="noindex, nofollow">{% endblock %}
-{% block hero_extra %}<a class="hero-cross" href="{{ base }}">Academic CV &amp; all publications →</a>{% endblock %}
-{% block print_header_extra %}{% if ind.print_open_to %}<p class="looking"><span>Open to:</span> {{ ind.print_open_to }}</p>{% endif %}{% endblock %}
+{% block hero_extra %}<a class="hero-cross" href="{{ base }}">{{ L.cross|safe }}</a>{% endblock %}
+{% block lang_switch %}<a class="lang-switch" href="?lang={{ L.lang_switch_to }}" data-set-lang="{{ L.lang_switch_to }}" hreflang="{{ L.lang_switch_to }}">{{ L.lang_switch }}</a>{% endblock %}
+{% block print_header_extra %}{% if ind.print_open_to %}<p class="looking"><span>{{ L.open_to_print or L.open_to }}:</span> {{ ind.print_open_to }}</p>{% endif %}{% endblock %}
 {% block print_links %}
       <span>github.com/{{ c.github }}</span>
-      <span>{{ c.github }}.github.io/industry</span>
+      <span>{{ c.github }}.github.io/{{ L.site_path }}</span>
       {% if c.linkedin %}<span>linkedin.com/in/{{ c.linkedin }}</span>{% endif %}
 {% endblock %}
 {% set hero_heading = "" %}
-{% set hero_heading_print = "Summary" %}
+{% set hero_heading_print = L.summary %}
 {% block hero_main %}
-  {% if not print and ind.looking_for %}<p class="looking"><span>Open to</span> {{ ind.looking_for }}{% if ind.where %}<br><small>{{ ind.where }}</small>{% endif %}</p>{% endif %}
-  <p class="about">{{ ind.summary }}</p>
+  {% if not print and ind.looking_for %}<p class="looking"><span>{{ L.open_to }}</span> {{ ind.looking_for }}{% if ind.where %}<br><small>{{ ind.where }}</small>{% endif %}</p>{% endif %}
+  {% if ind.summary is string %}<p class="about">{{ ind.summary }}</p>
+  {% else %}<ul class="about about-list">{% for x in ind.summary %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
   {% if not print %}
   <div class="strengths dirs">
     {% for s in ind.strengths %}<div><b>{{ s.name }}</b><span>{{ s.text }}</span></div>{% endfor %}
   </div>
   {% endif %}
 {% endblock %}
-{% block content %}
-<section id="experience">
-  <h2>Experience</h2>
+{% macro sec_experience() %}
+<section id="{{ idp }}experience">
+  <h2>{{ L.experience }}</h2>
   {% for e in cv.experience if e.industry is not false %}
   {% set bl = e.industry_bullets or e.bullets %}
   <div class="row">
@@ -38,9 +42,10 @@
   </div>
   {% endfor %}
 </section>
-
-<section id="projects">
-  <h2>Selected Projects</h2>
+{% endmacro %}
+{% macro sec_projects() %}
+<section id="{{ idp }}projects">
+  <h2>{{ L.projects }}</h2>
   <div class="projects">
     {% for p in ind.projects if not p.hidden %}
     <div class="project">
@@ -52,23 +57,26 @@
     {% endfor %}
   </div>
 </section>
-
-<section id="skills">
-  <h2>Skills</h2>
+{% endmacro %}
+{% macro sec_skills() %}
+<section id="{{ idp }}skills">
+  <h2>{{ L.skills }}</h2>
   <dl class="kv">
     {% for s in ind.skills %}<dt>{{ s.name }}</dt><dd>{{ s.text }}</dd>{% endfor %}
   </dl>
 </section>
-
-<section id="publications">
-  <h2>Selected Publications</h2>
+{% endmacro %}
+{% macro sec_publications() %}
+<section id="{{ idp }}publications">
+  <h2>{{ L.publications }}</h2>
   <ol class="pubs">{% for p in selected %}{{ pub(p) }}{% endfor %}</ol>
-  <p class="crosslink">Full list of {{ n_pubs }} publications, research grants and teaching:
-    <a href="{{ base }}">academic CV &amp; publications →</a></p>
+  <p class="crosslink">{{ L.pubs_full.format(n=n_pubs) }}
+    <a href="{{ base }}">{{ L.pubs_full_link|safe }}</a></p>
 </section>
-
-<section id="education">
-  <h2>Education</h2>
+{% endmacro %}
+{% macro sec_education() %}
+<section id="{{ idp }}education">
+  <h2>{{ L.education }}</h2>
   {% for e in cv.education %}
   <div class="row">
     <div class="when">{{ e.years }}</div>
@@ -78,4 +86,9 @@
   </div>
   {% endfor %}
 </section>
+{% endmacro %}
+{% block content %}
+{% for id in (L.order or ["experience","projects","skills","publications","education"]) %}
+{% if id == "experience" %}{{ sec_experience() }}{% elif id == "projects" %}{{ sec_projects() }}{% elif id == "skills" %}{{ sec_skills() }}{% elif id == "publications" %}{{ sec_publications() }}{% elif id == "education" %}{{ sec_education() }}{% endif %}
+{% endfor %}
 {% endblock %}

@@ -1,0 +1,151 @@
+# German version of the industry page (/industry/de/ and Rong_Wang_Lebenslauf.pdf).
+# Merged on top of cv.yaml by build.py. Written to German CV conventions, not translated
+# word for word: Kurzprofil in bullet points, Tätigkeiten im Nominalstil, MM/JJJJ dates,
+# "(Auswahl)", German language levels. Everything not set here (links, hidden flags,
+# publications) comes from cv.yaml.
+# Lists (experience, education, projects, strengths, skills) must have the SAME number
+# of items in the SAME order as in cv.yaml — use {} for an item that needs no change.
+# When you change English text in cv.yaml, update the matching item here too.
+
+labels:
+  nav: [Start, Erfahrung, Projekte, Kenntnisse, Publikationen, Ausbildung]   # names; order comes from "order"
+  summary: Kurzprofil
+  experience: Berufserfahrung
+  projects: Projekte (Auswahl)
+  skills: Kenntnisse
+  publications: Publikationen (Auswahl)
+  education: Ausbildung
+  open_to: Gesucht
+  open_to_print: Verfügbarkeit
+  cross: "Akademischer CV &amp; Publikationen →"
+  pubs_full: "Vollständige Liste aller {n} Publikationen, Drittmittelprojekte und Lehre:"
+  pubs_full_link: "akademischer Lebenslauf (Englisch) →"
+  updated: "Stand:"
+  print_title: Lebenslauf
+  download: "{t} herunterladen (PDF)"
+  email: E-Mail
+  photo_of: Foto von
+  lang_switch: English
+  lang_switch_to: en
+  pdf_name: Rong_Wang_Lebenslauf.pdf
+  site_path: industry
+  order: [experience, education, projects, skills, publications]
+
+note_replace:
+  "under review at": "in Begutachtung bei"
+
+contact:
+  location: Tübingen
+
+experience:
+  - role: Postdoc
+    org: Eberhard Karls Universität Tübingen – Quantitative Linguistik (Prof. Dr. Harald Baayen)
+    years: seit 04/2025
+    industry_bullets:
+      - "Konzeption statistischer Evaluationen zu Fähigkeiten, kulturellen Tendenzen und Bias von LLMs über Modellfamilien und Sprachen hinweg; Aufbau von LLM-as-a-Judge-Pipelines"
+      - "Analyse audiofähiger LLMs (beruht Aussprache-Feedback auf dem Gesprochenen?) sowie von Post-Training-Effekten mit Probing und Aktivierungsinterventionen"
+      - "Evaluationspipelines in Python und R: Prompt-Design, Embedding-Extraktion, Fine-Tuning, Auswertung mit gemischten Modellen und GAMMs"
+      - "Kognitive Modellierung: Validierung semantischer Maße an Eyetracking- und EEG-Daten"
+  - org: TELUS International Digital AI, Essen
+    years: 12/2024 – 03/2025
+    industry_bullets:
+      - "Prüfung von rund 3.000 mehrsprachigen adversarialen Prompts gegen Llama Guard 3 (Kundenprojekt für Meta)"
+      - "Nachweis einer Sicherheitslücke: Nicht-englische Prompts umgingen die Filter häufiger"
+  - role: Praktikum Data Science
+    org: DEKRA, Stuttgart
+    years: 10/2023 – 04/2024
+    industry_bullets:
+      - "Aufbau einer NLP-gestützten ETL-Pipeline für unstrukturierte Fahrzeugprüfberichte"
+      - "Entwicklung von ML-Modellen zur vorausschauenden Planung von Geräteprüfungen"
+      - "Erstellung von Power-BI-Dashboards für DEKRA-Niederlassungen in über 20 Ländern"
+  - org: Hangzhou Dianzi University, China
+    years: 06/2016 – 12/2022
+    industry_bullets:
+      - "Einwerbung und Durchführung von drei Drittmittelprojekten, davon zwei in Projektleitung (PI); computergestützte und statistische Textanalyse vom Antrag bis zum Abschluss"
+      - "Lehre sowie Betreuung von Bachelor- und Masterstudierenden"
+  - {}   # Taizhou University (not shown on the industry page)
+
+education:
+  - degree: Master of Science Computerlinguistik
+    school: Universität Stuttgart (IMS)
+    details:
+      - "Masterarbeit: „Enhancing Spatial Reasoning Capability of LLMs via Prompting & Neural-Symbolic Integration“ (Betreuung: Prof. Dr. Jonas Kuhn)"
+      - "Schwerpunkte: Deep Learning, NLP, Maschinelles Lernen, Computersemantik"
+  - degree: Promotion (Ph.D.) Digital Humanities
+  - degree: Master of Arts Korpuslinguistik
+  - degree: Bachelor of Arts Englisch (Nebenfach Wirtschaftsprüfung)
+
+industry:
+  title: AI Engineer – Schwerpunkt LLM
+  tagline: LLM-Evaluation · KI-Sicherheit · angewandtes NLP
+  summary:
+    - Entwicklung und Evaluation von LLM-Systemen – praktische NLP-Entwicklung, verbunden mit fundierter Statistik
+    - Mehrsprachiges Red-Teaming von Llama Guard 3, Evaluation audiofähiger LLMs, Analyse von Post-Training-Effekten
+    - Mitentwickelte Open-Source-Modelle auf Hugging Face mit über 200.000 Downloads
+  looking_for: AI Engineer, Data Scientist oder Applied Scientist (LLM-Evaluation & KI-Sicherheit)
+  where: Verfügbar ab 04/2027 · remote oder vor Ort · deutschlandweit umzugsbereit
+  print_open_to: ab 04/2027 · remote oder vor Ort · deutschlandweit umzugsbereit
+  strengths:
+    - name: LLM-Evaluation & KI-Sicherheit
+      text: Statistische Prüfung von Modellaussagen, Benchmarks, Bias und sprachübergreifender Robustheit
+    - name: LLM-Engineering
+      text: DSPy- und neuro-symbolische Pipelines, Fine-Tuning und RAG
+    - name: Modellanalyse
+      text: Probing und Activation Steering – was verändert Post-Training im Modell?
+  projects:
+    - name: Neuro-symbolisches räumliches Schließen mit DSPy
+      text: >-
+        Entwicklung einer DSPy-Pipeline, die Fragen zum räumlichen Schließen in Answer-Set-Programme
+        übersetzt und Fehler per Solver-Feedback korrigiert; 82 % Genauigkeit auf StepGame und 69 % auf
+        SparQA, besser als direktes Prompting.
+    - name: Höflichkeit von LLMs im Vergleich zu menschlichen Normen
+      text: >-
+        Evaluation von sieben LLMs auf zwei englischen Höflichkeitsdatensätzen: Die Modelle stimmen eher
+        miteinander als mit Menschen überein und wählen zu oft „neutral“, zu selten „unhöflich“.
+    - name: Evaluation neuronaler Sprachsynthese (TTS)
+      text: >-
+        Vergleich von vier TTS-Systemen mit natürlicher Sprache anhand von 13.100 gematchten Äußerungen:
+        komprimierte Tonhöhenvariation, Vokalräume bei nur 9–30 % des menschlichen Werts.
+    - name: Statistische Prüfung von Aussagen über LLM-Fähigkeiten
+      text: >-
+        Neuanalyse zweier Datensätze des Open LLM Leaderboard (ANOVA, Tukey-HSD, GAMMs, Clustering), die
+        verbreitete Annahmen über emergente Fähigkeiten infrage stellt. Eine Replikation zeigt, dass
+        berichtete „kulturelle Tendenzen“ von LLMs weitgehend verschwinden.
+      links:
+        - {label: Paper zur Skalierung, url: "https://doi.org/10.1016/j.neucom.2025.132542"}
+        - {label: Preprint zu kulturellen Tendenzen, url: "https://arxiv.org/abs/2510.05869"}
+    - name: Hören Audio-LLMs zu? Aussprache-Feedback auf dem Prüfstand
+      context: Eingereicht bei NAACL 2027 · in Begutachtung
+      text: >-
+        Test von drei audiofähigen LLMs an L2-Sprachaufnahmen: Das beste Modell erkennt 98 % der
+        fehlerhaften Äußerungen, lokalisiert die Wörter aber nur in 75 %. Mit Sprecher-Metadaten (L1,
+        Geschlecht) melden die Modelle Fehler, die es nicht gibt.
+    - name: Post-Training und emotionale Antworten
+      context: Eingereicht bei ICLR 2027 · in Begutachtung
+      text: >-
+        LLM-as-a-Judge-Pipeline über SFT → DPO → RL in vier Modellfamilien: Die Emotion der Nutzer bleibt
+        dekodierbar, doch nach DPO werden Antworten positiver – laut Steering und Clamping eine Änderung der
+        Antwortstrategie, nicht der Repräsentation.
+    - name: Mehrsprachiges Red-Teaming eines Sicherheitsklassifikators
+      context: TELUS International · Kundenprojekt für Meta
+      text: >-
+        Prüfung von rund 3.000 mehrsprachigen adversarialen Prompts gegen Llama Guard 3: Nicht-englische
+        Prompts umgingen die Sicherheitsfilter häufiger – eine sprachübergreifende Robustheitslücke.
+    - {}   # Personality_LM (hidden)
+  skills:
+    - name: LLM-Evaluation & KI-Sicherheit
+      text: >-
+        Evaluations- und Benchmark-Design; LLM-as-a-Judge-Pipelines, abgeglichen mit menschlichen
+        Bewertungen; mehrsprachiges Red-Teaming; Bias- und Robustheitsanalysen; gemischte Modelle, GAMMs
+    - name: LLM-Engineering
+      text: DSPy und neuro-symbolische Pipelines; Fine-Tuning (PEFT/LoRA, TRL); RAG; Prompt- und Kontextdesign
+    - name: ML & Modellanalyse
+      text: PyTorch, Hugging Face Transformers, scikit-learn, XGBoost; Linear Probing; Activation Steering und Clamping
+    - name: Programmierung & Daten
+      text: Python und R (sehr gute Kenntnisse); SQL, Bash, JavaScript; pandas, NumPy; ETL-Pipelines; Git
+    - name: Sprache & Audio
+      text: Evaluation audiofähiger LLMs und neuronaler TTS; prosodische und akustische Analyse
+    - {}   # Cloud & dashboards — same in German
+    - name: Zertifikate
+    - name: Sprachkenntnisse
+      text: Chinesisch (Muttersprache), Englisch (verhandlungssicher, C1+), Deutsch (gut, B1+), Japanisch (gut, B1)

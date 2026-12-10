@@ -4,7 +4,7 @@
   pdf_name, print_title, body_class; and fill blocks: hero_main, hero_extra, print_links, content.
 #}
 <!doctype html>
-<html lang="en">
+<html lang="{{ lang }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,19 +18,20 @@
 {% if not print %}
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="#top">{{ cv.name }}</a>
+    <a class="brand" href="#{{ idp }}top">{{ cv.name }}</a>
     <nav class="topnav">
       {% for id, label in nav %}<a href="#{{ id }}">{{ label }}</a>{% endfor %}
     </nav>
+    {% block lang_switch %}{% endblock %}
     <a class="top-pdf" href="{{ pdf_name }}">{{ print_title }} PDF</a>
   </div>
 </header>
 {% endif %}
 
-<main id="top">
+<main id="{{ idp }}top">
 {% if print %}
 <header class="print-header">
-  <div class="ph" style="background-image:url('{{ base }}{{ cv.photo }}')" role="img" aria-label="Photo of {{ cv.name }}"></div>
+  <div class="ph" style="background-image:url('{{ base }}{{ cv.photo }}')" role="img" aria-label="{{ L.photo_of }} {{ cv.name }}"></div>
   <div>
     <h1>{{ cv.name }}</h1>
     <p class="subtitle">{{ page_title }}<br>{{ page_subtitle }}</p>
@@ -50,12 +51,12 @@
 {% else %}
 <section id="{{ nav[0][0] }}" class="hero">
   <div class="hero-side">
-    <img class="avatar" src="{{ base }}{{ cv.photo }}?v={{ asset_v }}" alt="Photo of {{ cv.name }}">
+    <img class="avatar" src="{{ base }}{{ cv.photo }}?v={{ asset_v }}" alt="{{ L.photo_of }} {{ cv.name }}">
     <h1>{{ cv.name }}</h1>
     <p class="hero-title">{{ page_title }}</p>
     <p class="hero-sub">{{ page_subtitle }}</p>
     <p class="hero-links">
-      <a href="mailto:{{ c.email }}">Email</a>
+      <a href="mailto:{{ c.email }}">{{ L.email }}</a>
       {% if c.github %}<a href="https://github.com/{{ c.github }}">GitHub</a>{% endif %}
       {% if c.linkedin %}<a href="https://www.linkedin.com/in/{{ c.linkedin }}">LinkedIn</a>{% endif %}
       {% if c.orcid %}<a href="https://orcid.org/{{ c.orcid }}">ORCID</a>{% endif %}
@@ -73,7 +74,7 @@
 
 {% block content %}{% endblock %}
 
-<footer>Last updated {{ updated }}{% if not print %} · <a href="{{ pdf_name }}">Download {{ print_title }} (PDF)</a>{% endif %}</footer>
+<footer>{{ L.updated }} {{ updated }}{% if not print %} · <a href="{{ pdf_name }}">{{ L.download.format(t=print_title) }}</a>{% endif %}</footer>
 </main>
 
 {% if not print %}

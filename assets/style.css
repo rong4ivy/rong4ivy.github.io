@@ -39,6 +39,9 @@ h1, h2, h3, h4, p, ul, ol, dl { margin: 0; }
 .top-pdf { white-space: nowrap; font-size: 0.88rem; font-weight: 600; color: #fff; background: var(--accent);
            padding: 7px 14px; border-radius: 6px; }
 .top-pdf:hover { background: #174a78; text-decoration: none; }
+.about-list { margin: 0 0 0 1.1em; padding: 0; }
+.about-list li { margin: 0 0 0.25em; }
+.lang-switch { white-space: nowrap; font-size: 0.88rem; font-weight: 600; margin-right: 12px; }
 
 /* ---------- page sections: heading left, content right ---------- */
 main { margin: 0; }
