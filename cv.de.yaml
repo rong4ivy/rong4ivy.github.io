@@ -80,7 +80,8 @@ industry:
   tagline: LLM-Evaluation · KI-Sicherheit · angewandtes NLP
   summary:
     - Entwicklung und Evaluation von LLM-Systemen – praktische NLP-Entwicklung, verbunden mit fundierter Statistik
-    - Mehrsprachiges Red-Teaming von Llama Guard 3, Evaluation audiofähiger LLMs, Analyse von Post-Training-Effekten
+    - Eigener RAG-Assistent mit Quellenangaben zur KI-Verordnung – entwickelt, evaluiert und live betrieben
+    - Red-Teaming von Llama Guard 3, Evaluation audiofähiger LLMs, Analysen von Post-Training
     - Mitentwickelte Open-Source-Modelle auf Hugging Face mit über 200.000 Downloads
   looking_for: AI Engineer, Data Scientist oder Applied Scientist (LLM-Evaluation & KI-Sicherheit)
   where: Verfügbar ab 04/2027 · remote oder vor Ort · deutschlandweit umzugsbereit
@@ -89,15 +90,24 @@ industry:
     - name: LLM-Evaluation & KI-Sicherheit
       text: Statistische Prüfung von Modellaussagen, Benchmarks, Bias und sprachübergreifender Robustheit
     - name: LLM-Engineering
-      text: DSPy- und neuro-symbolische Pipelines, Fine-Tuning und RAG
+      text: RAG-Systeme mit Quellenangaben, LangGraph-Workflows, DSPy-Pipelines und Fine-Tuning
     - name: Modellanalyse
       text: Probing und Activation Steering – was verändert Post-Training im Modell?
   projects:
+    - name: "AI Act Kompass: RAG-Assistent zur KI-Verordnung"
+      context: Eigenes Projekt, 2026 · live unter aiactkompass.eu
+      text: >-
+        Hybride Suche (BM25 + Embeddings) inkl. Digital Omnibus 2026; ein Reranker wurde verworfen (−5 Punkte
+        Evidenzabdeckung). Aussagen nur mit Zitat aus der zitierten Vorschrift (0,9 % von 333 Test-Aussagen
+        nicht belegt). LangGraph-Risikoprüfung; FastAPI auf Cloud Run mit Rate-Limits und Kostendeckel.
+        Offene Probleme laut Evaluation: vollständige Belege, Kalibrierung von Unsicherheit.
+      links:
+        - {label: Live-Demo, url: "https://aiactkompass.eu"}
+        - {label: Code, url: "https://github.com/rong4ivy/ai-act-kompass"}
     - name: Neuro-symbolisches räumliches Schließen mit DSPy
       text: >-
-        Entwicklung einer DSPy-Pipeline, die Fragen zum räumlichen Schließen in Answer-Set-Programme
-        übersetzt und Fehler per Solver-Feedback korrigiert; 82 % Genauigkeit auf StepGame und 69 % auf
-        SparQA, besser als direktes Prompting.
+        Solver-Feedback lässt ein LLM seine Logikprogramme reparieren: DSPy-Pipeline von Fragen zu
+        Answer-Set-Programmen; 82 % auf StepGame, 69 % auf SparQA, besser als direktes Prompting.
     - name: Höflichkeit von LLMs im Vergleich zu menschlichen Normen
       text: >-
         Evaluation von sieben LLMs auf zwei englischen Höflichkeitsdatensätzen: Die Modelle stimmen eher
@@ -108,29 +118,26 @@ industry:
         komprimierte Tonhöhenvariation, Vokalräume bei nur 9–30 % des menschlichen Werts.
     - name: Statistische Prüfung von Aussagen über LLM-Fähigkeiten
       text: >-
-        Neuanalyse zweier Datensätze des Open LLM Leaderboard (ANOVA, Tukey-HSD, GAMMs, Clustering), die
-        verbreitete Annahmen über emergente Fähigkeiten infrage stellt. Eine Replikation zeigt, dass
-        berichtete „kulturelle Tendenzen“ von LLMs weitgehend verschwinden.
+        „Kulturelle Tendenzen“ von LLMs verschwinden in einer größeren Replikation weitgehend; die Neuanalyse
+        von Open-LLM-Leaderboard-Daten (ANOVA, GAMMs, Clustering) stellt emergente Fähigkeiten infrage.
       links:
         - {label: Paper zur Skalierung, url: "https://doi.org/10.1016/j.neucom.2025.132542"}
         - {label: Preprint zu kulturellen Tendenzen, url: "https://arxiv.org/abs/2510.05869"}
     - name: Hören Audio-LLMs zu? Aussprache-Feedback auf dem Prüfstand
       context: Eingereicht bei NAACL 2027 · in Begutachtung
       text: >-
-        Test von drei audiofähigen LLMs an L2-Sprachaufnahmen: Das beste Modell erkennt 98 % der
-        fehlerhaften Äußerungen, lokalisiert die Wörter aber nur in 75 %. Mit Sprecher-Metadaten (L1,
+        Das beste von drei Audio-LLMs erkennt 98 % der fehlerhaften L2-Äußerungen, findet das Wort aber nur in 75 %. Mit Sprecher-Metadaten (L1,
         Geschlecht) melden die Modelle Fehler, die es nicht gibt.
     - name: Post-Training und emotionale Antworten
       context: Eingereicht bei ICLR 2027 · in Begutachtung
       text: >-
-        LLM-as-a-Judge-Pipeline über SFT → DPO → RL in vier Modellfamilien: Die Emotion der Nutzer bleibt
-        dekodierbar, doch nach DPO werden Antworten positiver – laut Steering und Clamping eine Änderung der
-        Antwortstrategie, nicht der Repräsentation.
+        Nach DPO werden Antworten positiver, obwohl die Nutzeremotion gleich gut dekodierbar bleibt (LLM-as-a-Judge,
+        SFT → DPO → RL, vier Modellfamilien); laut Steering/Clamping ändert sich die Antwortstrategie.
     - name: Mehrsprachiges Red-Teaming eines Sicherheitsklassifikators
       context: TELUS International · Kundenprojekt für Meta
       text: >-
-        Prüfung von rund 3.000 mehrsprachigen adversarialen Prompts gegen Llama Guard 3: Nicht-englische
-        Prompts umgingen die Sicherheitsfilter häufiger – eine sprachübergreifende Robustheitslücke.
+        Nicht-englische Prompts umgingen Llama Guard 3 häufiger: Prüfung von rund 3.000 mehrsprachigen
+        adversarialen Prompts (Jailbreaks, Grenzfälle) zeigte eine sprachübergreifende Robustheitslücke.
     - {}   # Personality_LM (hidden)
   skills:
     - name: LLM-Evaluation & KI-Sicherheit
@@ -138,14 +145,15 @@ industry:
         Evaluations- und Benchmark-Design; LLM-as-a-Judge-Pipelines, abgeglichen mit menschlichen
         Bewertungen; mehrsprachiges Red-Teaming; Bias- und Robustheitsanalysen; gemischte Modelle, GAMMs
     - name: LLM-Engineering
-      text: DSPy und neuro-symbolische Pipelines; Fine-Tuning (PEFT/LoRA, TRL); RAG; Prompt- und Kontextdesign
+      text: RAG (hybride Suche, Zitatprüfung); LangGraph-Workflows; DSPy und neuro-symbolische Pipelines; Fine-Tuning (PEFT/LoRA, TRL); Prompt- und Kontextdesign
     - name: ML & Modellanalyse
       text: PyTorch, Hugging Face Transformers, scikit-learn, XGBoost; Linear Probing; Activation Steering und Clamping
     - name: Programmierung & Daten
       text: Python und R (sehr gute Kenntnisse); SQL, Bash, JavaScript; pandas, NumPy; ETL-Pipelines; Git
     - name: Sprache & Audio
       text: Evaluation audiofähiger LLMs und neuronaler TTS; prosodische und akustische Analyse
-    - {}   # Cloud & dashboards — same in German
+    - name: Cloud & Deployment
+      text: Google Cloud Run, FastAPI, Docker, GitHub Actions CI; Azure ML und AI Studio; AWS SageMaker und Bedrock; Power BI
     - name: Zertifikate
     - name: Sprachkenntnisse
       text: Chinesisch (Muttersprache), Englisch (verhandlungssicher, C1+), Deutsch (gut, B1+), Japanisch (gut, B1)

@@ -58,9 +58,9 @@
     <p class="hero-mail">rong.wang@uni-tuebingen.de<br>Tübingen, Germany</p>
 <a class="hero-cross" href="../">Academic CV &amp; all publications →</a>  </div>
   <div class="hero-main no-heading">
-<p class="looking"><span>Open to</span> AI / LLM Engineer · Applied Scientist · LLM Evaluation &amp; Safety<br><small>Germany · Remote · Open to relocation</small></p><p class="about">I build and evaluate language-model systems, combining hands-on NLP engineering with rigorous statistical analysis. My work includes multilingual red-teaming of Llama Guard 3, evaluation of audio-capable LLMs, and research on how post-training changes models’ representations and responses. Our fine-tuned open models on Hugging Face have 200K+ downloads.</p>
+<p class="looking"><span>Open to</span> AI / LLM Engineer · Applied Scientist · LLM Evaluation &amp; Safety<br><small>Germany · Remote · Open to relocation</small></p><p class="about">I build and evaluate language-model systems, combining hands-on NLP engineering with rigorous statistical analysis. My work includes a cited RAG assistant for the EU AI Act that I built, evaluated and deployed, multilingual red-teaming of Llama Guard 3, evaluation of audio-capable LLMs, and research on how post-training changes models’ representations and responses. Our fine-tuned open models on Hugging Face have 200K+ downloads.</p>
   <div class="strengths dirs">
-<div><b>LLM evaluation &amp; safety</b><span>Statistical testing of model claims, benchmarks, bias, and cross-lingual robustness</span></div><div><b>LLM engineering</b><span>DSPy and neural-symbolic pipelines, fine-tuning, and RAG</span></div><div><b>Model analysis</b><span>Probing and activation steering to see what post-training changes inside models</span></div>  </div>
+<div><b>LLM evaluation &amp; safety</b><span>Statistical testing of model claims, benchmarks, bias, and cross-lingual robustness</span></div><div><b>LLM engineering</b><span>Cited RAG systems, LangGraph workflows, DSPy pipelines and fine-tuning</span></div><div><b>Model analysis</b><span>Probing and activation steering to see what post-training changes inside models</span></div>  </div>
   </div>
 </section>
 
@@ -91,46 +91,41 @@
   <h2>Selected Projects</h2>
   <div class="projects">
     <div class="project">
+      <h4>AI Act Kompass: cited RAG assistant for the EU AI Act</h4>
+      <p class="ctx">Personal project, 2026 · live at aiactkompass.eu</p>
+      <p class="desc">Hybrid BM25 + multilingual-embedding retrieval incl. the 2026 Digital Omnibus; a reranker was dropped after it cut evidence coverage by 5 points. Claims are shown only if their quote is found in the cited provision (0.9% of 333 test claims judged unsupported). LangGraph risk check; FastAPI on Cloud Run with rate limits and a spend cap. The evaluation exposed two open problems: complete evidence retrieval and uncertainty calibration.</p>
+<p class="plinks"><a href="https://aiactkompass.eu">Live demo</a><a href="https://github.com/rong4ivy/ai-act-kompass">Code</a></p>    </div>
+    <div class="project">
       <h4>Neural-symbolic spatial reasoning with DSPy</h4>
       <p class="ctx">Neural Networks, 2026</p>
-      <p class="desc">Built a DSPy pipeline that translates spatial-reasoning questions into Answer Set Programs and uses solver feedback to repair errors. Reached 82% accuracy on StepGame and 69% on SparQA, outperforming direct prompting.</p>
+      <p class="desc">Solver feedback lets an LLM repair its own logic programs: a DSPy pipeline translates spatial-reasoning questions into Answer Set Programs and fixes the errors the solver reports, reaching 82% accuracy on StepGame and 69% on SparQA, above direct prompting.</p>
 <p class="plinks"><a href="https://doi.org/10.1016/j.neunet.2025.108022">Paper</a><a href="https://github.com/rong4ivy/DSPy_Based_Neural-Symbolic-Intergration">Code</a></p>    </div>
-    <div class="project">
-      <h4>LLM politeness vs. human pragmatic norms</h4>
-      <p class="ctx">Findings of EMNLP, 2026</p>
-      <p class="desc">Evaluated seven LLMs on two English politeness datasets. Models agree more with one another than with humans, and consistently over-predict Neutral and under-predict Impolite.</p>
-<p class="plinks"><a href="https://doi.org/10.18653/2026.findings-emnlp.1248">Paper</a><a href="https://github.com/rong4ivy/llm-politeness">Code</a></p>    </div>
-    <div class="project">
-      <h4>Evaluating neural text-to-speech</h4>
-      <p class="ctx">Interspeech, 2026</p>
-      <p class="desc">Compared four neural TTS systems with natural speech on 13,100 matched utterances: pitch variability is compressed and vowel spaces shrink to 9–30% of the human baseline.</p>
-<p class="plinks"><a href="https://doi.org/10.21437/Interspeech.2026-2730">Paper</a><a href="https://github.com/rong4ivy/TTS_evaluation_Interspeech">Code</a></p>    </div>
     <div class="project">
       <h4>Statistical audits of LLM capability claims</h4>
       <p class="ctx">Neurocomputing, 2026 · arXiv, 2025</p>
-      <p class="desc">Re-analysed two time-separated Open LLM Leaderboard datasets with ANOVA, Tukey HSD, GAMMs and clustering, challenging common claims about emergent abilities. A replication with more models and items found that reported “cultural tendencies” of LLMs largely disappear.</p>
+      <p class="desc">Reported “cultural tendencies” of LLMs largely disappear in a replication with more models and items; re-analysing two time-separated Open LLM Leaderboard datasets (ANOVA, Tukey HSD, GAMMs, clustering) challenges common claims about emergent abilities.</p>
 <p class="plinks"><a href="https://doi.org/10.1016/j.neucom.2025.132542">Scaling paper</a><a href="https://arxiv.org/abs/2510.05869">Cultural-tendencies preprint</a></p>    </div>
     <div class="project">
       <h4>Do audio LLMs listen? Grounding in pronunciation feedback</h4>
       <p class="ctx">NAACL 2027 submission · under review</p>
-      <p class="desc">Tested three audio-capable LLMs on L2 speech. The best model flags 98% of error utterances but locates the mispronounced words in only 75%; adding speaker metadata (L1, gender) makes models report errors that are not there.</p>
+      <p class="desc">The best of three audio-capable LLMs flags 98% of L2 error utterances but locates the mispronounced words in only 75%; adding speaker metadata (L1, gender) makes models report errors that are not there.</p>
 <p class="plinks"><a href="https://arxiv.org/abs/2606.15325">Preprint</a><a href="https://github.com/rong4ivy/LLM_pronunciation_feedback">Code</a></p>    </div>
     <div class="project">
       <h4>Post-training and emotional responses</h4>
       <p class="ctx">ICLR 2027 submission · under review</p>
-      <p class="desc">Built an LLM-as-judge pipeline and tracked emotion representations and replies across post-training stages (SFT → DPO → RL) in four model families. The user&#39;s emotion stays equally decodable, yet replies turn more positive after DPO; steering and clamping place the shift in the response policy, not the representation.</p>
+      <p class="desc">Replies turn more positive after DPO although the user&#39;s emotion stays equally decodable: an LLM-as-judge pipeline tracked representations and replies across SFT → DPO → RL in four model families, and steering and clamping place the shift in the response policy, not the representation.</p>
     </div>
     <div class="project">
       <h4>Multilingual red-teaming of a safety classifier</h4>
       <p class="ctx">TELUS International · Meta-facing project</p>
-      <p class="desc">Audited ~3,000 multilingual adversarial prompts against Llama Guard 3, covering jailbreaks and policy edge cases. Non-English prompts bypassed safety filtering more often, exposing a cross-lingual robustness gap.</p>
+      <p class="desc">Non-English prompts bypassed Llama Guard 3 more often than English ones: an audit of ~3,000 multilingual adversarial prompts (jailbreaks, policy edge cases) exposed a cross-lingual robustness gap.</p>
     </div>
   </div>
 </section>
 <section id="skills">
   <h2>Skills</h2>
   <dl class="kv">
-<dt>LLM evaluation &amp; safety</dt><dd>Evaluation and benchmark design; LLM-as-judge pipelines validated against human ratings; multilingual red-teaming; bias and robustness analysis; mixed-effects models, GAMMs</dd><dt>LLM engineering</dt><dd>DSPy and neural-symbolic pipelines; fine-tuning (PEFT/LoRA, TRL); RAG; prompt and context design</dd><dt>ML &amp; model analysis</dt><dd>PyTorch, Hugging Face Transformers, scikit-learn, XGBoost; linear probing; activation steering and clamping</dd><dt>Programming &amp; data</dt><dd>Python and R (advanced); SQL, Bash, JavaScript; pandas, NumPy; ETL pipelines; Git</dd><dt>Speech &amp; audio</dt><dd>Evaluation of audio-capable LLMs and neural TTS; prosodic and acoustic analysis</dd><dt>Cloud &amp; dashboards</dt><dd>Azure ML and AI Studio; AWS SageMaker and Bedrock; Power BI</dd><dt>Certifications</dt><dd>Microsoft Azure Data Scientist Associate; AWS Certified AI Practitioner</dd><dt>Languages</dt><dd>Chinese (native), English (C1+), German (B1+), Japanese (B1)</dd>  </dl>
+<dt>LLM evaluation &amp; safety</dt><dd>Evaluation and benchmark design; LLM-as-judge pipelines validated against human ratings; multilingual red-teaming; bias and robustness analysis; mixed-effects models, GAMMs</dd><dt>LLM engineering</dt><dd>RAG (hybrid retrieval, citation verification); LangGraph workflows; DSPy and neural-symbolic pipelines; fine-tuning (PEFT/LoRA, TRL); prompt and context design</dd><dt>ML &amp; model analysis</dt><dd>PyTorch, Hugging Face Transformers, scikit-learn, XGBoost; linear probing; activation steering and clamping</dd><dt>Programming &amp; data</dt><dd>Python and R (advanced); SQL, Bash, JavaScript; pandas, NumPy; ETL pipelines; Git</dd><dt>Speech &amp; audio</dt><dd>Evaluation of audio-capable LLMs and neural TTS; prosodic and acoustic analysis</dd><dt>Cloud &amp; deployment</dt><dd>Google Cloud Run, FastAPI, Docker, GitHub Actions CI; Azure ML and AI Studio; AWS SageMaker and Bedrock; Power BI</dd><dt>Certifications</dt><dd>Microsoft Azure Data Scientist Associate; AWS Certified AI Practitioner</dd><dt>Languages</dt><dd>Chinese (native), English (C1+), German (B1+), Japanese (B1)</dd>  </dl>
 </section>
 <section id="publications">
   <h2>Selected Publications</h2>
@@ -190,8 +185,8 @@
     <p class="hero-mail">rong.wang@uni-tuebingen.de<br>Tübingen</p>
 <a class="hero-cross" href="../">Akademischer CV &amp; Publikationen →</a>  </div>
   <div class="hero-main no-heading">
-<p class="looking"><span>Gesucht</span> AI Engineer, Data Scientist oder Applied Scientist (LLM-Evaluation &amp; KI-Sicherheit)<br><small>Verfügbar ab 04/2027 · remote oder vor Ort · deutschlandweit umzugsbereit</small></p><ul class="about about-list"><li>Entwicklung und Evaluation von LLM-Systemen – praktische NLP-Entwicklung, verbunden mit fundierter Statistik</li><li>Mehrsprachiges Red-Teaming von Llama Guard 3, Evaluation audiofähiger LLMs, Analyse von Post-Training-Effekten</li><li>Mitentwickelte Open-Source-Modelle auf Hugging Face mit über 200.000 Downloads</li></ul>  <div class="strengths dirs">
-<div><b>LLM-Evaluation &amp; KI-Sicherheit</b><span>Statistische Prüfung von Modellaussagen, Benchmarks, Bias und sprachübergreifender Robustheit</span></div><div><b>LLM-Engineering</b><span>DSPy- und neuro-symbolische Pipelines, Fine-Tuning und RAG</span></div><div><b>Modellanalyse</b><span>Probing und Activation Steering – was verändert Post-Training im Modell?</span></div>  </div>
+<p class="looking"><span>Gesucht</span> AI Engineer, Data Scientist oder Applied Scientist (LLM-Evaluation &amp; KI-Sicherheit)<br><small>Verfügbar ab 04/2027 · remote oder vor Ort · deutschlandweit umzugsbereit</small></p><ul class="about about-list"><li>Entwicklung und Evaluation von LLM-Systemen – praktische NLP-Entwicklung, verbunden mit fundierter Statistik</li><li>Eigener RAG-Assistent mit Quellenangaben zur KI-Verordnung – entwickelt, evaluiert und live betrieben</li><li>Red-Teaming von Llama Guard 3, Evaluation audiofähiger LLMs, Analysen von Post-Training</li><li>Mitentwickelte Open-Source-Modelle auf Hugging Face mit über 200.000 Downloads</li></ul>  <div class="strengths dirs">
+<div><b>LLM-Evaluation &amp; KI-Sicherheit</b><span>Statistische Prüfung von Modellaussagen, Benchmarks, Bias und sprachübergreifender Robustheit</span></div><div><b>LLM-Engineering</b><span>RAG-Systeme mit Quellenangaben, LangGraph-Workflows, DSPy-Pipelines und Fine-Tuning</span></div><div><b>Modellanalyse</b><span>Probing und Activation Steering – was verändert Post-Training im Modell?</span></div>  </div>
   </div>
 </section>
 
@@ -245,46 +240,41 @@
   <h2>Projekte (Auswahl)</h2>
   <div class="projects">
     <div class="project">
+      <h4>AI Act Kompass: RAG-Assistent zur KI-Verordnung</h4>
+      <p class="ctx">Eigenes Projekt, 2026 · live unter aiactkompass.eu</p>
+      <p class="desc">Hybride Suche (BM25 + Embeddings) inkl. Digital Omnibus 2026; ein Reranker wurde verworfen (−5 Punkte Evidenzabdeckung). Aussagen nur mit Zitat aus der zitierten Vorschrift (0,9 % von 333 Test-Aussagen nicht belegt). LangGraph-Risikoprüfung; FastAPI auf Cloud Run mit Rate-Limits und Kostendeckel. Offene Probleme laut Evaluation: vollständige Belege, Kalibrierung von Unsicherheit.</p>
+<p class="plinks"><a href="https://aiactkompass.eu">Live-Demo</a><a href="https://github.com/rong4ivy/ai-act-kompass">Code</a></p>    </div>
+    <div class="project">
       <h4>Neuro-symbolisches räumliches Schließen mit DSPy</h4>
       <p class="ctx">Neural Networks, 2026</p>
-      <p class="desc">Entwicklung einer DSPy-Pipeline, die Fragen zum räumlichen Schließen in Answer-Set-Programme übersetzt und Fehler per Solver-Feedback korrigiert; 82 % Genauigkeit auf StepGame und 69 % auf SparQA, besser als direktes Prompting.</p>
+      <p class="desc">Solver-Feedback lässt ein LLM seine Logikprogramme reparieren: DSPy-Pipeline von Fragen zu Answer-Set-Programmen; 82 % auf StepGame, 69 % auf SparQA, besser als direktes Prompting.</p>
 <p class="plinks"><a href="https://doi.org/10.1016/j.neunet.2025.108022">Paper</a><a href="https://github.com/rong4ivy/DSPy_Based_Neural-Symbolic-Intergration">Code</a></p>    </div>
-    <div class="project">
-      <h4>Höflichkeit von LLMs im Vergleich zu menschlichen Normen</h4>
-      <p class="ctx">Findings of EMNLP, 2026</p>
-      <p class="desc">Evaluation von sieben LLMs auf zwei englischen Höflichkeitsdatensätzen: Die Modelle stimmen eher miteinander als mit Menschen überein und wählen zu oft „neutral“, zu selten „unhöflich“.</p>
-<p class="plinks"><a href="https://doi.org/10.18653/2026.findings-emnlp.1248">Paper</a><a href="https://github.com/rong4ivy/llm-politeness">Code</a></p>    </div>
-    <div class="project">
-      <h4>Evaluation neuronaler Sprachsynthese (TTS)</h4>
-      <p class="ctx">Interspeech, 2026</p>
-      <p class="desc">Vergleich von vier TTS-Systemen mit natürlicher Sprache anhand von 13.100 gematchten Äußerungen: komprimierte Tonhöhenvariation, Vokalräume bei nur 9–30 % des menschlichen Werts.</p>
-<p class="plinks"><a href="https://doi.org/10.21437/Interspeech.2026-2730">Paper</a><a href="https://github.com/rong4ivy/TTS_evaluation_Interspeech">Code</a></p>    </div>
     <div class="project">
       <h4>Statistische Prüfung von Aussagen über LLM-Fähigkeiten</h4>
       <p class="ctx">Neurocomputing, 2026 · arXiv, 2025</p>
-      <p class="desc">Neuanalyse zweier Datensätze des Open LLM Leaderboard (ANOVA, Tukey-HSD, GAMMs, Clustering), die verbreitete Annahmen über emergente Fähigkeiten infrage stellt. Eine Replikation zeigt, dass berichtete „kulturelle Tendenzen“ von LLMs weitgehend verschwinden.</p>
+      <p class="desc">„Kulturelle Tendenzen“ von LLMs verschwinden in einer größeren Replikation weitgehend; die Neuanalyse von Open-LLM-Leaderboard-Daten (ANOVA, GAMMs, Clustering) stellt emergente Fähigkeiten infrage.</p>
 <p class="plinks"><a href="https://doi.org/10.1016/j.neucom.2025.132542">Paper zur Skalierung</a><a href="https://arxiv.org/abs/2510.05869">Preprint zu kulturellen Tendenzen</a></p>    </div>
     <div class="project">
       <h4>Hören Audio-LLMs zu? Aussprache-Feedback auf dem Prüfstand</h4>
       <p class="ctx">Eingereicht bei NAACL 2027 · in Begutachtung</p>
-      <p class="desc">Test von drei audiofähigen LLMs an L2-Sprachaufnahmen: Das beste Modell erkennt 98 % der fehlerhaften Äußerungen, lokalisiert die Wörter aber nur in 75 %. Mit Sprecher-Metadaten (L1, Geschlecht) melden die Modelle Fehler, die es nicht gibt.</p>
+      <p class="desc">Das beste von drei Audio-LLMs erkennt 98 % der fehlerhaften L2-Äußerungen, findet das Wort aber nur in 75 %. Mit Sprecher-Metadaten (L1, Geschlecht) melden die Modelle Fehler, die es nicht gibt.</p>
 <p class="plinks"><a href="https://arxiv.org/abs/2606.15325">Preprint</a><a href="https://github.com/rong4ivy/LLM_pronunciation_feedback">Code</a></p>    </div>
     <div class="project">
       <h4>Post-Training und emotionale Antworten</h4>
       <p class="ctx">Eingereicht bei ICLR 2027 · in Begutachtung</p>
-      <p class="desc">LLM-as-a-Judge-Pipeline über SFT → DPO → RL in vier Modellfamilien: Die Emotion der Nutzer bleibt dekodierbar, doch nach DPO werden Antworten positiver – laut Steering und Clamping eine Änderung der Antwortstrategie, nicht der Repräsentation.</p>
+      <p class="desc">Nach DPO werden Antworten positiver, obwohl die Nutzeremotion gleich gut dekodierbar bleibt (LLM-as-a-Judge, SFT → DPO → RL, vier Modellfamilien); laut Steering/Clamping ändert sich die Antwortstrategie.</p>
     </div>
     <div class="project">
       <h4>Mehrsprachiges Red-Teaming eines Sicherheitsklassifikators</h4>
       <p class="ctx">TELUS International · Kundenprojekt für Meta</p>
-      <p class="desc">Prüfung von rund 3.000 mehrsprachigen adversarialen Prompts gegen Llama Guard 3: Nicht-englische Prompts umgingen die Sicherheitsfilter häufiger – eine sprachübergreifende Robustheitslücke.</p>
+      <p class="desc">Nicht-englische Prompts umgingen Llama Guard 3 häufiger: Prüfung von rund 3.000 mehrsprachigen adversarialen Prompts (Jailbreaks, Grenzfälle) zeigte eine sprachübergreifende Robustheitslücke.</p>
     </div>
   </div>
 </section>
 <section id="de-skills">
   <h2>Kenntnisse</h2>
   <dl class="kv">
-<dt>LLM-Evaluation &amp; KI-Sicherheit</dt><dd>Evaluations- und Benchmark-Design; LLM-as-a-Judge-Pipelines, abgeglichen mit menschlichen Bewertungen; mehrsprachiges Red-Teaming; Bias- und Robustheitsanalysen; gemischte Modelle, GAMMs</dd><dt>LLM-Engineering</dt><dd>DSPy und neuro-symbolische Pipelines; Fine-Tuning (PEFT/LoRA, TRL); RAG; Prompt- und Kontextdesign</dd><dt>ML &amp; Modellanalyse</dt><dd>PyTorch, Hugging Face Transformers, scikit-learn, XGBoost; Linear Probing; Activation Steering und Clamping</dd><dt>Programmierung &amp; Daten</dt><dd>Python und R (sehr gute Kenntnisse); SQL, Bash, JavaScript; pandas, NumPy; ETL-Pipelines; Git</dd><dt>Sprache &amp; Audio</dt><dd>Evaluation audiofähiger LLMs und neuronaler TTS; prosodische und akustische Analyse</dd><dt>Cloud &amp; dashboards</dt><dd>Azure ML and AI Studio; AWS SageMaker and Bedrock; Power BI</dd><dt>Zertifikate</dt><dd>Microsoft Azure Data Scientist Associate; AWS Certified AI Practitioner</dd><dt>Sprachkenntnisse</dt><dd>Chinesisch (Muttersprache), Englisch (verhandlungssicher, C1+), Deutsch (gut, B1+), Japanisch (gut, B1)</dd>  </dl>
+<dt>LLM-Evaluation &amp; KI-Sicherheit</dt><dd>Evaluations- und Benchmark-Design; LLM-as-a-Judge-Pipelines, abgeglichen mit menschlichen Bewertungen; mehrsprachiges Red-Teaming; Bias- und Robustheitsanalysen; gemischte Modelle, GAMMs</dd><dt>LLM-Engineering</dt><dd>RAG (hybride Suche, Zitatprüfung); LangGraph-Workflows; DSPy und neuro-symbolische Pipelines; Fine-Tuning (PEFT/LoRA, TRL); Prompt- und Kontextdesign</dd><dt>ML &amp; Modellanalyse</dt><dd>PyTorch, Hugging Face Transformers, scikit-learn, XGBoost; Linear Probing; Activation Steering und Clamping</dd><dt>Programmierung &amp; Daten</dt><dd>Python und R (sehr gute Kenntnisse); SQL, Bash, JavaScript; pandas, NumPy; ETL-Pipelines; Git</dd><dt>Sprache &amp; Audio</dt><dd>Evaluation audiofähiger LLMs und neuronaler TTS; prosodische und akustische Analyse</dd><dt>Cloud &amp; Deployment</dt><dd>Google Cloud Run, FastAPI, Docker, GitHub Actions CI; Azure ML und AI Studio; AWS SageMaker und Bedrock; Power BI</dd><dt>Zertifikate</dt><dd>Microsoft Azure Data Scientist Associate; AWS Certified AI Practitioner</dd><dt>Sprachkenntnisse</dt><dd>Chinesisch (Muttersprache), Englisch (verhandlungssicher, C1+), Deutsch (gut, B1+), Japanisch (gut, B1)</dd>  </dl>
 </section>
 <section id="de-publications">
   <h2>Publikationen (Auswahl)</h2>

@@ -480,7 +480,8 @@ industry:
   tagline: LLM evaluation · AI safety · applied NLP
   summary: >-
     I build and evaluate language-model systems, combining hands-on NLP
-    engineering with rigorous statistical analysis. My work includes multilingual
+    engineering with rigorous statistical analysis. My work includes a cited RAG
+    assistant for the EU AI Act that I built, evaluated and deployed, multilingual
     red-teaming of Llama Guard 3, evaluation of audio-capable LLMs, and research on how
     post-training changes models’ representations and responses. Our fine-tuned
     open models on Hugging Face have 200K+ downloads.
@@ -490,7 +491,7 @@ industry:
     - name: LLM evaluation & safety
       text: Statistical testing of model claims, benchmarks, bias, and cross-lingual robustness
     - name: LLM engineering
-      text: DSPy and neural-symbolic pipelines, fine-tuning, and RAG
+      text: Cited RAG systems, LangGraph workflows, DSPy pipelines and fine-tuning
     - name: Model analysis
       text: Probing and activation steering to see what post-training changes inside models
   looking_for: "AI / LLM Engineer · Applied Scientist · LLM Evaluation & Safety"
@@ -502,15 +503,15 @@ industry:
     - name: LLM evaluation & safety
       text: Evaluation and benchmark design; LLM-as-judge pipelines validated against human ratings; multilingual red-teaming; bias and robustness analysis; mixed-effects models, GAMMs
     - name: LLM engineering
-      text: DSPy and neural-symbolic pipelines; fine-tuning (PEFT/LoRA, TRL); RAG; prompt and context design
+      text: RAG (hybrid retrieval, citation verification); LangGraph workflows; DSPy and neural-symbolic pipelines; fine-tuning (PEFT/LoRA, TRL); prompt and context design
     - name: ML & model analysis
       text: PyTorch, Hugging Face Transformers, scikit-learn, XGBoost; linear probing; activation steering and clamping
     - name: Programming & data
       text: Python and R (advanced); SQL, Bash, JavaScript; pandas, NumPy; ETL pipelines; Git
     - name: Speech & audio
       text: Evaluation of audio-capable LLMs and neural TTS; prosodic and acoustic analysis
-    - name: Cloud & dashboards
-      text: Azure ML and AI Studio; AWS SageMaker and Bedrock; Power BI
+    - name: Cloud & deployment
+      text: Google Cloud Run, FastAPI, Docker, GitHub Actions CI; Azure ML and AI Studio; AWS SageMaker and Bedrock; Power BI
     - name: Certifications
       text: "Microsoft Azure Data Scientist Associate; AWS Certified AI Practitioner"
     - name: Languages
@@ -519,17 +520,31 @@ industry:
   projects:
     # each card: one line on the problem/contribution + one on method & result; links only to public material.
     # hidden: true keeps a card in reserve (e.g. TTS for speech roles) without showing it.
+    - name: "AI Act Kompass: cited RAG assistant for the EU AI Act"
+      context: Personal project, 2026 · live at aiactkompass.eu
+      text: >-
+        Hybrid BM25 + multilingual-embedding retrieval incl. the 2026 Digital Omnibus;
+        a reranker was dropped after it cut evidence coverage by 5 points. Claims are
+        shown only if their quote is found in the cited provision (0.9% of 333 test
+        claims judged unsupported). LangGraph risk check; FastAPI on Cloud Run with
+        rate limits and a spend cap. The evaluation exposed two open problems:
+        complete evidence retrieval and uncertainty calibration.
+      links:
+        - {label: Live demo, url: "https://aiactkompass.eu"}
+        - {label: Code, url: "https://github.com/rong4ivy/ai-act-kompass"}
     - name: Neural-symbolic spatial reasoning with DSPy
       context: Neural Networks, 2026
       text: >-
-        Built a DSPy pipeline that translates spatial-reasoning questions into
-        Answer Set Programs and uses solver feedback to repair errors. Reached 82%
-        accuracy on StepGame and 69% on SparQA, outperforming direct prompting.
+        Solver feedback lets an LLM repair its own logic programs: a DSPy pipeline
+        translates spatial-reasoning questions into Answer Set Programs and fixes the
+        errors the solver reports, reaching 82% accuracy on StepGame and 69% on
+        SparQA, above direct prompting.
       links:
         - {label: Paper, url: "https://doi.org/10.1016/j.neunet.2025.108022"}
         - {label: Code, url: "https://github.com/rong4ivy/DSPy_Based_Neural-Symbolic-Intergration"}
     - name: LLM politeness vs. human pragmatic norms
       context: Findings of EMNLP, 2026
+      hidden: true
       text: >-
         Evaluated seven LLMs on two English politeness datasets. Models agree more
         with one another than with humans, and consistently over-predict Neutral
@@ -539,6 +554,7 @@ industry:
         - {label: Code, url: "https://github.com/rong4ivy/llm-politeness"}
     - name: Evaluating neural text-to-speech
       context: Interspeech, 2026
+      hidden: true
       text: >-
         Compared four neural TTS systems with natural speech on 13,100 matched
         utterances: pitch variability is compressed and vowel spaces shrink to
@@ -549,35 +565,35 @@ industry:
     - name: Statistical audits of LLM capability claims
       context: Neurocomputing, 2026 · arXiv, 2025
       text: >-
-        Re-analysed two time-separated Open LLM Leaderboard datasets with ANOVA,
-        Tukey HSD, GAMMs and clustering, challenging common claims about emergent
-        abilities. A replication with more models and items found that reported
-        “cultural tendencies” of LLMs largely disappear.
+        Reported “cultural tendencies” of LLMs largely disappear in a replication
+        with more models and items; re-analysing two time-separated Open LLM
+        Leaderboard datasets (ANOVA, Tukey HSD, GAMMs, clustering) challenges common
+        claims about emergent abilities.
       links:
         - {label: Scaling paper, url: "https://doi.org/10.1016/j.neucom.2025.132542"}
         - {label: Cultural-tendencies preprint, url: "https://arxiv.org/abs/2510.05869"}
     - name: Do audio LLMs listen? Grounding in pronunciation feedback
       context: NAACL 2027 submission · under review
       text: >-
-        Tested three audio-capable LLMs on L2 speech. The best model flags 98% of
-        error utterances but locates the mispronounced words in only 75%; adding
-        speaker metadata (L1, gender) makes models report errors that are not there.
+        The best of three audio-capable LLMs flags 98% of L2 error utterances but
+        locates the mispronounced words in only 75%; adding speaker metadata (L1,
+        gender) makes models report errors that are not there.
       links:
         - {label: Preprint, url: "https://arxiv.org/abs/2606.15325"}
         - {label: Code, url: "https://github.com/rong4ivy/LLM_pronunciation_feedback"}
     - name: Post-training and emotional responses
       context: ICLR 2027 submission · under review
       text: >-
-        Built an LLM-as-judge pipeline and tracked emotion representations and replies across post-training stages
-        (SFT → DPO → RL) in four model families. The user's emotion stays equally
-        decodable, yet replies turn more positive after DPO; steering and clamping
-        place the shift in the response policy, not the representation.
+        Replies turn more positive after DPO although the user's emotion stays equally
+        decodable: an LLM-as-judge pipeline tracked representations and replies across
+        SFT → DPO → RL in four model families, and steering and clamping place the
+        shift in the response policy, not the representation.
     - name: Multilingual red-teaming of a safety classifier
       context: TELUS International · Meta-facing project
       text: >-
-        Audited ~3,000 multilingual adversarial prompts against Llama Guard 3,
-        covering jailbreaks and policy edge cases. Non-English prompts bypassed
-        safety filtering more often, exposing a cross-lingual robustness gap.
+        Non-English prompts bypassed Llama Guard 3 more often than English ones: an
+        audit of ~3,000 multilingual adversarial prompts (jailbreaks, policy edge
+        cases) exposed a cross-lingual robustness gap.
     - name: Personality_LM
       context: Hugging Face · 120K+ downloads
       hidden: true
