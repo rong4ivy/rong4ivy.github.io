@@ -446,6 +446,9 @@ resources:
   - name: Essay grading LM
     text: Multi-dimensional scoring of L2 English essays (grammar, coherence, vocabulary, task response); 88K+ downloads
     url: https://huggingface.co/KevSun/Engessay_grading_ML
+  - name: PII redactor models
+    text: "Fine-tuned XLM-R encoder and Qwen3-4B LoRA adapter that find personal data in English and German text for redaction; on unseen court judgments the encoder leaves a direct identifier in 2.0% of documents (code: github.com/rong4ivy/pii-redactor)"
+    url: https://huggingface.co/rong4ivy/Llama-pii-redactor-xlmr-base
   - name: Semantic measures toolkit
     text: Attention-aware semantic relevance and surprisal measures that predict reading behaviour across languages
   - name: Corpora & databases
