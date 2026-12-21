@@ -129,7 +129,7 @@ industry:
         Das beste von drei Audio-LLMs erkennt 98 % der fehlerhaften L2-Äußerungen, findet das Wort aber nur in 75 %. Mit Sprecher-Metadaten (L1,
         Geschlecht) melden die Modelle Fehler, die es nicht gibt.
     - name: Post-Training und emotionale Antworten
-      context: Eingereicht bei ICLR 2027 · in Begutachtung
+      context: ICLR 2027 · angenommen
       text: >-
         Nach DPO werden Antworten positiver, obwohl die Nutzeremotion gleich gut dekodierbar bleibt (LLM-as-a-Judge,
         SFT → DPO → RL, vier Modellfamilien); laut Steering/Clamping ändert sich die Antwortstrategie.

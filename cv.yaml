@@ -222,6 +222,20 @@ publications:
 
   # ---------- conference papers ----------
   - section: conference
+    authors: "Wang, R.; Sun, K."
+    year: 2027
+    title: "Beyond lexical alignment: Testing cross-lingual colour representations against human naming"
+    industry: true
+    venue: International Conference on Learning Representations (ICLR 2027)
+    url: https://openreview.net/forum?id=N7Q7Lhbywj
+  - section: conference
+    authors: "Wang, R.; Sun, K."
+    year: 2027
+    title: "Post-training changes replies to emotional messages while measured affect representations remain stable"
+    industry: true
+    venue: International Conference on Learning Representations (ICLR 2027)
+    url: https://openreview.net/forum?id=s1LKsHTyUa
+  - section: conference
     authors: "Wang, R.; Sun, K.; Guo, Y."
     year: 2026
     title: "Polite but misaligned: Evaluating LLM politeness judgments against human pragmatic norms"
@@ -261,20 +275,6 @@ publications:
     url: https://aclanthology.org/2022.icnlsp-1.31.pdf
 
   # ---------- preprints & under review ----------
-  - section: preprint
-    authors: "Wang, R.; Sun, K."
-    year: 2026
-    title: "Post-training changes replies to emotional messages while measured affect representations remain stable"
-    industry: true
-    note: under review at ICLR 2027 · overall score 2.67/4
-    industry_note: under review at ICLR 2027
-  - section: preprint
-    authors: "Wang, R.; Sun, K."
-    year: 2026
-    title: "Beyond lexical alignment: Testing cross-lingual colour representations against human naming"
-    industry: true
-    note: under review at ICLR 2027 · overall score 3.0/4
-    industry_note: under review at ICLR 2027
   - section: preprint
     authors: "Wang, R.; Sun, K."
     year: 2026
@@ -582,12 +582,14 @@ industry:
         - {label: Preprint, url: "https://arxiv.org/abs/2606.15325"}
         - {label: Code, url: "https://github.com/rong4ivy/LLM_pronunciation_feedback"}
     - name: Post-training and emotional responses
-      context: ICLR 2027 submission · under review
+      context: ICLR 2027 · accepted
       text: >-
         Replies turn more positive after DPO although the user's emotion stays equally
         decodable: an LLM-as-judge pipeline tracked representations and replies across
         SFT → DPO → RL in four model families, and steering and clamping place the
         shift in the response policy, not the representation.
+      links:
+        - {label: Paper, url: "https://openreview.net/forum?id=s1LKsHTyUa"}
     - name: Multilingual red-teaming of a safety classifier
       context: TELUS International · Meta-facing project
       text: >-
