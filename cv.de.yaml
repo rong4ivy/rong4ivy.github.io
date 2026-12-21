@@ -109,8 +109,8 @@ industry:
       context: Eigenes Projekt, 2026
       text: >-
         Sechs Systeme im Vergleich, die personenbezogene Daten vor dem Versand an ein Cloud-LLM entfernen.
-        Auf Gerichtsurteilen: feinjustierter XLM-R-Encoder mit Leck in 2,0 % der Dokumente, so gut wie
-        Qwen3-4B + LoRA-SFT (3,7 %), aber 14× schneller; Regex, Presidio und API-Modell deutlich schlechter.
+        Auf Gerichtsurteilen: feinjustierter XLM-R-Encoder mit Leck in 2,0 % der Dokumente, so gut wie
+        Qwen3-4B + LoRA-SFT (3,7 %), aber 14× schneller; Regex, Presidio und API-Modell deutlich schlechter.
         DPO lernte „längere Listen gewinnen“, RPO behob das.
       links:
         - {label: Code, url: "https://github.com/rong4ivy/pii-redactor"}
