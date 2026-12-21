@@ -81,6 +81,7 @@ industry:
   summary:
     - Entwicklung und Evaluation von LLM-Systemen – praktische NLP-Entwicklung, verbunden mit fundierter Statistik
     - Eigener RAG-Assistent mit Quellenangaben zur KI-Verordnung – entwickelt, evaluiert und live betrieben
+    - Feinjustierter PII-Redaktor (LoRA-SFT, DPO/RPO), verglichen mit fünf Alternativen
     - Red-Teaming von Llama Guard 3, Evaluation audiofähiger LLMs, Analysen von Post-Training
     - Mitentwickelte Open-Source-Modelle auf Hugging Face mit über 200.000 Downloads
   looking_for: AI Engineer, Data Scientist oder Applied Scientist (LLM-Evaluation & KI-Sicherheit)
@@ -104,6 +105,16 @@ industry:
       links:
         - {label: Live-Demo, url: "https://aiactkompass.eu"}
         - {label: Code, url: "https://github.com/rong4ivy/ai-act-kompass"}
+    - name: "PII-Redaktor: Wann lohnt sich das Fine-Tuning eines kleinen LLM?"
+      context: Eigenes Projekt, 2026
+      text: >-
+        Sechs Systeme im Vergleich, die personenbezogene Daten vor dem Versand an ein Cloud-LLM entfernen.
+        Auf Gerichtsurteilen: feinjustierter XLM-R-Encoder mit Leck in 2,0 % der Dokumente, so gut wie
+        Qwen3-4B + LoRA-SFT (3,7 %), aber 14× schneller; Regex, Presidio und API-Modell deutlich schlechter.
+        DPO lernte „längere Listen gewinnen“, RPO behob das.
+      links:
+        - {label: Code, url: "https://github.com/rong4ivy/pii-redactor"}
+        - {label: Modelle, url: "https://huggingface.co/rong4ivy/Llama-pii-redactor-xlmr-base"}
     - name: Neuro-symbolisches räumliches Schließen mit DSPy
       text: >-
         Solver-Feedback lässt ein LLM seine Logikprogramme reparieren: DSPy-Pipeline von Fragen zu
@@ -145,7 +156,7 @@ industry:
         Evaluations- und Benchmark-Design; LLM-as-a-Judge-Pipelines, abgeglichen mit menschlichen
         Bewertungen; mehrsprachiges Red-Teaming; Bias- und Robustheitsanalysen; gemischte Modelle, GAMMs
     - name: LLM-Engineering
-      text: RAG (hybride Suche, Zitatprüfung); LangGraph-Workflows; DSPy und neuro-symbolische Pipelines; Fine-Tuning (PEFT/LoRA, TRL); Prompt- und Kontextdesign
+      text: RAG (hybride Suche, Zitatprüfung); LangGraph-Workflows; DSPy und neuro-symbolische Pipelines; Fine-Tuning (LoRA-SFT, DPO/RPO mit TRL und PEFT; Token-Klassifikation); vLLM; Prompt- und Kontextdesign
     - name: ML & Modellanalyse
       text: PyTorch, Hugging Face Transformers, scikit-learn, XGBoost; Linear Probing; Activation Steering und Clamping
     - name: Programmierung & Daten

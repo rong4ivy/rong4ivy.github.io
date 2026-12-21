@@ -247,7 +247,6 @@ publications:
     authors: "Wang, R.; Sun, K.; Baayen, R. H."
     year: 2026
     title: "Not flat, but dissociated: Prosodic and segmental divergence in neural TTS"
-    industry: true
     venue: Proceedings of Interspeech 2026
     pages: "107–111"
     doi: 10.21437/Interspeech.2026-2730
@@ -263,7 +262,6 @@ publications:
     authors: "Wang, R."
     year: 2026
     title: "Do multilingual models represent colour differently across languages? The gap is in the vocabularies"
-    industry: true
     venue: Proceedings of the Workshop on Open Reasoning Across Cultures and Languages (ORACLE) at EMNLP 2026
     pages: "476–483"
     doi: 10.18653/2026.oracle-main.33
@@ -481,7 +479,8 @@ industry:
   summary: >-
     I build and evaluate language-model systems, combining hands-on NLP
     engineering with rigorous statistical analysis. My work includes a cited RAG
-    assistant for the EU AI Act that I built, evaluated and deployed, multilingual
+    assistant for the EU AI Act (built, evaluated, deployed), a fine-tuned PII
+    redactor benchmarked against five alternatives, multilingual
     red-teaming of Llama Guard 3, evaluation of audio-capable LLMs, and research on how
     post-training changes models’ representations and responses. Our fine-tuned
     open models on Hugging Face have 200K+ downloads.
@@ -503,7 +502,7 @@ industry:
     - name: LLM evaluation & safety
       text: Evaluation and benchmark design; LLM-as-judge pipelines validated against human ratings; multilingual red-teaming; bias and robustness analysis; mixed-effects models, GAMMs
     - name: LLM engineering
-      text: RAG (hybrid retrieval, citation verification); LangGraph workflows; DSPy and neural-symbolic pipelines; fine-tuning (PEFT/LoRA, TRL); prompt and context design
+      text: RAG (hybrid retrieval, citation verification); LangGraph workflows; DSPy and neural-symbolic pipelines; fine-tuning (LoRA SFT, DPO/RPO; TRL, PEFT); vLLM; prompt and context design
     - name: ML & model analysis
       text: PyTorch, Hugging Face Transformers, scikit-learn, XGBoost; linear probing; activation steering and clamping
     - name: Programming & data
@@ -532,6 +531,16 @@ industry:
       links:
         - {label: Live demo, url: "https://aiactkompass.eu"}
         - {label: Code, url: "https://github.com/rong4ivy/ai-act-kompass"}
+    - name: "PII redactor: when is fine-tuning a small LLM worth it?"
+      context: Personal project, 2026 · models on Hugging Face
+      text: >-
+        Six systems compared for removing personal data before text reaches a cloud
+        LLM. On court judgments a fine-tuned XLM-R encoder leaked in 2.0% of documents,
+        matching Qwen3-4B + LoRA SFT (3.7%) at 14× the speed; regex, Presidio and a
+        zero-shot API model leaked far more. DPO learned "longer lists win"; RPO fixed it.
+      links:
+        - {label: Code, url: "https://github.com/rong4ivy/pii-redactor"}
+        - {label: Models, url: "https://huggingface.co/rong4ivy/Llama-pii-redactor-xlmr-base"}
     - name: Neural-symbolic spatial reasoning with DSPy
       context: Neural Networks, 2026
       text: >-
